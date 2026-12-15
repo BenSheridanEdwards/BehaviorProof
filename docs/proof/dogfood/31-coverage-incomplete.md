@@ -1,6 +1,6 @@
 <!-- behaviorproof-report -->
 <!-- behaviorproof-report-page:1 -->
-<!-- behaviorproof-sha:02097c8b135e774e088563f4633cbe48f8e52924 -->
+<!-- behaviorproof-sha:49a8a985c37539739fbf178c80a89000f8330b20 -->
 <!-- behaviorproof-digest:86a37151823c -->
 > BehaviorProof report · Page 1 of 1
 
@@ -64,7 +64,7 @@ _Stated intent comes from `.behaviorproof/specs/`. This comparison is advisory: 
 <summary>Evidence and next steps</summary>
 
 - **Change counts:** **8 under changed code · 8 need a look · 1 changed file with no known behaviour · only comments or whitespace changed in 1 app file**
-- **Coverage evidence:** the `fixture-coverage` file from the `CI` workflow, SHA-256 `9e67a9c96d7a`. The recording is incomplete, so no line is called unrun or run only in setup.
+- **Coverage evidence:** the `fixture-coverage` file from the `CI` workflow, SHA-256 `66062ad07c6f`. The recording is incomplete, so no line is called unrun or run only in setup.
 - **Whole suite:** 8 tests — see `inventory.md`
 - **Spec:** 6 of 8 stated behaviours proven · 75% spec coverage · 2 proven behaviours not stated
 

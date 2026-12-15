@@ -843,7 +843,7 @@ test("coverage lookup is opt-in, pinned and reads only its bound artifact", () =
 
 // The examples pin P1, the 0.9.0 release commit in the public repository
 // (docs/RELEASING.md). The tags point at the commit after it.
-const RELEASE_COMMIT = "7035a854e2f0b302ec95ff7391f24e5bb72482f4";
+const RELEASE_COMMIT = "7786906e4c5367cf2b7e901c8f13d1200ac29ca1";
 
 const installStep = () =>
   readFileSync("README.md", "utf8").match(/^2\. The examples pin.*$/m)?.[0] ??

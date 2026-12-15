@@ -2688,7 +2688,7 @@ The shared title rule grades titles. Missing actions and assertions take the
 existing P2, P3 and P7 deductions. Python P2 says "no user or product action
 could be read". An unread outcome says "no outcome could be read". The points
 and principle IDs stay the same. The [unread-test repro](../docs/proof/unittest-round12.png)
-shows the status and framework-neutral empty-suite wording. Browser locator
+shows the status and framework-neutral empty-suite wording under the former product spelling. Browser locator
 rules do not grade a native driver. The usual item, line, text and source caps apply. Source keeps at most
 `SOURCE_LINE_LIMIT` lines (80), followed by a Python `# … N more lines` marker.
 The contract check recognises this marker and Gherkin's, as well as JavaScript's

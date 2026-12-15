@@ -35,6 +35,11 @@ export function startFixtureServer(port = PORT) {
   const server = createServer((request, response) => {
     const url = new URL(request.url ?? "/", "http://localhost");
     const path = url.pathname === "/" ? "/sessions" : url.pathname;
+    // Browser chrome is not a visit to the malformed-session page.
+    if (path === "/favicon.ico") {
+      response.writeHead(204).end();
+      return;
+    }
     if (scripts.includes(path)) {
       readFile(new URL(`..${path}`, import.meta.url)).then(
         (script) => {

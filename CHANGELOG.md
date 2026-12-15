@@ -6,7 +6,7 @@ Issue and pull request numbers such as #60 refer to BehaviorProof's private deve
 
 ## 0.9.0 — 2026-12-15
 
-Release commit `7035a854e2f0b302ec95ff7391f24e5bb72482f4` in the public repository. Tags `v0.9.0` and `v0.9` point at the commit after it; see [`docs/RELEASING.md`](docs/RELEASING.md).
+Release commit `7786906e4c5367cf2b7e901c8f13d1200ac29ca1` in the public repository. Tags `v0.9.0` and `v0.9` point at the commit after it; see [`docs/RELEASING.md`](docs/RELEASING.md).
 
 0.9.0 is BehaviorProof's first public release: the first version in this repository and the first on npm, where it installs as `behaviorproof`.
 

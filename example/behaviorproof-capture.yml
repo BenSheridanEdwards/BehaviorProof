@@ -20,7 +20,7 @@ jobs:
           node-version: 22
 
       - id: capture
-        uses: BenSheridanEdwards/BehaviorProof/capture@7035a854e2f0b302ec95ff7391f24e5bb72482f4
+        uses: BenSheridanEdwards/BehaviorProof/capture@7786906e4c5367cf2b7e901c8f13d1200ac29ca1
         with:
           base-ref: origin/${{ github.base_ref }}
           head-ref: ${{ github.event.pull_request.head.sha }}

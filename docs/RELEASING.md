@@ -193,7 +193,7 @@ examples pin; the tags point at P2, the commit after it.
 | 0.6.0   | `04fd2339c9e3e4941d1c15cecfa9276044bb84ac` |
 | 0.7.0   | `a7b717728845544065bea7005c19b271ad9d692f` |
 | 0.8.0   | `b57eceda1669265ec8507e5cbf59e81a9946f744` |
-| 0.9.0   | `7035a854e2f0b302ec95ff7391f24e5bb72482f4` |
+| 0.9.0   | `7786906e4c5367cf2b7e901c8f13d1200ac29ca1` |
 
 ## Approvals
 

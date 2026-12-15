@@ -127,14 +127,14 @@ jobs:
 
       - id: capture
         if: steps.context.outputs.current == 'true'
-        uses: BenSheridanEdwards/BehaviorProof/capture@7035a854e2f0b302ec95ff7391f24e5bb72482f4
+        uses: BenSheridanEdwards/BehaviorProof/capture@7786906e4c5367cf2b7e901c8f13d1200ac29ca1
         with:
           repository-path: ${{ steps.repository.outputs.path }}
           base-ref: refs/remotes/origin/${{ steps.context.outputs.base-ref }}
           head-ref: refs/heads/behaviorproof-head
           pr-body: ${{ steps.context.outputs.pr-body }}
 
-      - uses: BenSheridanEdwards/BehaviorProof@7035a854e2f0b302ec95ff7391f24e5bb72482f4
+      - uses: BenSheridanEdwards/BehaviorProof@7786906e4c5367cf2b7e901c8f13d1200ac29ca1
         if: steps.context.outputs.current == 'true'
         with:
           capture-file: ${{ steps.capture.outputs.capture-file }}

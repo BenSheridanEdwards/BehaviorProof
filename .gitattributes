@@ -23,6 +23,7 @@
 /docs/proof/** export-ignore
 /docs/proof/dogfood -export-ignore
 /docs/proof/dogfood/** -export-ignore
+/docs/proof/dogfood/d12-*.png export-ignore
 /docs/proof/demo-report -export-ignore
 /docs/proof/demo-report/** -export-ignore
 /docs/proof/fixture -export-ignore

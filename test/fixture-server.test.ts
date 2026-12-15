@@ -86,3 +86,13 @@ test("an unreadable browser file returns an error without stopping the fixture",
   assert.equal(recovered.status, 200);
   assert.equal(await recovered.text(), original.toString());
 });
+
+test("the browser's icon request never renders the malformed-session page", async (t) => {
+  const { get } = await fixture(t);
+  const icon = await get("/favicon.ico");
+  assert.equal(icon.status, 204);
+  assert.equal(await icon.text(), "");
+  const broken = await get("/sessions/broken");
+  assert.equal(broken.status, 404);
+  assert.match(await broken.text(), /That session link is not valid/);
+});
