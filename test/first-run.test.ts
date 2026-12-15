@@ -259,7 +259,13 @@ test("a repository Git refuses for another reason gets Git's own message and its
       "--out",
       path.join(repo, "capture.json"),
     ],
-    { GIT_TEST_ASSUME_DIFFERENT_OWNER: "1" },
+    {
+      GIT_TEST_ASSUME_DIFFERENT_OWNER: "1",
+      // Reset inherited safe.directory exceptions for this child process only.
+      GIT_CONFIG_COUNT: "1",
+      GIT_CONFIG_KEY_0: "safe.directory",
+      GIT_CONFIG_VALUE_0: "",
+    },
   );
 
   assert.equal(result.status, 2, result.stderr);
