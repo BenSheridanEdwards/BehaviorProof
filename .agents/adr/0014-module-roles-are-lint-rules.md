@@ -1,0 +1,12 @@
+---
+status: superseded
+superseded-by: 0016
+date: 2026-10-28
+---
+<!-- behaviorproof-local -->
+
+# Each module in src/ has a role, and lint enforces what a role may import
+
+> Retired: superseded by [ADR 0016](0016-module-roles-and-current-toolchain.md). The body below is kept as the record of the original decision.
+
+The pipeline runs capture, then policy, then report, and ADR 0002 says model output is never policy. Until now both lived only in prose, so nothing stopped `policy.ts` from importing the model reviewer or `capture.ts` from reaching into the report. `eslint.config.js` now holds a roles table. `cli` and `index` are the entry and may import anything. The agent kit imports only itself. `openai-reviewer` is the model role, and only the entry imports it. The report role (`report`, `github-report`, `inventory`, `compare`) may import policy, evidence and base. The evidence role (`coverage`) is advisory coverage data that no gate reads (ADR 0011), and may import base. The policy role (`policy`, `deterministic-reviewer`, `contract`, `reach`) and the capture role (`capture`, `extract`, `gherkin`) may import base. The config role (`runtime-config`) reads `.behaviorproof/config.json` and `local.json` from disk, may import base, and only the entry imports it, so no other role reads the disk through it. The lookup role (`run-artifact`) reads a pull request's workflow runs and artifacts through a GitHub client the action step passes in, may import base, and only the entry imports it. Base (`types`, `english`, `diff`, `caps`, `artifact`, `results`, `pr-body`, `spec`) imports only base, and nothing imports the entry. Type-only imports cross freely, because they carry no runtime coupling. Only `cli`, `runtime-config`, `capture` and the kit's `init-agents` may import `node:fs`, `node:child_process`, `node:net`, `node:http` or `node:https`, and only `openai-reviewer` may call `fetch`. A module missing from the table stops lint from starting, so a new module cannot slip past its boundary. `test/import-boundaries.test.ts` plants each forbidden import and the unassigned module. This adopts the role table from AgenticRepoTemplate and _The Age of the Software Factory_, with ESLint's `no-restricted-imports` in place of Fallow zones, since `src/` is one flat folder. Considered: a dependency-cruiser config, rejected because it adds a dev dependency for what ESLint already does.

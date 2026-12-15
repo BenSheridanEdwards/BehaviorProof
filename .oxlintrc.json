@@ -1,0 +1,282 @@
+{
+  "plugins": ["typescript", "import"],
+  "categories": { "correctness": "error" },
+  "jsPlugins": ["./tools/oxlint/anti-slop/index.ts"],
+  "ignorePatterns": [
+    ".claude/worktrees/**",
+    ".gitnexus/**",
+    "dist/**",
+    "node_modules/**",
+    "docs/proof/**",
+    "test-results/**",
+    "playwright-report/**",
+    "tools/oxlint/anti-slop/**"
+  ],
+  "rules": {
+    // These map the recommended sets in eslint.config.js.
+    // Oxlint ignores names starting with _ by default; ESLint did not.
+    // These patterns keep the rule as strict.
+    "no-unused-vars": [
+      "error",
+      {
+        "varsIgnorePattern": "^$",
+        "argsIgnorePattern": "^$",
+        "caughtErrorsIgnorePattern": "^$",
+        "destructuredArrayIgnorePattern": "^$"
+      }
+    ],
+    "no-case-declarations": "error",
+    "no-empty": "error",
+    "no-fallthrough": "error",
+    "no-prototype-builtins": "error",
+    "no-regex-spaces": "error",
+    "no-unexpected-multiline": "error",
+    "no-var": "error",
+    "prefer-const": "error",
+    "prefer-rest-params": "error",
+    "prefer-spread": "error",
+    "no-array-constructor": "error",
+    "typescript/ban-ts-comment": "error",
+    "typescript/no-empty-object-type": "error",
+    "typescript/no-explicit-any": "error",
+    "typescript/no-namespace": "error",
+    "typescript/no-require-imports": "error",
+    "typescript/no-unnecessary-type-constraint": "error",
+    "typescript/no-unsafe-function-type": "error",
+    "typescript/consistent-type-imports": "error",
+    "anti-slop/no-module-mocking": "error",
+    "anti-slop/no-reflect-apply": "error",
+    "anti-slop/no-reflect-get": "error",
+    "anti-slop/no-unknown-type-aliases": "error",
+    "anti-slop/no-widen-then-assert": "error",
+    "anti-slop/no-reduce-accumulator-copy": "error",
+    "anti-slop/require-readable-spacing": "error",
+    "anti-slop/no-runtime-typeof": "error",
+    "anti-slop/no-unknown-parameters": "error",
+    "anti-slop/no-unknown-returns": "error",
+    "anti-slop/require-safety-comment-for-type-assertion": "error",
+    "anti-slop/no-chained-type-assertions": "error",
+    "anti-slop/no-object-parameters": "error",
+    "anti-slop/no-known-value-widening": "error",
+    "anti-slop/no-unsafe-dictionary-type": "error",
+    "anti-slop/no-array-filter-map": "error",
+    "anti-slop/no-shape-in-symbol-names": "error",
+    // A cycle makes the import order matter and hides a missing role. ADR 0016.
+    "import/no-cycle": "error"
+  },
+  "overrides": [
+    {
+      "files": ["src/claim-check.ts"],
+      // The public claim boundary accepts untrusted model output and validates it with zod.
+      "rules": { "anti-slop/no-unknown-parameters": "off" }
+    },
+    {
+      "files": ["**/*.js", "**/*.mjs"],
+      "rules": { "no-redeclare": "error" }
+    },
+    {
+      "files": ["src/artifact.ts"],
+      // parseCaptureArtifact, parseCatalogue, parseConfig and parseLocalConfig are the public I/O
+      // boundary: they take unknown and run zod. Narrowing them would change the published API. ADR 0012.
+      "rules": { "anti-slop/no-unknown-parameters": "off" }
+    },
+    {
+      "files": ["src/extract.ts"],
+      // Title evaluation narrows TitleValue, a union built from literal nodes
+      // in the test's own syntax tree, not external input. typeof tells a
+      // literal scalar from a literal node. ADR 0012.
+      "rules": { "anti-slop/no-runtime-typeof": "off" }
+    },
+    {
+      "files": ["fixture/**", "playwright.config.ts"],
+      // test/coverage-states.ts copies these files into the commits behind
+      // the coverage goldens, so a blank line here changes their SHAs. Lint
+      // cleanups leave their bytes alone. ADR 0012.
+      "rules": { "anti-slop/require-readable-spacing": "off" }
+    },
+    {
+      // Size and shape limits for the shipped code and the gate scripts, so a
+      // module or function cannot keep growing unnoticed. Tests are exempt:
+      // a test reads as one story, however long. ADR 0012.
+      "files": ["src/**", "scripts/**", "bin/**"],
+      "rules": {
+        "complexity": ["error", { "max": 15 }],
+        "max-depth": ["error", { "max": 4 }],
+        "max-params": ["error", { "max": 4 }],
+        "max-lines": [
+          "error",
+          { "max": 800, "skipBlankLines": true, "skipComments": true }
+        ],
+        "max-lines-per-function": [
+          "error",
+          { "max": 120, "skipBlankLines": true, "skipComments": true }
+        ]
+      }
+    },
+    // These files were over a limit when the limits arrived. Each limit here is
+    // the file's size or shape on that day, so it can shrink but never grow.
+    // Lower a number when a refactor allows it, and delete the entry once the
+    // file meets the general limit. Follow-up: split them. ADR 0012.
+    {
+      "files": ["scripts/check-prd.ts"],
+      "rules": {
+        "complexity": ["error", { "max": 19 }]
+      }
+    },
+    {
+      "files": ["scripts/gate-signoff.ts"],
+      "rules": {
+        "complexity": ["error", { "max": 19 }]
+      }
+    },
+    {
+      "files": ["src/agent-kit/init-agents.ts"],
+      "rules": {
+        "max-params": ["error", { "max": 6 }]
+      }
+    },
+    {
+      "files": ["src/caps.ts"],
+      "rules": {
+        "complexity": ["error", { "max": 22 }]
+      }
+    },
+    {
+      "files": ["src/capture.ts"],
+      "rules": {
+        "complexity": ["error", { "max": 55 }],
+        "max-depth": ["error", { "max": 5 }],
+        "max-params": ["error", { "max": 5 }],
+        "max-lines": [
+          "error",
+          { "max": 1931, "skipBlankLines": true, "skipComments": true }
+        ],
+        "max-lines-per-function": [
+          "error",
+          { "max": 230, "skipBlankLines": true, "skipComments": true }
+        ]
+      }
+    },
+    {
+      "files": ["src/cli.ts"],
+      "rules": {
+        "complexity": ["error", { "max": 35 }],
+        "max-lines-per-function": [
+          "error",
+          { "max": 125, "skipBlankLines": true, "skipComments": true }
+        ]
+      }
+    },
+    {
+      "files": ["src/contract.ts"],
+      "rules": {
+        "complexity": ["error", { "max": 57 }],
+        "max-lines-per-function": [
+          "error",
+          { "max": 142, "skipBlankLines": true, "skipComments": true }
+        ]
+      }
+    },
+    {
+      "files": ["src/coverage.ts"],
+      "rules": {
+        "complexity": ["error", { "max": 47 }],
+        "max-lines-per-function": [
+          "error",
+          { "max": 206, "skipBlankLines": true, "skipComments": true }
+        ]
+      }
+    },
+    {
+      "files": ["src/deterministic-reviewer.ts"],
+      "rules": {
+        "complexity": ["error", { "max": 19 }],
+        "max-params": ["error", { "max": 5 }],
+        "max-lines-per-function": [
+          "error",
+          { "max": 184, "skipBlankLines": true, "skipComments": true }
+        ]
+      }
+    },
+    {
+      "files": ["src/extract.ts"],
+      "rules": {
+        "complexity": ["error", { "max": 97 }],
+        "max-depth": ["error", { "max": 7 }],
+        "max-params": ["error", { "max": 6 }],
+        "max-lines": [
+          "error",
+          { "max": 2235, "skipBlankLines": true, "skipComments": true }
+        ],
+        "max-lines-per-function": [
+          "error",
+          { "max": 432, "skipBlankLines": true, "skipComments": true }
+        ]
+      }
+    },
+    {
+      "files": ["src/gherkin.ts"],
+      "rules": {
+        "complexity": ["error", { "max": 46 }],
+        "max-lines-per-function": [
+          "error",
+          { "max": 186, "skipBlankLines": true, "skipComments": true }
+        ]
+      }
+    },
+    {
+      "files": ["src/github-report.ts"],
+      "rules": {
+        "complexity": ["error", { "max": 17 }]
+      }
+    },
+    {
+      "files": ["src/inventory.ts"],
+      "rules": {
+        "complexity": ["error", { "max": 20 }]
+      }
+    },
+    {
+      "files": ["src/policy.ts"],
+      "rules": {
+        "complexity": ["error", { "max": 137 }],
+        "max-params": ["error", { "max": 5 }],
+        "max-lines": [
+          "error",
+          { "max": 1300, "skipBlankLines": true, "skipComments": true }
+        ],
+        "max-lines-per-function": [
+          "error",
+          { "max": 661, "skipBlankLines": true, "skipComments": true }
+        ]
+      }
+    },
+    {
+      "files": ["src/reach.ts"],
+      "rules": {
+        "complexity": ["error", { "max": 16 }]
+      }
+    },
+    {
+      "files": ["src/report.ts"],
+      "rules": {
+        "complexity": ["error", { "max": 63 }],
+        "max-params": ["error", { "max": 5 }],
+        "max-lines": [
+          "error",
+          { "max": 925, "skipBlankLines": true, "skipComments": true }
+        ],
+        "max-lines-per-function": [
+          "error",
+          { "max": 262, "skipBlankLines": true, "skipComments": true }
+        ]
+      }
+    },
+    {
+      "files": ["src/results.ts"],
+      "rules": {
+        "complexity": ["error", { "max": 46 }]
+      }
+    }
+  ]
+}

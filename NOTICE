@@ -1,0 +1,6 @@
+BehaviorProof
+Copyright 2026 Ben Sheridan-Edwards
+
+The vendored anti-slop Oxlint rules and eslint-stylistic code carry their
+own MIT licences. See tools/oxlint/anti-slop/LICENSE and
+tools/oxlint/anti-slop/vendor/eslint-stylistic/LICENSE.

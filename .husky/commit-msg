@@ -1,0 +1,3 @@
+#!/usr/bin/env sh
+# Conventional Commits, checked against commitlint.config.ts. ADR 0013.
+pnpm exec commitlint --edit "$1"

@@ -1,0 +1,27 @@
+name: BehaviorProof capture
+
+on:
+  pull_request:
+    types: [opened, synchronize, reopened, edited]
+
+permissions:
+  contents: read
+
+jobs:
+  capture:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@34e114876b0b11c390a56381ad16ebd13914f8d5
+        with:
+          fetch-depth: 0
+
+      - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020
+        with:
+          node-version: 22
+
+      - id: capture
+        uses: BenSheridanEdwards/BehaviorProof/capture@7035a854e2f0b302ec95ff7391f24e5bb72482f4
+        with:
+          base-ref: origin/${{ github.base_ref }}
+          head-ref: ${{ github.event.pull_request.head.sha }}
+          pr-body: ${{ github.event.pull_request.body }}

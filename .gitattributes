@@ -1,0 +1,59 @@
+# A source export made with `git archive` leaves out every path marked
+# export-ignore. test/public-tree.test.ts checks the result.
+
+# Local tooling for one agent, not part of BehaviorProof.
+/CLAUDE.md export-ignore
+/.mcp.json export-ignore
+/skills-lock.json export-ignore
+/.claude export-ignore
+/.claude/** export-ignore
+
+# The list of private names that test/public-tree.test.ts searches for.
+/.private-names export-ignore
+
+# Working notes: the task list and the owner's plans.
+/tasks.md export-ignore
+/docs/plans export-ignore
+/docs/plans/** export-ignore
+
+# Proof records stay here as history. Only the ones that the README, the
+# docs, the tests or the npm package use are exported, each named below. A new
+# folder under docs/proof/ is private until it is added here.
+/docs/proof/* export-ignore
+/docs/proof/** export-ignore
+/docs/proof/dogfood -export-ignore
+/docs/proof/dogfood/** -export-ignore
+/docs/proof/demo-report -export-ignore
+/docs/proof/demo-report/** -export-ignore
+/docs/proof/fixture -export-ignore
+/docs/proof/fixture/** -export-ignore
+/docs/proof/spec-layer -export-ignore
+/docs/proof/spec-layer/README.md -export-ignore
+/docs/proof/spec-layer/record.md -export-ignore
+/docs/proof/spec-layer/record.png -export-ignore
+/docs/proof/unittest-round12.png -export-ignore
+
+# The workshop's own workflows and their actionlint labels. They run only in
+# this repository. The public repository has its own two workflows, named
+# below, which run on GitHub's hosted runners.
+/.github/actionlint.yaml export-ignore
+/.github/workflows/* export-ignore
+/.github/workflows/public-ci.yml -export-ignore
+/.github/workflows/public-release.yml -export-ignore
+
+# Tests and notes about the private repository's own workflows and runners.
+/test/private-workflows.test.ts export-ignore
+/test/check-gates.test.ts export-ignore
+/docs/private-ci.md export-ignore
+
+# The private repository's CI code: the Required gates contract and its
+# generated doc, the fixture scope script, and the Dagger module its jobs call.
+# public-ci.yml uses none of them. `pnpm run gates:check` and
+# `pnpm run gates:inventory` say so in the public copy (scripts/workshop-only.ts).
+/scripts/check-gates.ts export-ignore
+/docs/required-gates.md export-ignore
+/scripts/ci-scope.ts export-ignore
+/test/ci-scope.test.ts export-ignore
+/dagger.json export-ignore
+/.dagger export-ignore
+/.dagger/** export-ignore

@@ -1,0 +1,489 @@
+name: BehaviorProof report
+description: Review a read-only BehaviorProof capture, post the PR report, and set the exact-SHA review status.
+branding:
+  icon: compass
+  color: purple
+
+inputs:
+  capture-file:
+    description: Capture artifact downloaded from the unprivileged pull-request workflow.
+    required: true
+  agent:
+    description: >-
+      Assessment mode. The default "none" is fully deterministic; set
+      "required" to run the opt-in constrained model review (needs
+      the chosen provider's API key).
+    default: none
+  enforcement:
+    description: >-
+      "advisory" keeps findings visible without failing the PR; switch to
+      "blocking" only after dogfooding has established a trusted baseline.
+    default: advisory
+  openai-api-key:
+    description: OpenAI API key, used only when agent is "required".
+    required: false
+  assessment-provider:
+    description: Assessment provider, openai or anthropic. Empty uses the CLI default.
+    default: ""
+  anthropic-api-key:
+    description: Anthropic API key, used only when agent is "required" and the provider is anthropic.
+    required: false
+  model:
+    description: Assessment model. Empty uses the chosen provider's default.
+    default: ""
+  github-token:
+    description: Token used to upsert the PR comment and set the commit status.
+    default: ${{ github.token }}
+  report-bot-login:
+    description: >-
+      Login the github-token posts as, such as github-actions[bot] or my-app[bot].
+      The report edits and deletes only record comments by this login.
+      Set the approve workflow's reportBotLogin to the same value.
+    default: github-actions[bot]
+  status-context:
+    description: Commit status required by branch protection.
+    default: BehaviorProof
+  test-workflow:
+    description: >-
+      Name of the workflow that runs your tests, as in the report workflow's
+      workflow_run trigger. With results-artifact, turns on reading test
+      results for the head commit; with either unset, none are read.
+    required: false
+  results-artifact:
+    description: >-
+      Name of the artifact your test workflow uploads with the results file.
+      With test-workflow, turns on reading test results for the head commit.
+    required: false
+  coverage-workflow:
+    description: >-
+      Name of the workflow that records coverage evidence. With coverage-artifact,
+      opts in to advisory coverage. Record with behaviorproof/playwright.
+    required: false
+  coverage-artifact:
+    description: >-
+      Name of that workflow's coverage evidence artifact. Both coverage inputs
+      must be set. `behaviorproof coverage` writes the file it holds.
+    required: false
+  repository-path:
+    description: >-
+      The bare repository capture read, as in its repository-path input. With
+      test results read from a run, the report asks Git whether the pull
+      request changes that run's workflow; without these three, it stops.
+    required: false
+  base-ref:
+    description: >-
+      The exact base ref capture read, as in its base-ref input.
+    required: false
+  head-ref:
+    description: >-
+      The exact head ref capture read, as in its head-ref input.
+    required: false
+
+outputs:
+  review-required:
+    description: Whether the report needs human sign-off. Empty when the run is stale.
+    value: ${{ steps.gate.outputs.review-required }}
+  hard-failure:
+    description: Whether accepted or explicitly declared behaviour lacks required proof. Empty when the run is stale.
+    value: ${{ steps.gate.outputs.hard-failure }}
+  waiting:
+    description: Whether the report waits for test results for its commit, in either mode. Empty when the run is stale.
+    value: ${{ steps.gate.outputs.waiting }}
+
+runs:
+  using: composite
+  steps:
+    - name: Install BehaviorProof report runtime
+      shell: bash
+      env:
+        npm_config_update_notifier: "false"
+      run: |
+        npm install --prefix "$RUNNER_TEMP/pnpm" pnpm@11.3.0 --ignore-scripts
+        cd "$GITHUB_ACTION_PATH"
+        "$RUNNER_TEMP/pnpm/node_modules/.bin/pnpm" install --prod --frozen-lockfile --ignore-scripts --store-dir "$RUNNER_TEMP/pnpm-store"
+
+    - id: context
+      name: Resolve trusted PR context
+      uses: actions/github-script@f28e40c7f34bde8b3046d885e986cb6290c5673b
+      with:
+        github-token: ${{ inputs.github-token }}
+        script: |
+          let prNumber = null;
+          let headSha = null;
+          if (context.eventName === 'workflow_run') {
+            const run = context.payload.workflow_run;
+            headSha = run.head_sha;
+            prNumber = run.pull_requests?.[0]?.number || null;
+            if (!prNumber && headSha) {
+              const associated = await github.rest.repos.listPullRequestsAssociatedWithCommit({
+                ...context.repo,
+                commit_sha: headSha,
+              });
+              const exact = associated.data.find((pr) => pr.state === 'open' && pr.head.sha === headSha);
+              prNumber = exact?.number || null;
+            }
+            // The commit lookup can miss a fork's pull request: ask for
+            // the open pull requests from the run's head repository and branch.
+            if (!prNumber && headSha && run.head_repository?.full_name && run.head_branch) {
+              const [owner] = run.head_repository.full_name.split('/');
+              const { data: listed } = await github.rest.pulls.list({
+                ...context.repo,
+                state: 'open',
+                head: `${owner}:${run.head_branch}`,
+                per_page: 100,
+              });
+              prNumber = listed.find(
+                (candidate) =>
+                  candidate.head.repo?.full_name === run.head_repository.full_name &&
+                  candidate.head.sha === headSha,
+              )?.number || null;
+            }
+          } else if (context.payload.pull_request) {
+            prNumber = context.payload.pull_request.number;
+            headSha = context.payload.pull_request.head.sha;
+          }
+          const exactHead = /^[0-9a-f]{40}$/i.test(headSha || '');
+          // The head can move between the report workflow's lookup and this
+          // one. Like the workflow, a stale run posts nothing and sets no
+          // status, and the next run for the current head reports instead.
+          if (!prNumber && exactHead && context.eventName === 'workflow_run') {
+            core.notice('BehaviorProof run is stale for the current pull-request head, so it posts nothing.');
+            core.setOutput('current', 'false');
+            return;
+          }
+          if (!prNumber || !exactHead) {
+            core.setFailed('BehaviorProof could not resolve a trusted PR number and exact head SHA.');
+            return;
+          }
+          core.setOutput('current', 'true');
+          core.setOutput('pr-number', String(prNumber));
+          core.setOutput('head-sha', headSha);
+
+    - id: results
+      name: Look up the test results for the head commit
+      # The lookup lives in src/run-artifact.ts. Binding, caps,
+      # unpacking and validation stay in src/results.ts (.agents/ARCHITECTURE.md,
+      # "The results lookup"). It never deletes an artifact.
+      if: steps.context.outputs.current == 'true' && inputs.test-workflow != '' && inputs.results-artifact != ''
+      uses: actions/github-script@f28e40c7f34bde8b3046d885e986cb6290c5673b
+      env:
+        BEHAVIORPROOF_TEST_WORKFLOW: ${{ inputs.test-workflow }}
+        BEHAVIORPROOF_RESULTS_ARTIFACT: ${{ inputs.results-artifact }}
+        BEHAVIORPROOF_HEAD_SHA: ${{ steps.context.outputs.head-sha }}
+      with:
+        github-token: ${{ inputs.github-token }}
+        script: |
+          const fs = require('fs');
+          const path = require('path');
+          const workflow = process.env.BEHAVIORPROOF_TEST_WORKFLOW || '';
+          const artifact = process.env.BEHAVIORPROOF_RESULTS_ARTIFACT || '';
+          const headSha = process.env.BEHAVIORPROOF_HEAD_SHA || '';
+          if (!workflow || !artifact) return;
+          const { bindResults, LOOKUP_REASONS } = await import(
+            `${process.env.GITHUB_ACTION_PATH}/dist/results.js`
+          );
+          const { lookupRunArtifact } = await import(
+            `${process.env.GITHUB_ACTION_PATH}/dist/run-artifact.js`
+          );
+          const dir = fs.mkdtempSync(path.join(process.env.RUNNER_TEMP, 'behaviorproof-results-'));
+          const { handOver, bytes } = await lookupRunArtifact({
+            github,
+            repo: context.repo,
+            headSha,
+            workflow,
+            artifactName: artifact,
+            archive: 'results.zip',
+            bind: bindResults,
+            reasons: LOOKUP_REASONS,
+          });
+          if (bytes) fs.writeFileSync(path.join(dir, handOver.archive), bytes);
+          const input = path.join(dir, 'results-input.json');
+          fs.writeFileSync(input, JSON.stringify(handOver));
+          core.setOutput('input', input);
+
+    - id: coverage
+      name: Look up the coverage evidence for the head commit
+      # The lookup lives in src/run-artifact.ts. Binding, caps,
+      # unpacking and validation stay in src/coverage.ts (.agents/ARCHITECTURE.md,
+      # "Coverage on the record"). It never deletes an artifact.
+      if: steps.context.outputs.current == 'true' && inputs.coverage-workflow != '' && inputs.coverage-artifact != ''
+      uses: actions/github-script@f28e40c7f34bde8b3046d885e986cb6290c5673b
+      env:
+        BEHAVIORPROOF_COVERAGE_WORKFLOW: ${{ inputs.coverage-workflow }}
+        BEHAVIORPROOF_COVERAGE_ARTIFACT: ${{ inputs.coverage-artifact }}
+        BEHAVIORPROOF_HEAD_SHA: ${{ steps.context.outputs.head-sha }}
+      with:
+        github-token: ${{ inputs.github-token }}
+        script: |
+          const fs = require('fs');
+          const path = require('path');
+          const workflow = process.env.BEHAVIORPROOF_COVERAGE_WORKFLOW || '';
+          const artifact = process.env.BEHAVIORPROOF_COVERAGE_ARTIFACT || '';
+          const headSha = process.env.BEHAVIORPROOF_HEAD_SHA || '';
+          if (!workflow || !artifact) return;
+          const { bindCoverage, COVERAGE_LOOKUP_REASONS } = await import(
+            `${process.env.GITHUB_ACTION_PATH}/dist/coverage.js`
+          );
+          const { lookupRunArtifact } = await import(
+            `${process.env.GITHUB_ACTION_PATH}/dist/run-artifact.js`
+          );
+          const dir = fs.mkdtempSync(path.join(process.env.RUNNER_TEMP, 'behaviorproof-coverage-'));
+          const { handOver, bytes } = await lookupRunArtifact({
+            github,
+            repo: context.repo,
+            headSha,
+            workflow,
+            artifactName: artifact,
+            archive: 'coverage.zip',
+            bind: bindCoverage,
+            reasons: COVERAGE_LOOKUP_REASONS,
+          });
+          if (bytes) fs.writeFileSync(path.join(dir, handOver.archive), bytes);
+          const input = path.join(dir, 'coverage-input.json');
+          fs.writeFileSync(input, JSON.stringify(handOver));
+          core.setOutput('input', input);
+
+    - id: report
+      if: steps.context.outputs.current == 'true'
+      name: Assess and render behaviour report
+      shell: bash
+      env:
+        OPENAI_API_KEY: ${{ inputs.openai-api-key }}
+        ANTHROPIC_API_KEY: ${{ inputs.anthropic-api-key }}
+        BEHAVIORPROOF_PROVIDER: ${{ inputs.assessment-provider }}
+        BEHAVIORPROOF_OPENAI_INPUT: openai-api-key
+        BEHAVIORPROOF_ANTHROPIC_INPUT: anthropic-api-key
+        BEHAVIORPROOF_MODEL: ${{ inputs.model }}
+        BEHAVIORPROOF_RESULTS_INPUT: ${{ steps.results.outputs.input }}
+        BEHAVIORPROOF_COVERAGE_INPUT: ${{ steps.coverage.outputs.input }}
+        BEHAVIORPROOF_REPOSITORY_PATH: ${{ inputs.repository-path }}
+        BEHAVIORPROOF_BASE_REF: ${{ inputs.base-ref }}
+        BEHAVIORPROOF_HEAD_REF: ${{ inputs.head-ref }}
+        BEHAVIORPROOF_AGENT: ${{ inputs.agent }}
+        BEHAVIORPROOF_ENFORCEMENT: ${{ inputs.enforcement }}
+        BEHAVIORPROOF_CAPTURE_FILE: ${{ inputs.capture-file }}
+        BEHAVIORPROOF_REFS_FROM: action
+      run: |
+        agent="$BEHAVIORPROOF_AGENT"
+        enforcement="$BEHAVIORPROOF_ENFORCEMENT"
+        if [ "$enforcement" != "advisory" ] && [ "$enforcement" != "blocking" ]; then
+          echo 'BehaviorProof enforcement must be "advisory" or "blocking".' >&2
+          exit 2
+        fi
+        # An absent provider lets the CLI resolve its default; an empty one is invalid.
+        if [ -z "$BEHAVIORPROOF_PROVIDER" ]; then
+          unset BEHAVIORPROOF_PROVIDER
+        fi
+        if [ "$agent" = "required" ]; then
+          if [ "${BEHAVIORPROOF_PROVIDER:-}" = "anthropic" ]; then
+            if [ -z "${ANTHROPIC_API_KEY:-}" ]; then
+              echo "BehaviorProof agent=required needs the $BEHAVIORPROOF_ANTHROPIC_INPUT input." >&2
+              exit 2
+            fi
+          elif [ -z "${OPENAI_API_KEY:-}" ]; then
+            echo "BehaviorProof agent=required needs the $BEHAVIORPROOF_OPENAI_INPUT input." >&2
+            exit 2
+          fi
+        fi
+        results_args=()
+        if [ -n "${BEHAVIORPROOF_RESULTS_INPUT:-}" ]; then
+          results_args=(--results "$BEHAVIORPROOF_RESULTS_INPUT")
+        fi
+        coverage_args=()
+        if [ -n "${BEHAVIORPROOF_COVERAGE_INPUT:-}" ]; then
+          coverage_args=(--coverage "$BEHAVIORPROOF_COVERAGE_INPUT")
+        fi
+        refs_args=()
+        if [ -n "${BEHAVIORPROOF_REPOSITORY_PATH:-}" ]; then
+          refs_args=(--repository "$BEHAVIORPROOF_REPOSITORY_PATH" --base "$BEHAVIORPROOF_BASE_REF" --head "$BEHAVIORPROOF_HEAD_REF")
+        fi
+        set +e
+        node "$GITHUB_ACTION_PATH/bin/behaviorproof.mjs" report \
+          --capture "$BEHAVIORPROOF_CAPTURE_FILE" \
+          --out behaviorproof-report \
+          --agent "$agent" \
+          --enforcement "$enforcement" \
+          --head-sha "${{ steps.context.outputs.head-sha }}" \
+          --run-url "$GITHUB_SERVER_URL/$GITHUB_REPOSITORY/actions/runs/$GITHUB_RUN_ID" \
+          "${results_args[@]}" \
+          "${coverage_args[@]}" \
+          "${refs_args[@]}"
+        code=$?
+        set -e
+        if [ "$code" -eq 2 ]; then
+          echo "BehaviorProof analysis failed before a trustworthy report was produced." >&2
+          exit 2
+        fi
+        echo "exit-code=$code" >> "$GITHUB_OUTPUT"
+
+    - name: Attach the full report as a run artifact
+      if: steps.context.outputs.current == 'true'
+      # report.json, inventory.md, and the proposed catalogue.json, so the
+      # comment can point at them. Best effort: the record never depends on
+      # artifact storage. Approval needs the artifact, so a failed upload
+      # makes approval for this report fail closed.
+      uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+      continue-on-error: true
+      with:
+        name: behaviorproof-report
+        path: behaviorproof-report
+        if-no-files-found: ignore
+        retention-days: 30
+
+    - id: gate
+      env:
+        BEHAVIORPROOF_ENFORCEMENT: ${{ inputs.enforcement }}
+        BEHAVIORPROOF_STATUS_CONTEXT: ${{ inputs.status-context }}
+      if: steps.context.outputs.current == 'true'
+      name: Calculate exact-SHA review status
+      uses: actions/github-script@f28e40c7f34bde8b3046d885e986cb6290c5673b
+      with:
+        github-token: ${{ inputs.github-token }}
+        script: |
+          const fs = require('fs');
+          const crypto = require('crypto');
+          const raw = fs.readFileSync('behaviorproof-report/report.json', 'utf8');
+          const report = JSON.parse(raw);
+          const enforcement = process.env.BEHAVIORPROOF_ENFORCEMENT || '';
+          const digest = crypto.createHash('sha256').update(raw).digest('hex').slice(0, 12);
+          const sha = '${{ steps.context.outputs.head-sha }}';
+          const statusContext = process.env.BEHAVIORPROOF_STATUS_CONTEXT || '';
+          const statuses = await github.rest.repos.listCommitStatusesForRef({
+            ...context.repo,
+            ref: sha,
+            per_page: 100,
+          });
+          const previous = statuses.data.find((status) => status.context === statusContext);
+          // A report waiting for test results has no hard failure, is
+          // never green, and ignores any earlier approval; in blocking mode the
+          // status step sets it pending.
+          const waiting = report.waiting === true && !report.hardFailure;
+          const approved =
+            !waiting &&
+            previous?.state === 'success' &&
+            previous.creator?.login === 'github-actions[bot]' &&
+            /^Approved by @/.test(previous.description || '') &&
+            (previous.description || '').includes(`report:${digest}`);
+          const green =
+            enforcement === 'advisory' ||
+            (!waiting && (!report.reviewRequired || (approved && !report.hardFailure)));
+          core.setOutput('review-required', report.reviewRequired ? 'true' : 'false');
+          core.setOutput('hard-failure', report.hardFailure ? 'true' : 'false');
+          core.setOutput('approved', approved ? 'true' : 'false');
+          core.setOutput('approval', approved ? previous.description : '');
+          core.setOutput('green', green ? 'true' : 'false');
+          core.setOutput('waiting', waiting ? 'true' : 'false');
+
+    - name: Upsert PR report
+      env:
+        BEHAVIORPROOF_REPORT_BOT_LOGIN: ${{ inputs.report-bot-login }}
+      if: steps.context.outputs.current == 'true'
+      uses: actions/github-script@f28e40c7f34bde8b3046d885e986cb6290c5673b
+      with:
+        github-token: ${{ inputs.github-token }}
+        script: |
+          const fs = require('fs');
+          const body = fs.readFileSync('behaviorproof-report/report.md', 'utf8');
+          const { paginateReport } = await import(
+            `${process.env.GITHUB_ACTION_PATH}/dist/github-report.js`
+          );
+          const pages = paginateReport(body);
+          const issue_number = Number('${{ steps.context.outputs.pr-number }}');
+          const marker = '<!-- behaviorproof-report -->';
+          const reportBotLogin = process.env.BEHAVIORPROOF_REPORT_BOT_LOGIN;
+          if (!reportBotLogin) {
+            throw new Error('report-bot-login is empty: set it to the login the github-token posts as.');
+          }
+          // Only comments this token posted are the record. Anyone can quote
+          // the marker; the action never edits or deletes someone else's comment.
+          const managed = (
+            await github.paginate(github.rest.issues.listComments, {
+              ...context.repo,
+              issue_number,
+              per_page: 100,
+            })
+          ).filter((comment) =>
+            comment.user?.login === reportBotLogin && comment.body?.includes(marker),
+          ).sort((a, b) => a.id - b.id);
+          const pageNumber = (comment) =>
+            Number(comment.body?.match(/<!-- behaviorproof-report-page:(\d+) -->/)?.[1] || 1);
+          const existingByPage = new Map();
+          for (const comment of managed) {
+            const page = pageNumber(comment);
+            if (!existingByPage.has(page)) existingByPage.set(page, comment);
+          }
+
+          for (const [index, page] of pages.entries()) {
+            const existing = existingByPage.get(index + 1);
+            if (existing) {
+              await github.rest.issues.updateComment({
+                ...context.repo,
+                comment_id: existing.id,
+                body: page,
+              });
+            } else {
+              const created = await github.rest.issues.createComment({
+                ...context.repo,
+                issue_number,
+                body: page,
+              });
+              const postingLogin = created.data.user?.login;
+              if (postingLogin !== reportBotLogin) {
+                await github.rest.issues.deleteComment({
+                  ...context.repo,
+                  comment_id: created.data.id,
+                });
+                throw new Error(`report-bot-login is "${reportBotLogin}" but the github-token posts as "${postingLogin}". Set report-bot-login to "${postingLogin}".`);
+              }
+            }
+          }
+          for (const comment of managed) {
+            if (
+              pageNumber(comment) > pages.length ||
+              existingByPage.get(pageNumber(comment)) !== comment
+            ) {
+              await github.rest.issues.deleteComment({
+                ...context.repo,
+                comment_id: comment.id,
+              });
+            }
+          }
+
+    - name: Set BehaviorProof status
+      if: steps.context.outputs.current == 'true'
+      uses: actions/github-script@f28e40c7f34bde8b3046d885e986cb6290c5673b
+      env:
+        BEHAVIORPROOF_APPROVAL: ${{ steps.gate.outputs.approval }}
+        BEHAVIORPROOF_ENFORCEMENT: ${{ inputs.enforcement }}
+        BEHAVIORPROOF_STATUS_CONTEXT: ${{ inputs.status-context }}
+      with:
+        github-token: ${{ inputs.github-token }}
+        script: |
+          // The description comes from one function, pinned against
+          // .agents/ARCHITECTURE.md ("The commit status"). It restates the
+          // gate's verdict and adds the summary line's need-a-look count.
+          const fs = require('fs');
+          const { commitStatusDescription } = await import(
+            `${process.env.GITHUB_ACTION_PATH}/dist/github-report.js`
+          );
+          const report = JSON.parse(fs.readFileSync('behaviorproof-report/report.json', 'utf8'));
+          const green = '${{ steps.gate.outputs.green }}' === 'true';
+          const waiting = '${{ steps.gate.outputs.waiting }}' === 'true';
+          // This run's URL. The approve workflow follows it back from the
+          // commit status to this run's report artifact, which is the one
+          // thing a human editing the record comment cannot forge.
+          const targetUrl = `${process.env.GITHUB_SERVER_URL}/${process.env.GITHUB_REPOSITORY}/actions/runs/${process.env.GITHUB_RUN_ID}`;
+          await github.rest.repos.createCommitStatus({
+            ...context.repo,
+            sha: '${{ steps.context.outputs.head-sha }}',
+            context: process.env.BEHAVIORPROOF_STATUS_CONTEXT || '',
+            state: green ? 'success' : waiting ? 'pending' : 'failure',
+            target_url: targetUrl,
+            description: commitStatusDescription(report, {
+              enforcement: process.env.BEHAVIORPROOF_ENFORCEMENT || '',
+              approved: '${{ steps.gate.outputs.approved }}' === 'true',
+              // Read status text from the environment, never interpolate it into privileged script source.
+              approval: process.env.BEHAVIORPROOF_APPROVAL || undefined,
+              green,
+            }),
+          });

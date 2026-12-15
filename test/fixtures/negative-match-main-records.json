@@ -1,0 +1,54 @@
+[
+  {
+    "case": "negative words only in Given and When",
+    "sha256": "fcee65d3c7e3e37abf6567235f4613884f6415786cf8fcbe7714750fbf458bdc"
+  },
+  {
+    "case": "head tests capped, the matching test read",
+    "sha256": "dd8f4ff532e69e8e0c0a3ec7f8ba8231dead05a44c7f2a179687045c87cb0e08"
+  },
+  {
+    "case": "an accepted catalogue entry links the test",
+    "sha256": "565e943b137caf97c515396db50dbd2e27faaddb67b3f9c9ed618a8d488b1593"
+  },
+  {
+    "case": "caution: readable undeclared test beside an unread test file",
+    "sha256": "b9a802c3b398cdbad240e0dd1408a07d41a226327b68ac9a238508e27a931b15"
+  },
+  {
+    "case": "caution: unread reach map with lost proof",
+    "sha256": "1b7e02c9f5e05f3c82095638551bd7b1af45f7fd62e1feaa132aceed6ea86081"
+  },
+  {
+    "case": "caution: another test still proves the accepted behaviour",
+    "sha256": "78f87b55edbf34f3e59f44a3af13b5c25f005b318caf54b3fc548bc249db67c4"
+  },
+  {
+    "case": "caution: changed test has a dynamic title",
+    "sha256": "96aaab7ddbd4cf76db32c219ef2c27ea30fc8fa6bc1e2fd6c9d08385454d3612"
+  },
+  {
+    "case": "caution: head test-file cap",
+    "sha256": "0d88d801380a5525bfa4124d8635dabf1d45af2f4ab9ad3cb2aad61450050322"
+  },
+  {
+    "case": "caution: oversized description with changed helper",
+    "sha256": "48abdc82ed8eb0317d62e583d31e0bd8b49b74397712461794abccc3258f989e"
+  },
+  {
+    "case": "caution: ordinary test title resembles a capture limit",
+    "sha256": "05c83cd36030b82de14927a408b44690d64a86e056ec14b2ccde6295537fd200"
+  },
+  {
+    "case": "caution: unreadable head catalogue",
+    "sha256": "656806fd39d4e8ba5dabb926ffdc1da6ce79b33cc90f842b7ecaa24c72fd0089"
+  },
+  {
+    "case": "caution: catalogue key contains a space",
+    "sha256": "bb8e661644b68db50c3fcfcf46e58abe325301d550c10df34f7cd0dc604b721c"
+  },
+  {
+    "case": "caution: the PR itself says there is no E2E proof",
+    "sha256": "d38f97b6e5d2511004a7301922961c8631554478b7e97d3efbd12dedb3d2bdd4"
+  }
+]

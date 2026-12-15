@@ -1,0 +1,20 @@
+// No hook or CI job runs this config.
+// no-conditional-empty-object-spread stays a warning, never off or an error.
+{
+  "plugins": [],
+  "categories": { "correctness": "off" },
+  "jsPlugins": ["./tools/oxlint/anti-slop/index.ts"],
+  "ignorePatterns": [
+    ".claude/worktrees/**",
+    ".gitnexus/**",
+    "dist/**",
+    "node_modules/**",
+    "docs/proof/**",
+    "test-results/**",
+    "playwright-report/**",
+    "tools/oxlint/anti-slop/**"
+  ],
+  "rules": {
+    "anti-slop/no-conditional-empty-object-spread": "warn"
+  }
+}

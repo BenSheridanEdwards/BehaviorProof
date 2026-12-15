@@ -1,0 +1,7 @@
+{
+  "playwrightImports": ["@playwright/test", "./fixtures", "../fixtures"],
+  "assessment": {
+    "enabled": false,
+    "provider": "openai"
+  }
+}

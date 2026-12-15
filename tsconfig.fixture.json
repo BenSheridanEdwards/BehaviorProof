@@ -1,0 +1,11 @@
+{
+  "extends": "./tsconfig.json",
+  "compilerOptions": {
+    "rootDir": ".",
+    "noEmit": true,
+    "module": "ESNext",
+    "moduleResolution": "Bundler"
+  },
+  "include": ["fixture/e2e/**/*.ts", "fixture/recorder/**/*.ts"],
+  "exclude": ["dist", "node_modules"]
+}

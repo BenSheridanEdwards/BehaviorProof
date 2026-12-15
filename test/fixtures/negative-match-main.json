@@ -1,0 +1,2240 @@
+{
+  "a payment-service suite: three never declarations": {
+    "declarationProof": {
+      "declared": 5,
+      "proven": 2
+    },
+    "hardFailure": true,
+    "reviewRequired": true,
+    "reasons": 7,
+    "details": [
+      ["disagreement", null],
+      ["disagreement", null],
+      ["disagreement", null],
+      ["unproven", null],
+      ["unproven", null],
+      ["unproven", null],
+      null
+    ],
+    "summary": {
+      "behaviours": 8,
+      "complete": 5,
+      "partial": 0,
+      "missing": 3,
+      "changedTests": 5,
+      "behaviourOrientation": 100,
+      "testReadability": 100,
+      "mappingCompleteness": 63,
+      "suite": {
+        "tests": 5,
+        "readability": 100,
+        "orientation": 100,
+        "flagged": 0,
+        "skipped": 0,
+        "unread": 0
+      }
+    },
+    "behaviours": [
+      ["missing", true],
+      ["complete", true],
+      ["complete", true],
+      ["missing", true],
+      ["missing", true],
+      ["complete", false],
+      ["complete", false],
+      ["complete", false]
+    ],
+    "records": [
+      [
+        "on without a key takes the card reader and never connects",
+        false,
+        null
+      ],
+      ["on with a key pays through a brief cloudpay session", true, null],
+      ["refused key falls to a card payment and shows a banner", true, null],
+      ["custom gateway pays through the gateway the user added", false, null],
+      [
+        "unusable custom gateway takes the card reader and never connects",
+        false,
+        null
+      ]
+    ]
+  },
+  "#610: the test asserts Checkout is visible": {
+    "declarationProof": {
+      "declared": 1,
+      "proven": 0
+    },
+    "hardFailure": true,
+    "reviewRequired": true,
+    "reasons": 3,
+    "details": [["disagreement", null], ["unproven", null], null],
+    "summary": {
+      "behaviours": 2,
+      "complete": 1,
+      "partial": 0,
+      "missing": 1,
+      "changedTests": 1,
+      "behaviourOrientation": 100,
+      "testReadability": 100,
+      "mappingCompleteness": 50,
+      "suite": {
+        "tests": 1,
+        "readability": 100,
+        "orientation": 100,
+        "flagged": 0,
+        "skipped": 0,
+        "unread": 0
+      }
+    },
+    "behaviours": [["missing", true], ["complete", false]],
+    "records": [["a guest opens the empty basket", false, null]]
+  },
+  "the test asserts Checkout is hidden": {
+    "declarationProof": {
+      "declared": 1,
+      "proven": 0
+    },
+    "hardFailure": true,
+    "reviewRequired": true,
+    "reasons": 3,
+    "details": [["disagreement", null], ["unproven", null], null],
+    "summary": {
+      "behaviours": 2,
+      "complete": 1,
+      "partial": 0,
+      "missing": 1,
+      "changedTests": 1,
+      "behaviourOrientation": 100,
+      "testReadability": 100,
+      "mappingCompleteness": 50,
+      "suite": {
+        "tests": 1,
+        "readability": 100,
+        "orientation": 100,
+        "flagged": 0,
+        "skipped": 0,
+        "unread": 0
+      }
+    },
+    "behaviours": [["missing", true], ["complete", false]],
+    "records": [["a guest opens the empty basket", false, null]]
+  },
+  "a negative state: unchecked": {
+    "declarationProof": {
+      "declared": 1,
+      "proven": 0
+    },
+    "hardFailure": true,
+    "reviewRequired": true,
+    "reasons": 3,
+    "details": [["disagreement", null], ["unproven", null], null],
+    "summary": {
+      "behaviours": 2,
+      "complete": 1,
+      "partial": 0,
+      "missing": 1,
+      "changedTests": 1,
+      "behaviourOrientation": 100,
+      "testReadability": 100,
+      "mappingCompleteness": 50,
+      "suite": {
+        "tests": 1,
+        "readability": 100,
+        "orientation": 100,
+        "flagged": 0,
+        "skipped": 0,
+        "unread": 0
+      }
+    },
+    "behaviours": [["missing", true], ["complete", false]],
+    "records": [["a guest opens the empty basket", false, null]]
+  },
+  "#648: a different control": {
+    "declarationProof": {
+      "declared": 1,
+      "proven": 0
+    },
+    "hardFailure": true,
+    "reviewRequired": true,
+    "reasons": 3,
+    "details": [["disagreement", null], ["unproven", null], null],
+    "summary": {
+      "behaviours": 2,
+      "complete": 1,
+      "partial": 0,
+      "missing": 1,
+      "changedTests": 1,
+      "behaviourOrientation": 100,
+      "testReadability": 100,
+      "mappingCompleteness": 50,
+      "suite": {
+        "tests": 1,
+        "readability": 100,
+        "orientation": 100,
+        "flagged": 0,
+        "skipped": 0,
+        "unread": 0
+      }
+    },
+    "behaviours": [["missing", true], ["complete", false]],
+    "records": [["a guest opens the empty basket", false, null]]
+  },
+  "no test matches its words": {
+    "declarationProof": {
+      "declared": 1,
+      "proven": 0
+    },
+    "hardFailure": true,
+    "reviewRequired": true,
+    "reasons": 3,
+    "details": [["disagreement", null], ["unproven", null], null],
+    "summary": {
+      "behaviours": 2,
+      "complete": 1,
+      "partial": 0,
+      "missing": 1,
+      "changedTests": 1,
+      "behaviourOrientation": 100,
+      "testReadability": 100,
+      "mappingCompleteness": 50,
+      "suite": {
+        "tests": 1,
+        "readability": 100,
+        "orientation": 100,
+        "flagged": 0,
+        "skipped": 0,
+        "unread": 0
+      }
+    },
+    "behaviours": [["missing", true], ["complete", false]],
+    "records": [["a guest opens the empty basket", false, null]]
+  },
+  "a mixed positive and negative Then": {
+    "declarationProof": {
+      "declared": 1,
+      "proven": 0
+    },
+    "hardFailure": true,
+    "reviewRequired": true,
+    "reasons": 3,
+    "details": [["disagreement", null], ["unproven", null], null],
+    "summary": {
+      "behaviours": 2,
+      "complete": 1,
+      "partial": 0,
+      "missing": 1,
+      "changedTests": 1,
+      "behaviourOrientation": 100,
+      "testReadability": 100,
+      "mappingCompleteness": 50,
+      "suite": {
+        "tests": 1,
+        "readability": 100,
+        "orientation": 100,
+        "flagged": 0,
+        "skipped": 0,
+        "unread": 0
+      }
+    },
+    "behaviours": [["missing", true], ["complete", false]],
+    "records": [["a guest opens the empty basket", false, null]]
+  },
+  "a negative word only inside quotes": {
+    "declarationProof": {
+      "declared": 1,
+      "proven": 0
+    },
+    "hardFailure": true,
+    "reviewRequired": true,
+    "reasons": 3,
+    "details": [["disagreement", null], ["unproven", null], null],
+    "summary": {
+      "behaviours": 2,
+      "complete": 1,
+      "partial": 0,
+      "missing": 1,
+      "changedTests": 1,
+      "behaviourOrientation": 100,
+      "testReadability": 100,
+      "mappingCompleteness": 50,
+      "suite": {
+        "tests": 1,
+        "readability": 100,
+        "orientation": 100,
+        "flagged": 0,
+        "skipped": 0,
+        "unread": 0
+      }
+    },
+    "behaviours": [["missing", true], ["complete", false]],
+    "records": [["a guest opens the empty basket", false, null]]
+  },
+  "negative words only in Given and When": {
+    "declarationProof": {
+      "declared": 1,
+      "proven": 1
+    },
+    "hardFailure": true,
+    "reviewRequired": true,
+    "reasons": 1,
+    "details": [null],
+    "summary": {
+      "behaviours": 1,
+      "complete": 1,
+      "partial": 0,
+      "missing": 0,
+      "changedTests": 1,
+      "behaviourOrientation": 100,
+      "testReadability": 100,
+      "mappingCompleteness": 100,
+      "suite": {
+        "tests": 1,
+        "readability": 100,
+        "orientation": 100,
+        "flagged": 0,
+        "skipped": 0,
+        "unread": 0
+      }
+    },
+    "behaviours": [["complete", true]],
+    "records": [["a guest opens the empty basket", true, null]]
+  },
+  "two negative declarations match one test": {
+    "declarationProof": {
+      "declared": 2,
+      "proven": 0
+    },
+    "hardFailure": true,
+    "reviewRequired": true,
+    "reasons": 4,
+    "details": [
+      ["disagreement", null],
+      ["unproven", null],
+      ["unproven", null],
+      null
+    ],
+    "summary": {
+      "behaviours": 3,
+      "complete": 1,
+      "partial": 0,
+      "missing": 2,
+      "changedTests": 1,
+      "behaviourOrientation": 100,
+      "testReadability": 100,
+      "mappingCompleteness": 33,
+      "suite": {
+        "tests": 1,
+        "readability": 100,
+        "orientation": 100,
+        "flagged": 0,
+        "skipped": 0,
+        "unread": 0
+      }
+    },
+    "behaviours": [["missing", true], ["missing", true], ["complete", false]],
+    "records": [["a guest opens the empty basket", false, null]]
+  },
+  "one negative declaration matches two tests": {
+    "declarationProof": {
+      "declared": 1,
+      "proven": 0
+    },
+    "hardFailure": true,
+    "reviewRequired": true,
+    "reasons": 4,
+    "details": [
+      ["disagreement", null],
+      ["disagreement", null],
+      ["unproven", null],
+      null
+    ],
+    "summary": {
+      "behaviours": 3,
+      "complete": 2,
+      "partial": 0,
+      "missing": 1,
+      "changedTests": 2,
+      "behaviourOrientation": 100,
+      "testReadability": 100,
+      "mappingCompleteness": 67,
+      "suite": {
+        "tests": 2,
+        "readability": 100,
+        "orientation": 100,
+        "flagged": 0,
+        "skipped": 0,
+        "unread": 0
+      }
+    },
+    "behaviours": [["missing", true], ["complete", false], ["complete", false]],
+    "records": [
+      ["a guest opens the basket page", false, null],
+      ["a guest opens the empty basket", false, null]
+    ]
+  },
+  "the only matching test is skipped": {
+    "declarationProof": {
+      "declared": 1,
+      "proven": 0
+    },
+    "hardFailure": true,
+    "reviewRequired": true,
+    "reasons": 3,
+    "details": [["disagreement", null], ["unproven", null], null],
+    "summary": {
+      "behaviours": 2,
+      "complete": 0,
+      "partial": 1,
+      "missing": 1,
+      "changedTests": 1,
+      "behaviourOrientation": 100,
+      "testReadability": 100,
+      "mappingCompleteness": 0,
+      "suite": {
+        "tests": 1,
+        "readability": 100,
+        "orientation": 100,
+        "flagged": 0,
+        "skipped": 1,
+        "unread": 0
+      }
+    },
+    "behaviours": [["missing", true], ["partial", false]],
+    "records": [["a guest opens the empty basket", false, null]]
+  },
+  "a skipped and a running test match": {
+    "declarationProof": {
+      "declared": 1,
+      "proven": 0
+    },
+    "hardFailure": true,
+    "reviewRequired": true,
+    "reasons": 4,
+    "details": [
+      ["disagreement", null],
+      ["disagreement", null],
+      ["unproven", null],
+      null
+    ],
+    "summary": {
+      "behaviours": 3,
+      "complete": 1,
+      "partial": 1,
+      "missing": 1,
+      "changedTests": 2,
+      "behaviourOrientation": 100,
+      "testReadability": 100,
+      "mappingCompleteness": 33,
+      "suite": {
+        "tests": 2,
+        "readability": 100,
+        "orientation": 100,
+        "flagged": 0,
+        "skipped": 1,
+        "unread": 0
+      }
+    },
+    "behaviours": [["missing", true], ["partial", false], ["complete", false]],
+    "records": [
+      ["a guest opens the empty basket", false, null],
+      ["a guest opens the basket page", false, null]
+    ]
+  },
+  "the matching test's results failed": {
+    "declarationProof": {
+      "declared": 1,
+      "proven": 0
+    },
+    "hardFailure": true,
+    "reviewRequired": true,
+    "reasons": 2,
+    "details": [["disagreement", null], ["unproven", null]],
+    "summary": {
+      "behaviours": 2,
+      "complete": 0,
+      "partial": 1,
+      "missing": 1,
+      "changedTests": 1,
+      "behaviourOrientation": 100,
+      "testReadability": 100,
+      "mappingCompleteness": 0,
+      "suite": {
+        "tests": 1,
+        "readability": 100,
+        "orientation": 100,
+        "flagged": 0,
+        "skipped": 0,
+        "unread": 0
+      }
+    },
+    "behaviours": [["missing", true], ["partial", false]],
+    "records": [["a guest opens the empty basket", false, null]]
+  },
+  "the matching test's results passed": {
+    "declarationProof": {
+      "declared": 1,
+      "proven": 0
+    },
+    "hardFailure": true,
+    "reviewRequired": true,
+    "reasons": 3,
+    "details": [["disagreement", null], ["unproven", null], null],
+    "summary": {
+      "behaviours": 2,
+      "complete": 1,
+      "partial": 0,
+      "missing": 1,
+      "changedTests": 1,
+      "behaviourOrientation": 100,
+      "testReadability": 100,
+      "mappingCompleteness": 50,
+      "suite": {
+        "tests": 1,
+        "readability": 100,
+        "orientation": 100,
+        "flagged": 0,
+        "skipped": 0,
+        "unread": 0
+      }
+    },
+    "behaviours": [["missing", true], ["complete", false]],
+    "records": [["a guest opens the empty basket", false, null]]
+  },
+  "the matching test is unread": {
+    "declarationProof": {
+      "declared": 1,
+      "proven": 0
+    },
+    "hardFailure": true,
+    "reviewRequired": true,
+    "reasons": 2,
+    "details": [["disagreement", "incomplete"], ["unproven", null]],
+    "summary": {
+      "behaviours": 1,
+      "complete": 0,
+      "partial": 0,
+      "missing": 1,
+      "changedTests": 0,
+      "behaviourOrientation": 0,
+      "testReadability": 0,
+      "mappingCompleteness": 0,
+      "suite": {
+        "tests": 0,
+        "readability": 100,
+        "orientation": 100,
+        "flagged": 0,
+        "skipped": 0,
+        "unread": 0
+      }
+    },
+    "behaviours": [["missing", true]],
+    "records": []
+  },
+  "another head test is unread, the matching test read": {
+    "declarationProof": {
+      "declared": 1,
+      "proven": 0
+    },
+    "hardFailure": true,
+    "reviewRequired": true,
+    "reasons": 3,
+    "details": [["disagreement", null], ["unproven", null], null],
+    "summary": {
+      "behaviours": 2,
+      "complete": 1,
+      "partial": 0,
+      "missing": 1,
+      "changedTests": 1,
+      "behaviourOrientation": 100,
+      "testReadability": 100,
+      "mappingCompleteness": 50,
+      "suite": {
+        "tests": 1,
+        "readability": 100,
+        "orientation": 100,
+        "flagged": 0,
+        "skipped": 0,
+        "unread": 1
+      }
+    },
+    "behaviours": [["missing", true], ["complete", false]],
+    "records": [["a guest opens the empty basket", false, null]]
+  },
+  "head tests capped, the matching test read": {
+    "declarationProof": {
+      "declared": 1,
+      "proven": 0
+    },
+    "hardFailure": true,
+    "reviewRequired": true,
+    "reasons": 3,
+    "details": [["incomplete", null], ["disagreement", null], null],
+    "summary": {
+      "behaviours": 2,
+      "complete": 1,
+      "partial": 0,
+      "missing": 1,
+      "changedTests": 1,
+      "behaviourOrientation": 100,
+      "testReadability": 100,
+      "mappingCompleteness": 50,
+      "suite": {
+        "tests": 1,
+        "readability": 100,
+        "orientation": 100,
+        "flagged": 0,
+        "skipped": 0,
+        "unread": 0
+      }
+    },
+    "behaviours": [["missing", true], ["complete", false]],
+    "records": [["a guest opens the empty basket", false, null]]
+  },
+  "an accepted catalogue entry links the test": {
+    "declarationProof": {
+      "declared": 1,
+      "proven": 1
+    },
+    "hardFailure": false,
+    "reviewRequired": true,
+    "reasons": 0,
+    "details": [],
+    "summary": {
+      "behaviours": 1,
+      "complete": 1,
+      "partial": 0,
+      "missing": 0,
+      "changedTests": 1,
+      "behaviourOrientation": 100,
+      "testReadability": 100,
+      "mappingCompleteness": 100,
+      "suite": {
+        "tests": 1,
+        "readability": 100,
+        "orientation": 100,
+        "flagged": 0,
+        "skipped": 0,
+        "unread": 0
+      }
+    },
+    "behaviours": [["complete", true]],
+    "records": [["a guest opens the empty basket", true, null]]
+  },
+  "base only: the matching test was deleted": {
+    "declarationProof": {
+      "declared": 1,
+      "proven": 0
+    },
+    "hardFailure": true,
+    "reviewRequired": true,
+    "reasons": 2,
+    "details": [["disagreement", null], ["unproven", null]],
+    "summary": {
+      "behaviours": 2,
+      "complete": 0,
+      "partial": 0,
+      "missing": 2,
+      "changedTests": 1,
+      "behaviourOrientation": 0,
+      "testReadability": 0,
+      "mappingCompleteness": 0,
+      "suite": {
+        "tests": 0,
+        "readability": 100,
+        "orientation": 100,
+        "flagged": 0,
+        "skipped": 0,
+        "unread": 0
+      }
+    },
+    "behaviours": [["missing", true], ["missing", false]],
+    "records": [["a guest opens the empty basket", false, null]]
+  },
+  "base and head: the matching test changed": {
+    "declarationProof": {
+      "declared": 1,
+      "proven": 0
+    },
+    "hardFailure": true,
+    "reviewRequired": true,
+    "reasons": 3,
+    "details": [["disagreement", null], ["unproven", null], null],
+    "summary": {
+      "behaviours": 2,
+      "complete": 1,
+      "partial": 0,
+      "missing": 1,
+      "changedTests": 1,
+      "behaviourOrientation": 100,
+      "testReadability": 100,
+      "mappingCompleteness": 50,
+      "suite": {
+        "tests": 1,
+        "readability": 100,
+        "orientation": 100,
+        "flagged": 0,
+        "skipped": 0,
+        "unread": 0
+      }
+    },
+    "behaviours": [["missing", true], ["complete", false]],
+    "records": [["a guest opens the empty basket", false, "changed"]]
+  },
+  "Playwright": {
+    "declarationProof": {
+      "declared": 1,
+      "proven": 0
+    },
+    "hardFailure": true,
+    "reviewRequired": true,
+    "reasons": 3,
+    "details": [["disagreement", null], ["unproven", null], null],
+    "summary": {
+      "behaviours": 2,
+      "complete": 1,
+      "partial": 0,
+      "missing": 1,
+      "changedTests": 1,
+      "behaviourOrientation": 100,
+      "testReadability": 100,
+      "mappingCompleteness": 50,
+      "suite": {
+        "tests": 1,
+        "readability": 100,
+        "orientation": 100,
+        "flagged": 0,
+        "skipped": 0,
+        "unread": 0
+      }
+    },
+    "behaviours": [["missing", true], ["complete", false]],
+    "records": [["a guest opens the empty basket", false, null]]
+  },
+  "Cucumber": {
+    "declarationProof": {
+      "declared": 1,
+      "proven": 0
+    },
+    "hardFailure": true,
+    "reviewRequired": true,
+    "reasons": 2,
+    "details": [["disagreement", null], ["unproven", null]],
+    "summary": {
+      "behaviours": 2,
+      "complete": 0,
+      "partial": 0,
+      "missing": 2,
+      "changedTests": 1,
+      "behaviourOrientation": 100,
+      "testReadability": 100,
+      "mappingCompleteness": 0,
+      "suite": {
+        "tests": 1,
+        "readability": 100,
+        "orientation": 100,
+        "flagged": 0,
+        "skipped": 0,
+        "unread": 0
+      }
+    },
+    "behaviours": [["missing", true], ["not-proven-yet", true]],
+    "records": [["a guest opens the empty basket", false, null]]
+  },
+  "Python unittest": {
+    "declarationProof": {
+      "declared": 1,
+      "proven": 0
+    },
+    "hardFailure": true,
+    "reviewRequired": true,
+    "reasons": 3,
+    "details": [["disagreement", null], ["unproven", null], null],
+    "summary": {
+      "behaviours": 2,
+      "complete": 1,
+      "partial": 0,
+      "missing": 1,
+      "changedTests": 1,
+      "behaviourOrientation": 100,
+      "testReadability": 100,
+      "mappingCompleteness": 50,
+      "suite": {
+        "tests": 1,
+        "readability": 100,
+        "orientation": 100,
+        "flagged": 0,
+        "skipped": 0,
+        "unread": 0
+      }
+    },
+    "behaviours": [["missing", true], ["complete", false]],
+    "records": [
+      [
+        "unusable custom gateway takes the card reader and never connects",
+        false,
+        null
+      ]
+    ]
+  },
+  "Swift XCUITest": {
+    "declarationProof": {
+      "declared": 1,
+      "proven": 0
+    },
+    "hardFailure": true,
+    "reviewRequired": true,
+    "reasons": 3,
+    "details": [["disagreement", null], ["unproven", null], null],
+    "summary": {
+      "behaviours": 2,
+      "complete": 1,
+      "partial": 0,
+      "missing": 1,
+      "changedTests": 1,
+      "behaviourOrientation": 100,
+      "testReadability": 100,
+      "mappingCompleteness": 50,
+      "suite": {
+        "tests": 1,
+        "readability": 100,
+        "orientation": 100,
+        "flagged": 0,
+        "skipped": 0,
+        "unread": 0
+      }
+    },
+    "behaviours": [["missing", true], ["complete", false]],
+    "records": [["a guest opens the empty basket", false, null]]
+  },
+  "script": {
+    "declarationProof": {
+      "declared": 1,
+      "proven": 0
+    },
+    "hardFailure": true,
+    "reviewRequired": true,
+    "reasons": 3,
+    "details": [["disagreement", null], ["unproven", null], null],
+    "summary": {
+      "behaviours": 2,
+      "complete": 1,
+      "partial": 0,
+      "missing": 1,
+      "changedTests": 1,
+      "behaviourOrientation": 100,
+      "testReadability": 100,
+      "mappingCompleteness": 50,
+      "suite": {
+        "tests": 1,
+        "readability": 100,
+        "orientation": 100,
+        "flagged": 0,
+        "skipped": 0,
+        "unread": 0
+      }
+    },
+    "behaviours": [["missing", true], ["complete", false]],
+    "records": [["A guest opens the empty basket", false, null]]
+  },
+  "mixed Then, the test contradicts the positive clause": {
+    "declarationProof": {
+      "declared": 1,
+      "proven": 0
+    },
+    "hardFailure": true,
+    "reviewRequired": true,
+    "reasons": 3,
+    "details": [["disagreement", null], ["unproven", null], null],
+    "summary": {
+      "behaviours": 2,
+      "complete": 1,
+      "partial": 0,
+      "missing": 1,
+      "changedTests": 1,
+      "behaviourOrientation": 100,
+      "testReadability": 100,
+      "mappingCompleteness": 50,
+      "suite": {
+        "tests": 1,
+        "readability": 100,
+        "orientation": 100,
+        "flagged": 0,
+        "skipped": 0,
+        "unread": 0
+      }
+    },
+    "behaviours": [["missing", true], ["complete", false]],
+    "records": [["a guest opens the empty basket", false, null]]
+  },
+  "mixed Then with but, the test contradicts the positive clause": {
+    "declarationProof": {
+      "declared": 1,
+      "proven": 0
+    },
+    "hardFailure": true,
+    "reviewRequired": true,
+    "reasons": 3,
+    "details": [["disagreement", null], ["unproven", null], null],
+    "summary": {
+      "behaviours": 2,
+      "complete": 1,
+      "partial": 0,
+      "missing": 1,
+      "changedTests": 1,
+      "behaviourOrientation": 100,
+      "testReadability": 100,
+      "mappingCompleteness": 50,
+      "suite": {
+        "tests": 1,
+        "readability": 100,
+        "orientation": 100,
+        "flagged": 0,
+        "skipped": 0,
+        "unread": 0
+      }
+    },
+    "behaviours": [["missing", true], ["complete", false]],
+    "records": [["a guest opens the empty basket", false, null]]
+  },
+  "mixed Then, the test agrees with the positive clause": {
+    "declarationProof": {
+      "declared": 1,
+      "proven": 0
+    },
+    "hardFailure": true,
+    "reviewRequired": true,
+    "reasons": 3,
+    "details": [["disagreement", null], ["unproven", null], null],
+    "summary": {
+      "behaviours": 2,
+      "complete": 1,
+      "partial": 0,
+      "missing": 1,
+      "changedTests": 1,
+      "behaviourOrientation": 100,
+      "testReadability": 100,
+      "mappingCompleteness": 50,
+      "suite": {
+        "tests": 1,
+        "readability": 100,
+        "orientation": 100,
+        "flagged": 0,
+        "skipped": 0,
+        "unread": 0
+      }
+    },
+    "behaviours": [["missing", true], ["complete", false]],
+    "records": [["a guest opens the empty basket", false, null]]
+  },
+  "mixed Then, the test asserts the negated thing as present": {
+    "declarationProof": {
+      "declared": 1,
+      "proven": 0
+    },
+    "hardFailure": true,
+    "reviewRequired": true,
+    "reasons": 3,
+    "details": [["disagreement", null], ["unproven", null], null],
+    "summary": {
+      "behaviours": 2,
+      "complete": 1,
+      "partial": 0,
+      "missing": 1,
+      "changedTests": 1,
+      "behaviourOrientation": 100,
+      "testReadability": 100,
+      "mappingCompleteness": 50,
+      "suite": {
+        "tests": 1,
+        "readability": 100,
+        "orientation": 100,
+        "flagged": 0,
+        "skipped": 0,
+        "unread": 0
+      }
+    },
+    "behaviours": [["missing", true], ["complete", false]],
+    "records": [["a guest opens the empty basket", false, null]]
+  },
+  "two tests, only one does not contradict the positive clause": {
+    "declarationProof": {
+      "declared": 1,
+      "proven": 0
+    },
+    "hardFailure": true,
+    "reviewRequired": true,
+    "reasons": 4,
+    "details": [
+      ["disagreement", null],
+      ["disagreement", null],
+      ["unproven", null],
+      null
+    ],
+    "summary": {
+      "behaviours": 3,
+      "complete": 2,
+      "partial": 0,
+      "missing": 1,
+      "changedTests": 2,
+      "behaviourOrientation": 100,
+      "testReadability": 100,
+      "mappingCompleteness": 67,
+      "suite": {
+        "tests": 2,
+        "readability": 100,
+        "orientation": 100,
+        "flagged": 0,
+        "skipped": 0,
+        "unread": 0
+      }
+    },
+    "behaviours": [["missing", true], ["complete", false], ["complete", false]],
+    "records": [
+      ["a guest opens the empty basket", false, null],
+      ["a guest opens the basket page", false, null]
+    ]
+  },
+  "mixed Then with a comma, the test contradicts the positive clause": {
+    "declarationProof": {
+      "declared": 1,
+      "proven": 0
+    },
+    "hardFailure": true,
+    "reviewRequired": true,
+    "reasons": 3,
+    "details": [["disagreement", null], ["unproven", null], null],
+    "summary": {
+      "behaviours": 2,
+      "complete": 1,
+      "partial": 0,
+      "missing": 1,
+      "changedTests": 1,
+      "behaviourOrientation": 100,
+      "testReadability": 100,
+      "mappingCompleteness": 50,
+      "suite": {
+        "tests": 1,
+        "readability": 100,
+        "orientation": 100,
+        "flagged": 0,
+        "skipped": 0,
+        "unread": 0
+      }
+    },
+    "behaviours": [["missing", true], ["complete", false]],
+    "records": [["a guest opens the empty basket", false, null]]
+  },
+  "a list after never, the test hides each panel": {
+    "declarationProof": {
+      "declared": 1,
+      "proven": 0
+    },
+    "hardFailure": true,
+    "reviewRequired": true,
+    "reasons": 3,
+    "details": [["disagreement", null], ["unproven", null], null],
+    "summary": {
+      "behaviours": 2,
+      "complete": 1,
+      "partial": 0,
+      "missing": 1,
+      "changedTests": 1,
+      "behaviourOrientation": 100,
+      "testReadability": 100,
+      "mappingCompleteness": 50,
+      "suite": {
+        "tests": 1,
+        "readability": 100,
+        "orientation": 100,
+        "flagged": 0,
+        "skipped": 0,
+        "unread": 0
+      }
+    },
+    "behaviours": [["missing", true], ["complete", false]],
+    "records": [["a guest opens the empty basket", false, null]]
+  },
+  "an entry links the test under different wording": {
+    "declarationProof": {
+      "declared": 1,
+      "proven": 0
+    },
+    "hardFailure": true,
+    "reviewRequired": true,
+    "reasons": 2,
+    "details": [["disagreement", null], ["unproven", null]],
+    "summary": {
+      "behaviours": 2,
+      "complete": 1,
+      "partial": 0,
+      "missing": 1,
+      "changedTests": 1,
+      "behaviourOrientation": 100,
+      "testReadability": 100,
+      "mappingCompleteness": 50,
+      "suite": {
+        "tests": 1,
+        "readability": 100,
+        "orientation": 100,
+        "flagged": 0,
+        "skipped": 0,
+        "unread": 0
+      }
+    },
+    "behaviours": [["missing", true], ["complete", false]],
+    "records": [["a guest opens the empty basket", false, null]]
+  },
+  "an entry has the wording but links a test that is gone": {
+    "declarationProof": {
+      "declared": 1,
+      "proven": 0
+    },
+    "hardFailure": true,
+    "reviewRequired": true,
+    "reasons": 4,
+    "details": [
+      ["lost", null],
+      ["disagreement", null],
+      ["unproven", null],
+      null
+    ],
+    "summary": {
+      "behaviours": 3,
+      "complete": 1,
+      "partial": 0,
+      "missing": 2,
+      "changedTests": 1,
+      "behaviourOrientation": 100,
+      "testReadability": 100,
+      "mappingCompleteness": 33,
+      "suite": {
+        "tests": 1,
+        "readability": 100,
+        "orientation": 100,
+        "flagged": 0,
+        "skipped": 0,
+        "unread": 0
+      }
+    },
+    "behaviours": [["missing", true], ["complete", false], ["missing", true]],
+    "records": [["a guest opens the empty basket", false, null]]
+  },
+  "a long title": {
+    "declarationProof": {
+      "declared": 1,
+      "proven": 0
+    },
+    "hardFailure": true,
+    "reviewRequired": true,
+    "reasons": 3,
+    "details": [["disagreement", null], ["unproven", null], null],
+    "summary": {
+      "behaviours": 2,
+      "complete": 1,
+      "partial": 0,
+      "missing": 1,
+      "changedTests": 1,
+      "behaviourOrientation": 100,
+      "testReadability": 100,
+      "mappingCompleteness": 50,
+      "suite": {
+        "tests": 1,
+        "readability": 100,
+        "orientation": 100,
+        "flagged": 0,
+        "skipped": 0,
+        "unread": 0
+      }
+    },
+    "behaviours": [["missing", true], ["complete", false]],
+    "records": [
+      [
+        "a guest opens the empty basket and keeps looking at every part of the page and keeps looking at every part of the page and keeps looking at every part of the page and keeps looking at every part of the page and keeps looking at every part of the page and keeps looking at every part of the page",
+        false,
+        null
+      ]
+    ]
+  },
+  "a long path": {
+    "declarationProof": {
+      "declared": 1,
+      "proven": 0
+    },
+    "hardFailure": true,
+    "reviewRequired": true,
+    "reasons": 3,
+    "details": [["disagreement", null], ["unproven", null], null],
+    "summary": {
+      "behaviours": 2,
+      "complete": 1,
+      "partial": 0,
+      "missing": 1,
+      "changedTests": 1,
+      "behaviourOrientation": 100,
+      "testReadability": 100,
+      "mappingCompleteness": 50,
+      "suite": {
+        "tests": 1,
+        "readability": 100,
+        "orientation": 100,
+        "flagged": 0,
+        "skipped": 0,
+        "unread": 0
+      }
+    },
+    "behaviours": [["missing", true], ["complete", false]],
+    "records": [["a guest opens the empty basket", false, null]]
+  },
+  "a long title and a long path": {
+    "declarationProof": {
+      "declared": 1,
+      "proven": 0
+    },
+    "hardFailure": true,
+    "reviewRequired": true,
+    "reasons": 3,
+    "details": [["disagreement", null], ["unproven", null], null],
+    "summary": {
+      "behaviours": 2,
+      "complete": 1,
+      "partial": 0,
+      "missing": 1,
+      "changedTests": 1,
+      "behaviourOrientation": 100,
+      "testReadability": 100,
+      "mappingCompleteness": 50,
+      "suite": {
+        "tests": 1,
+        "readability": 100,
+        "orientation": 100,
+        "flagged": 0,
+        "skipped": 0,
+        "unread": 0
+      }
+    },
+    "behaviours": [["missing", true], ["complete", false]],
+    "records": [
+      [
+        "a guest opens the empty basket and keeps looking at every part of the page and keeps looking at every part of the page and keeps looking at every part of the page and keeps looking at every part of the page and keeps looking at every part of the page and keeps looking at every part of the page",
+        false,
+        null
+      ]
+    ]
+  },
+  "a long declaration and a long title": {
+    "declarationProof": {
+      "declared": 1,
+      "proven": 0
+    },
+    "hardFailure": true,
+    "reviewRequired": true,
+    "reasons": 3,
+    "details": [["disagreement", null], ["unproven", null], null],
+    "summary": {
+      "behaviours": 2,
+      "complete": 1,
+      "partial": 0,
+      "missing": 1,
+      "changedTests": 1,
+      "behaviourOrientation": 100,
+      "testReadability": 100,
+      "mappingCompleteness": 50,
+      "suite": {
+        "tests": 1,
+        "readability": 100,
+        "orientation": 100,
+        "flagged": 0,
+        "skipped": 0,
+        "unread": 0
+      }
+    },
+    "behaviours": [["missing", true], ["complete", false]],
+    "records": [
+      [
+        "a guest opens the empty basket and keeps looking at every part of the page and keeps looking at every part of the page and keeps looking at every part of the page and keeps looking at every part of the page and keeps looking at every part of the page and keeps looking at every part of the page",
+        false,
+        null
+      ]
+    ]
+  },
+  "connector while: the test contradicts the positive subject": {
+    "declarationProof": {
+      "declared": 1,
+      "proven": 0
+    },
+    "hardFailure": true,
+    "reviewRequired": true,
+    "reasons": 3,
+    "details": [["disagreement", null], ["unproven", null], null],
+    "summary": {
+      "behaviours": 2,
+      "complete": 1,
+      "partial": 0,
+      "missing": 1,
+      "changedTests": 1,
+      "behaviourOrientation": 100,
+      "testReadability": 100,
+      "mappingCompleteness": 50,
+      "suite": {
+        "tests": 1,
+        "readability": 100,
+        "orientation": 100,
+        "flagged": 0,
+        "skipped": 0,
+        "unread": 0
+      }
+    },
+    "behaviours": [["missing", true], ["complete", false]],
+    "records": [["a guest opens the empty basket", false, null]]
+  },
+  "connector whereas: the test contradicts the positive subject": {
+    "declarationProof": {
+      "declared": 1,
+      "proven": 0
+    },
+    "hardFailure": true,
+    "reviewRequired": true,
+    "reasons": 3,
+    "details": [["disagreement", null], ["unproven", null], null],
+    "summary": {
+      "behaviours": 2,
+      "complete": 1,
+      "partial": 0,
+      "missing": 1,
+      "changedTests": 1,
+      "behaviourOrientation": 100,
+      "testReadability": 100,
+      "mappingCompleteness": 50,
+      "suite": {
+        "tests": 1,
+        "readability": 100,
+        "orientation": 100,
+        "flagged": 0,
+        "skipped": 0,
+        "unread": 0
+      }
+    },
+    "behaviours": [["missing", true], ["complete", false]],
+    "records": [["a guest opens the empty basket", false, null]]
+  },
+  "connector yet: the test contradicts the positive subject": {
+    "declarationProof": {
+      "declared": 1,
+      "proven": 0
+    },
+    "hardFailure": true,
+    "reviewRequired": true,
+    "reasons": 3,
+    "details": [["disagreement", null], ["unproven", null], null],
+    "summary": {
+      "behaviours": 2,
+      "complete": 1,
+      "partial": 0,
+      "missing": 1,
+      "changedTests": 1,
+      "behaviourOrientation": 100,
+      "testReadability": 100,
+      "mappingCompleteness": 50,
+      "suite": {
+        "tests": 1,
+        "readability": 100,
+        "orientation": 100,
+        "flagged": 0,
+        "skipped": 0,
+        "unread": 0
+      }
+    },
+    "behaviours": [["missing", true], ["complete", false]],
+    "records": [["a guest opens the empty basket", false, null]]
+  },
+  "connector although: the test contradicts the positive subject": {
+    "declarationProof": {
+      "declared": 1,
+      "proven": 0
+    },
+    "hardFailure": true,
+    "reviewRequired": true,
+    "reasons": 3,
+    "details": [["disagreement", null], ["unproven", null], null],
+    "summary": {
+      "behaviours": 2,
+      "complete": 1,
+      "partial": 0,
+      "missing": 1,
+      "changedTests": 1,
+      "behaviourOrientation": 100,
+      "testReadability": 100,
+      "mappingCompleteness": 50,
+      "suite": {
+        "tests": 1,
+        "readability": 100,
+        "orientation": 100,
+        "flagged": 0,
+        "skipped": 0,
+        "unread": 0
+      }
+    },
+    "behaviours": [["missing", true], ["complete", false]],
+    "records": [["a guest opens the empty basket", false, null]]
+  },
+  "connector as: the test contradicts the positive subject": {
+    "declarationProof": {
+      "declared": 1,
+      "proven": 0
+    },
+    "hardFailure": true,
+    "reviewRequired": true,
+    "reasons": 3,
+    "details": [["disagreement", null], ["unproven", null], null],
+    "summary": {
+      "behaviours": 2,
+      "complete": 1,
+      "partial": 0,
+      "missing": 1,
+      "changedTests": 1,
+      "behaviourOrientation": 100,
+      "testReadability": 100,
+      "mappingCompleteness": 50,
+      "suite": {
+        "tests": 1,
+        "readability": 100,
+        "orientation": 100,
+        "flagged": 0,
+        "skipped": 0,
+        "unread": 0
+      }
+    },
+    "behaviours": [["missing", true], ["complete", false]],
+    "records": [["a guest opens the empty basket", false, null]]
+  },
+  "connector with: the test contradicts the positive subject": {
+    "declarationProof": {
+      "declared": 1,
+      "proven": 0
+    },
+    "hardFailure": true,
+    "reviewRequired": true,
+    "reasons": 3,
+    "details": [["disagreement", null], ["unproven", null], null],
+    "summary": {
+      "behaviours": 2,
+      "complete": 1,
+      "partial": 0,
+      "missing": 1,
+      "changedTests": 1,
+      "behaviourOrientation": 100,
+      "testReadability": 100,
+      "mappingCompleteness": 50,
+      "suite": {
+        "tests": 1,
+        "readability": 100,
+        "orientation": 100,
+        "flagged": 0,
+        "skipped": 0,
+        "unread": 0
+      }
+    },
+    "behaviours": [["missing", true], ["complete", false]],
+    "records": [["a guest opens the empty basket", false, null]]
+  },
+  "connector so that: the test contradicts the positive subject": {
+    "declarationProof": {
+      "declared": 1,
+      "proven": 0
+    },
+    "hardFailure": true,
+    "reviewRequired": true,
+    "reasons": 3,
+    "details": [["disagreement", null], ["unproven", null], null],
+    "summary": {
+      "behaviours": 2,
+      "complete": 1,
+      "partial": 0,
+      "missing": 1,
+      "changedTests": 1,
+      "behaviourOrientation": 100,
+      "testReadability": 100,
+      "mappingCompleteness": 50,
+      "suite": {
+        "tests": 1,
+        "readability": 100,
+        "orientation": 100,
+        "flagged": 0,
+        "skipped": 0,
+        "unread": 0
+      }
+    },
+    "behaviours": [["missing", true], ["complete", false]],
+    "records": [["a guest opens the empty basket", false, null]]
+  },
+  "connector comma: the test contradicts the positive subject": {
+    "declarationProof": {
+      "declared": 1,
+      "proven": 0
+    },
+    "hardFailure": true,
+    "reviewRequired": true,
+    "reasons": 3,
+    "details": [["disagreement", null], ["unproven", null], null],
+    "summary": {
+      "behaviours": 2,
+      "complete": 1,
+      "partial": 0,
+      "missing": 1,
+      "changedTests": 1,
+      "behaviourOrientation": 100,
+      "testReadability": 100,
+      "mappingCompleteness": 50,
+      "suite": {
+        "tests": 1,
+        "readability": 100,
+        "orientation": 100,
+        "flagged": 0,
+        "skipped": 0,
+        "unread": 0
+      }
+    },
+    "behaviours": [["missing", true], ["complete", false]],
+    "records": [["a guest opens the empty basket", false, null]]
+  },
+  "connector semicolon: the test contradicts the positive subject": {
+    "declarationProof": {
+      "declared": 1,
+      "proven": 0
+    },
+    "hardFailure": true,
+    "reviewRequired": true,
+    "reasons": 3,
+    "details": [["disagreement", null], ["unproven", null], null],
+    "summary": {
+      "behaviours": 2,
+      "complete": 1,
+      "partial": 0,
+      "missing": 1,
+      "changedTests": 1,
+      "behaviourOrientation": 100,
+      "testReadability": 100,
+      "mappingCompleteness": 50,
+      "suite": {
+        "tests": 1,
+        "readability": 100,
+        "orientation": 100,
+        "flagged": 0,
+        "skipped": 0,
+        "unread": 0
+      }
+    },
+    "behaviours": [["missing", true], ["complete", false]],
+    "records": [["a guest opens the empty basket", false, null]]
+  },
+  "connector none: the test contradicts the positive subject": {
+    "declarationProof": {
+      "declared": 1,
+      "proven": 0
+    },
+    "hardFailure": true,
+    "reviewRequired": true,
+    "reasons": 3,
+    "details": [["disagreement", null], ["unproven", null], null],
+    "summary": {
+      "behaviours": 2,
+      "complete": 1,
+      "partial": 0,
+      "missing": 1,
+      "changedTests": 1,
+      "behaviourOrientation": 100,
+      "testReadability": 100,
+      "mappingCompleteness": 50,
+      "suite": {
+        "tests": 1,
+        "readability": 100,
+        "orientation": 100,
+        "flagged": 0,
+        "skipped": 0,
+        "unread": 0
+      }
+    },
+    "behaviours": [["missing", true], ["complete", false]],
+    "records": [["a guest opens the empty basket", false, null]]
+  },
+  "connector while: the test agrees with the positive subject": {
+    "declarationProof": {
+      "declared": 1,
+      "proven": 0
+    },
+    "hardFailure": true,
+    "reviewRequired": true,
+    "reasons": 3,
+    "details": [["disagreement", null], ["unproven", null], null],
+    "summary": {
+      "behaviours": 2,
+      "complete": 1,
+      "partial": 0,
+      "missing": 1,
+      "changedTests": 1,
+      "behaviourOrientation": 100,
+      "testReadability": 100,
+      "mappingCompleteness": 50,
+      "suite": {
+        "tests": 1,
+        "readability": 100,
+        "orientation": 100,
+        "flagged": 0,
+        "skipped": 0,
+        "unread": 0
+      }
+    },
+    "behaviours": [["missing", true], ["complete", false]],
+    "records": [["a guest opens the empty basket", false, null]]
+  },
+  "Coupon and Discount are hidden: the test hides both": {
+    "declarationProof": {
+      "declared": 1,
+      "proven": 0
+    },
+    "hardFailure": true,
+    "reviewRequired": true,
+    "reasons": 3,
+    "details": [["disagreement", null], ["unproven", null], null],
+    "summary": {
+      "behaviours": 2,
+      "complete": 1,
+      "partial": 0,
+      "missing": 1,
+      "changedTests": 1,
+      "behaviourOrientation": 100,
+      "testReadability": 100,
+      "mappingCompleteness": 50,
+      "suite": {
+        "tests": 1,
+        "readability": 100,
+        "orientation": 100,
+        "flagged": 0,
+        "skipped": 0,
+        "unread": 0
+      }
+    },
+    "behaviours": [["missing", true], ["complete", false]],
+    "records": [["a guest opens the empty basket", false, null]]
+  },
+  "Coupon and Discount are hidden: the test shows Coupon": {
+    "declarationProof": {
+      "declared": 1,
+      "proven": 0
+    },
+    "hardFailure": true,
+    "reviewRequired": true,
+    "reasons": 3,
+    "details": [["disagreement", null], ["unproven", null], null],
+    "summary": {
+      "behaviours": 2,
+      "complete": 1,
+      "partial": 0,
+      "missing": 1,
+      "changedTests": 1,
+      "behaviourOrientation": 100,
+      "testReadability": 100,
+      "mappingCompleteness": 50,
+      "suite": {
+        "tests": 1,
+        "readability": 100,
+        "orientation": 100,
+        "flagged": 0,
+        "skipped": 0,
+        "unread": 0
+      }
+    },
+    "behaviours": [["missing", true], ["complete", false]],
+    "records": [["a guest opens the empty basket", false, null]]
+  },
+  "Coupon, Discount or Gift panel is not shown: the test hides each": {
+    "declarationProof": {
+      "declared": 1,
+      "proven": 0
+    },
+    "hardFailure": true,
+    "reviewRequired": true,
+    "reasons": 3,
+    "details": [["disagreement", null], ["unproven", null], null],
+    "summary": {
+      "behaviours": 2,
+      "complete": 1,
+      "partial": 0,
+      "missing": 1,
+      "changedTests": 1,
+      "behaviourOrientation": 100,
+      "testReadability": 100,
+      "mappingCompleteness": 50,
+      "suite": {
+        "tests": 1,
+        "readability": 100,
+        "orientation": 100,
+        "flagged": 0,
+        "skipped": 0,
+        "unread": 0
+      }
+    },
+    "behaviours": [["missing", true], ["complete", false]],
+    "records": [["a guest opens the empty basket", false, null]]
+  },
+  "Checkout and Pay are visible and no charge: the test hides Pay": {
+    "declarationProof": {
+      "declared": 1,
+      "proven": 0
+    },
+    "hardFailure": true,
+    "reviewRequired": true,
+    "reasons": 3,
+    "details": [["disagreement", null], ["unproven", null], null],
+    "summary": {
+      "behaviours": 2,
+      "complete": 1,
+      "partial": 0,
+      "missing": 1,
+      "changedTests": 1,
+      "behaviourOrientation": 100,
+      "testReadability": 100,
+      "mappingCompleteness": 50,
+      "suite": {
+        "tests": 1,
+        "readability": 100,
+        "orientation": 100,
+        "flagged": 0,
+        "skipped": 0,
+        "unread": 0
+      }
+    },
+    "behaviours": [["missing", true], ["complete", false]],
+    "records": [["a guest opens the empty basket", false, null]]
+  },
+  "Checkout and Pay are visible and no charge: the test shows both": {
+    "declarationProof": {
+      "declared": 1,
+      "proven": 0
+    },
+    "hardFailure": true,
+    "reviewRequired": true,
+    "reasons": 3,
+    "details": [["disagreement", null], ["unproven", null], null],
+    "summary": {
+      "behaviours": 2,
+      "complete": 1,
+      "partial": 0,
+      "missing": 1,
+      "changedTests": 1,
+      "behaviourOrientation": 100,
+      "testReadability": 100,
+      "mappingCompleteness": 50,
+      "suite": {
+        "tests": 1,
+        "readability": 100,
+        "orientation": 100,
+        "flagged": 0,
+        "skipped": 0,
+        "unread": 0
+      }
+    },
+    "behaviours": [["missing", true], ["complete", false]],
+    "records": [["a guest opens the empty basket", false, null]]
+  },
+  "rendered budget: underscores in the path": {
+    "declarationProof": {
+      "declared": 1,
+      "proven": 0
+    },
+    "hardFailure": true,
+    "reviewRequired": true,
+    "reasons": 3,
+    "details": [["disagreement", null], ["unproven", null], null],
+    "summary": {
+      "behaviours": 2,
+      "complete": 1,
+      "partial": 0,
+      "missing": 1,
+      "changedTests": 1,
+      "behaviourOrientation": 100,
+      "testReadability": 100,
+      "mappingCompleteness": 50,
+      "suite": {
+        "tests": 1,
+        "readability": 100,
+        "orientation": 100,
+        "flagged": 0,
+        "skipped": 0,
+        "unread": 0
+      }
+    },
+    "behaviours": [["missing", true], ["complete", false]],
+    "records": [["a guest opens the empty basket", false, null]]
+  },
+  "rendered budget: asterisks, angle brackets, ampersand and bar in the title": {
+    "declarationProof": {
+      "declared": 1,
+      "proven": 0
+    },
+    "hardFailure": true,
+    "reviewRequired": true,
+    "reasons": 3,
+    "details": [["disagreement", null], ["unproven", null], null],
+    "summary": {
+      "behaviours": 2,
+      "complete": 1,
+      "partial": 0,
+      "missing": 1,
+      "changedTests": 1,
+      "behaviourOrientation": 100,
+      "testReadability": 75,
+      "mappingCompleteness": 50,
+      "suite": {
+        "tests": 1,
+        "readability": 75,
+        "orientation": 100,
+        "flagged": 0,
+        "skipped": 0,
+        "unread": 0
+      }
+    },
+    "behaviours": [["missing", true], ["complete", false]],
+    "records": [
+      ["a guest opens the *empty* basket <fast> & |safe|", false, null]
+    ]
+  },
+  "rendered budget: backticks in the path": {
+    "declarationProof": {
+      "declared": 1,
+      "proven": 0
+    },
+    "hardFailure": true,
+    "reviewRequired": true,
+    "reasons": 3,
+    "details": [["disagreement", null], ["unproven", null], null],
+    "summary": {
+      "behaviours": 2,
+      "complete": 1,
+      "partial": 0,
+      "missing": 1,
+      "changedTests": 1,
+      "behaviourOrientation": 100,
+      "testReadability": 100,
+      "mappingCompleteness": 50,
+      "suite": {
+        "tests": 1,
+        "readability": 100,
+        "orientation": 100,
+        "flagged": 0,
+        "skipped": 0,
+        "unread": 0
+      }
+    },
+    "behaviours": [["missing", true], ["complete", false]],
+    "records": [["a guest opens the empty basket", false, null]]
+  },
+  "rendered budget: a title of only escapable characters": {
+    "declarationProof": {
+      "declared": 1,
+      "proven": 0
+    },
+    "hardFailure": true,
+    "reviewRequired": true,
+    "reasons": 3,
+    "details": [["disagreement", null], ["unproven", null], null],
+    "summary": {
+      "behaviours": 2,
+      "complete": 1,
+      "partial": 0,
+      "missing": 1,
+      "changedTests": 1,
+      "behaviourOrientation": 100,
+      "testReadability": 75,
+      "mappingCompleteness": 50,
+      "suite": {
+        "tests": 1,
+        "readability": 75,
+        "orientation": 100,
+        "flagged": 0,
+        "skipped": 0,
+        "unread": 0
+      }
+    },
+    "behaviours": [["missing", true], ["complete", false]],
+    "records": [
+      [
+        "*_<>|[]&\\`*_<>|[]&\\`*_<>|[]&\\`*_<>|[]&\\`*_<>|[]&\\`*_<>|[]&\\`*_<>|[]&\\`*_<>|[]&\\`*_<>|[]&\\`*_<>|[]&\\`*_<>|[]&\\`*_<>|[]&\\`*_<>|[]&\\`*_<>|[]&\\`*_<>|[]&\\`*_<>|[]&\\`*_<>|[]&\\`*_<>|[]&\\`*_<>|[]&\\`*_<>|[]&\\`*_<>|[]&\\`*_<>|[]&\\`*_<>|[]&\\`*_<>|[]&\\`*_<>|[]&\\`*_<>|[]&\\`*_<>|[]&\\`*_<>|[]&\\`*_<>|[]&\\`*_<>|[]&\\`*_<>|[]&\\`*_<>|[]&\\`*_<>|[]&\\`*_<>|[]&\\`*_<>|[]&\\`*_<>|[]&\\`*_<>|[]&\\`*_<>|[]&\\`*_<>|[]&\\`*_<>|[]&\\`",
+        false,
+        null
+      ]
+    ]
+  },
+  "rendered budget: a long escapable title and a long path": {
+    "declarationProof": {
+      "declared": 1,
+      "proven": 0
+    },
+    "hardFailure": true,
+    "reviewRequired": true,
+    "reasons": 3,
+    "details": [["disagreement", null], ["unproven", null], null],
+    "summary": {
+      "behaviours": 2,
+      "complete": 1,
+      "partial": 0,
+      "missing": 1,
+      "changedTests": 1,
+      "behaviourOrientation": 100,
+      "testReadability": 75,
+      "mappingCompleteness": 50,
+      "suite": {
+        "tests": 1,
+        "readability": 75,
+        "orientation": 100,
+        "flagged": 0,
+        "skipped": 0,
+        "unread": 0
+      }
+    },
+    "behaviours": [["missing", true], ["complete", false]],
+    "records": [
+      [
+        "a guest opens the empty basket *_<>|[]&\\`*_<>|[]&\\`*_<>|[]&\\`*_<>|[]&\\`*_<>|[]&\\`*_<>|[]&\\`*_<>|[]&\\`*_<>|[]&\\`*_<>|[]&\\`*_<>|[]&\\`*_<>|[]&\\`*_<>|[]&\\`*_<>|[]&\\`*_<>|[]&\\`*_<>|[]&\\`*_<>|[]&\\`*_<>|[]&\\`*_<>|[]&\\`*_<>|[]&\\`*_<>|[]&\\`*_<>|[]&\\`*_<>|[]&\\`*_<>|[]&\\`*_<>|[]&\\`*_<>|[]&\\`*_<>|[]&\\`*_<>|[]&\\`*_<>|[]&\\`*_<>|[]&\\`*_<>|[]&\\`",
+        false,
+        null
+      ]
+    ]
+  },
+  "caution: readable undeclared test beside an unread test file": {
+    "declarationProof": {
+      "declared": 0,
+      "proven": 0,
+      "none": true
+    },
+    "hardFailure": true,
+    "reviewRequired": true,
+    "reasons": 4,
+    "details": [
+      ["disagreement", null],
+      ["disagreement", "incomplete"],
+      null,
+      null
+    ],
+    "summary": {
+      "behaviours": 3,
+      "complete": 3,
+      "partial": 0,
+      "missing": 0,
+      "changedTests": 1,
+      "behaviourOrientation": 100,
+      "testReadability": 100,
+      "mappingCompleteness": 100,
+      "suite": {
+        "tests": 3,
+        "readability": 100,
+        "orientation": 100,
+        "flagged": 0,
+        "skipped": 0,
+        "unread": 0
+      }
+    },
+    "behaviours": [
+      ["complete", false],
+      ["complete", false],
+      ["complete", false]
+    ],
+    "records": [["downloads the monthly invoice", false, null]]
+  },
+  "caution: unread reach map with lost proof": {
+    "declarationProof": {
+      "declared": 0,
+      "proven": 0,
+      "none": true
+    },
+    "hardFailure": true,
+    "reviewRequired": true,
+    "reasons": 4,
+    "details": [
+      ["incomplete", null],
+      ["lost", null],
+      ["disagreement", null],
+      ["disagreement", null]
+    ],
+    "summary": {
+      "behaviours": 2,
+      "complete": 0,
+      "partial": 0,
+      "missing": 2,
+      "changedTests": 2,
+      "behaviourOrientation": 0,
+      "testReadability": 0,
+      "mappingCompleteness": 0,
+      "suite": {
+        "tests": 0,
+        "readability": 100,
+        "orientation": 100,
+        "flagged": 0,
+        "skipped": 0,
+        "unread": 0
+      }
+    },
+    "behaviours": [["missing", false], ["missing", false]],
+    "records": [
+      ["shows the account balance", false, null],
+      ["shows the balance after a reload", false, null]
+    ]
+  },
+  "caution: another test still proves the accepted behaviour": {
+    "declarationProof": {
+      "declared": 0,
+      "proven": 0,
+      "none": true
+    },
+    "hardFailure": true,
+    "reviewRequired": true,
+    "reasons": 1,
+    "details": [["disagreement", null]],
+    "summary": {
+      "behaviours": 1,
+      "complete": 1,
+      "partial": 0,
+      "missing": 0,
+      "changedTests": 1,
+      "behaviourOrientation": 100,
+      "testReadability": 100,
+      "mappingCompleteness": 100,
+      "suite": {
+        "tests": 1,
+        "readability": 100,
+        "orientation": 100,
+        "flagged": 0,
+        "skipped": 0,
+        "unread": 0
+      }
+    },
+    "behaviours": [["complete", false]],
+    "records": [["shows the account balance", false, null]]
+  },
+  "caution: changed test has a dynamic title": {
+    "declarationProof": {
+      "declared": 1,
+      "proven": 0
+    },
+    "hardFailure": true,
+    "reviewRequired": true,
+    "reasons": 3,
+    "details": [
+      ["disagreement", "incomplete"],
+      ["unproven", "incomplete"],
+      null
+    ],
+    "summary": {
+      "behaviours": 3,
+      "complete": 2,
+      "partial": 0,
+      "missing": 1,
+      "changedTests": 0,
+      "behaviourOrientation": 100,
+      "testReadability": 100,
+      "mappingCompleteness": 67,
+      "suite": {
+        "tests": 2,
+        "readability": 100,
+        "orientation": 100,
+        "flagged": 0,
+        "skipped": 0,
+        "unread": 0
+      }
+    },
+    "behaviours": [["missing", true], ["complete", false], ["complete", false]],
+    "records": []
+  },
+  "caution: head test-file cap": {
+    "declarationProof": {
+      "declared": 1,
+      "proven": 0
+    },
+    "hardFailure": true,
+    "reviewRequired": true,
+    "reasons": 1,
+    "details": [["incomplete", null]],
+    "summary": {
+      "behaviours": 2,
+      "complete": 0,
+      "partial": 0,
+      "missing": 2,
+      "changedTests": 0,
+      "behaviourOrientation": 0,
+      "testReadability": 0,
+      "mappingCompleteness": 0,
+      "suite": {
+        "tests": 0,
+        "readability": 100,
+        "orientation": 100,
+        "flagged": 0,
+        "skipped": 0,
+        "unread": 0
+      }
+    },
+    "behaviours": [["missing", true], ["missing", false]],
+    "records": []
+  },
+  "caution: oversized description with changed helper": {
+    "declarationProof": {
+      "descriptionUnread": true
+    },
+    "hardFailure": true,
+    "reviewRequired": true,
+    "reasons": 2,
+    "details": [["incomplete", null], null],
+    "summary": {
+      "behaviours": 2,
+      "complete": 2,
+      "partial": 0,
+      "missing": 0,
+      "changedTests": 1,
+      "behaviourOrientation": 100,
+      "testReadability": 100,
+      "mappingCompleteness": 100,
+      "suite": {
+        "tests": 2,
+        "readability": 100,
+        "orientation": 100,
+        "flagged": 0,
+        "skipped": 0,
+        "unread": 0
+      }
+    },
+    "behaviours": [["complete", false], ["complete", false]],
+    "records": [["e2e/helper.ts", false, null]]
+  },
+  "caution: ordinary test title resembles a capture limit": {
+    "declarationProof": {
+      "declared": 0,
+      "proven": 0,
+      "none": true
+    },
+    "hardFailure": true,
+    "reviewRequired": true,
+    "reasons": 3,
+    "details": [["disagreement", null], null, null],
+    "summary": {
+      "behaviours": 3,
+      "complete": 3,
+      "partial": 0,
+      "missing": 0,
+      "changedTests": 1,
+      "behaviourOrientation": 100,
+      "testReadability": 100,
+      "mappingCompleteness": 100,
+      "suite": {
+        "tests": 3,
+        "readability": 100,
+        "orientation": 100,
+        "flagged": 0,
+        "skipped": 0,
+        "unread": 0
+      }
+    },
+    "behaviours": [
+      ["complete", false],
+      ["complete", false],
+      ["complete", false]
+    ],
+    "records": [
+      ["shows 20 entries, more than the record usually displays", false, null]
+    ]
+  },
+  "caution: unreadable head catalogue": {
+    "declarationProof": {
+      "declared": 0,
+      "proven": 0,
+      "none": true
+    },
+    "hardFailure": true,
+    "reviewRequired": true,
+    "reasons": 2,
+    "details": [["incomplete", null], ["incomplete", null]],
+    "summary": {
+      "behaviours": 1,
+      "complete": 1,
+      "partial": 0,
+      "missing": 0,
+      "changedTests": 0,
+      "behaviourOrientation": 100,
+      "testReadability": 100,
+      "mappingCompleteness": 100,
+      "suite": {
+        "tests": 1,
+        "readability": 100,
+        "orientation": 100,
+        "flagged": 0,
+        "skipped": 0,
+        "unread": 0
+      }
+    },
+    "behaviours": [["complete", false]],
+    "records": []
+  },
+  "caution: catalogue key contains a space": {
+    "declarationProof": {
+      "declared": 0,
+      "proven": 0,
+      "none": true
+    },
+    "hardFailure": true,
+    "reviewRequired": true,
+    "reasons": 3,
+    "details": [["lost", null], ["disagreement", null], ["disagreement", null]],
+    "summary": {
+      "behaviours": 2,
+      "complete": 0,
+      "partial": 0,
+      "missing": 2,
+      "changedTests": 2,
+      "behaviourOrientation": 0,
+      "testReadability": 0,
+      "mappingCompleteness": 0,
+      "suite": {
+        "tests": 0,
+        "readability": 100,
+        "orientation": 100,
+        "flagged": 0,
+        "skipped": 0,
+        "unread": 0
+      }
+    },
+    "behaviours": [["missing", false], ["missing", false]],
+    "records": [
+      ["shows the account balance", false, null],
+      ["shows the balance after a reload", false, null]
+    ]
+  },
+  "caution: the PR itself says there is no E2E proof": {
+    "declarationProof": {
+      "declared": 1,
+      "proven": 0
+    },
+    "hardFailure": true,
+    "reviewRequired": true,
+    "reasons": 2,
+    "details": [["unproven", null], null],
+    "summary": {
+      "behaviours": 3,
+      "complete": 2,
+      "partial": 0,
+      "missing": 1,
+      "changedTests": 0,
+      "behaviourOrientation": 100,
+      "testReadability": 100,
+      "mappingCompleteness": 67,
+      "suite": {
+        "tests": 2,
+        "readability": 100,
+        "orientation": 100,
+        "flagged": 0,
+        "skipped": 0,
+        "unread": 0
+      }
+    },
+    "behaviours": [["missing", true], ["complete", false], ["complete", false]],
+    "records": []
+  }
+}

@@ -1,0 +1,13 @@
+import type { BehaviourDeclaration, TestFact } from "./types.js";
+export declare const DECLARATION_MATCH_PERCENT = 55;
+export declare function declaredOutcome(declaration: BehaviourDeclaration): string;
+export declare function negativeOutcome(declaration: BehaviourDeclaration): boolean;
+export declare function assertionSupports(declaration: BehaviourDeclaration, test: TestFact): boolean;
+export declare function wordScore(declaration: BehaviourDeclaration, test: TestFact): number;
+export declare function actionWords(declaration: BehaviourDeclaration): Set<string>;
+export declare function sharedWords(declaration: BehaviourDeclaration, test: TestFact): Set<string>;
+export declare function overlap(declaration: BehaviourDeclaration, test: TestFact): number;
+export declare function negativeOverlap(declaration: BehaviourDeclaration, test: TestFact): number;
+export declare function proseDeclares(lines: readonly string[]): (test: TestFact) => boolean;
+export declare function namedTestAt(refusal: string): number | undefined;
+export declare function overlapRefusalReason(declaration: BehaviourDeclaration, tests: TestFact[], matching?: TestFact): string;

@@ -1,0 +1,37 @@
+import { type SwiftToken } from "./xcuitest-scan.js";
+export type SwiftScope = {
+    source: string;
+    apps: Set<string>;
+    values: Map<string, SwiftToken[]>;
+    instances: Map<string, SwiftToken[]>;
+    decisions: Map<string, SwiftToken[]>;
+    unstable: Set<string>;
+    shadowed: Set<string>;
+    savedReads: Set<string>;
+    testCases: Set<string>;
+    callbacks: Set<string>;
+    localCallbacks: Map<string, Set<string>>;
+    helper?: string;
+};
+export type SwiftCall = {
+    name: string;
+    receiver: SwiftToken[];
+    args: SwiftToken[][];
+    tokens: SwiftToken[];
+    start: number;
+    end: number;
+};
+export declare function swiftWords(name: string): string;
+export declare function swiftText(tokens: SwiftToken[], source: string): string;
+export declare function swiftCode(tokens: SwiftToken[], scope: SwiftScope): string;
+export declare function resolveSwift(tokens: SwiftToken[], scope: SwiftScope, active?: Set<string>): SwiftToken[];
+export declare function swiftCalls(tokens: SwiftToken[]): SwiftCall[];
+export declare function isSwiftApp(tokens: SwiftToken[], scope: SwiftScope): boolean;
+export declare function swiftElement(input: SwiftToken[], scope: SwiftScope): string | undefined;
+export declare function swiftLocator(input: SwiftToken[], scope: SwiftScope): string | undefined;
+export declare function swiftTarget(input: SwiftToken[], scope: SwiftScope): string;
+export declare function waitPhrase(call: SwiftCall, scope: SwiftScope): string;
+export declare function swiftAssertion(call: SwiftCall, scope: SwiftScope): string;
+export declare function swiftInteraction(call: SwiftCall, scope: SwiftScope): string | undefined;
+export declare function swiftMay(phrase: string): string;
+export declare function isSwiftExpectationWait(call: SwiftCall): boolean;

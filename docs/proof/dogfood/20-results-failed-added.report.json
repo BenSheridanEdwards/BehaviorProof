@@ -1,0 +1,240 @@
+{
+  "schemaVersion": 1,
+  "declarationProof": {
+    "declared": 1,
+    "proven": 0
+  },
+  "catalogueEvidence": {
+    "changed": true,
+    "newKeys": [
+      "refunds-a-payment"
+    ]
+  },
+  "reviewRequired": true,
+  "hardFailure": false,
+  "hardFailureReasons": [],
+  "results": {
+    "readable": true,
+    "runId": 501,
+    "runUrl": "https://github.com/acme/sessions/actions/runs/501",
+    "attempt": 1,
+    "workflowPath": ".github/workflows/tests.yml",
+    "workflowChanged": false,
+    "artifactSha256": "c0dc148c77f04cae832d23e2e543f37378dcdf2887d91ef7ceca3da7d61bb25e",
+    "commitSha": "5ca1ab1e5ca1ab1e5ca1ab1e5ca1ab1e5ca1ab1e",
+    "joined": [
+      {
+        "testId": "e2e/payment.spec.ts::b028f2d885ea",
+        "outcome": "passed",
+        "readByPolicy": true,
+        "path": "e2e/payment.spec.ts",
+        "line": 2
+      },
+      {
+        "testId": "e2e/payment.spec.ts::d7eda3b38b95",
+        "outcome": "failed",
+        "readByPolicy": true,
+        "path": "e2e/payment.spec.ts",
+        "line": 3,
+        "message": "expected \"Refund issued\" to be visible"
+      }
+    ],
+    "unmatched": []
+  },
+  "summary": {
+    "behaviours": 2,
+    "complete": 1,
+    "partial": 1,
+    "missing": 0,
+    "changedTests": 1,
+    "behaviourOrientation": 100,
+    "testReadability": 100,
+    "mappingCompleteness": 50,
+    "suite": {
+      "tests": 2,
+      "readability": 100,
+      "orientation": 100,
+      "flagged": 0,
+      "skipped": 0,
+      "unread": 0
+    }
+  },
+  "behaviours": [
+    {
+      "id": "BP-94F03264",
+      "key": "refunds-a-payment",
+      "feature": "Refunds",
+      "given": "the user has an order",
+      "when": "the user refunds it",
+      "then": [
+        "a refund is issued"
+      ],
+      "statement": "Given the user has an order, when the user refunds it, then a refund is issued.",
+      "mapping": "partial",
+      "confidence": "medium",
+      "change": "added",
+      "declaredInPr": true,
+      "testEvidence": [
+        {
+          "id": "e2e/payment.spec.ts::d7eda3b38b95",
+          "path": "e2e/payment.spec.ts",
+          "line": 3,
+          "title": "refunds a payment",
+          "suite": [],
+          "interactions": [
+            "goto",
+            "click"
+          ],
+          "assertions": [
+            "toBeVisible"
+          ],
+          "semanticLocators": [
+            "getByRole",
+            "getByText"
+          ],
+          "steps": [
+            "opens \"/orders/1\"",
+            "clicks the \"Refund\" button"
+          ],
+          "expectations": [
+            "the \"Refund issued\" text is visible"
+          ],
+          "orientation": {
+            "score": 100,
+            "deductions": []
+          },
+          "readability": {
+            "score": 100,
+            "deductions": []
+          },
+          "sourceHash": "b43c3ba3ce1621dfa3994912ffa6038ec8b49a166268cd9dd7e7dfdb2df5021c",
+          "source": "test('refunds a payment', async ({ page }) => { await page.goto('/orders/1'); await page.getByRole('button', { name: 'Refund' }).click(); await expect(page.getByText('Refund issued')).toBeVisible(); })",
+          "needsResults": true
+        }
+      ],
+      "rationale": "The committed catalogue maps this declared wording to approved test IDs with interaction and assertion evidence.",
+      "resultsTookProof": true
+    },
+    {
+      "id": "BP-1BCA8DC7",
+      "key": "pays-by-card",
+      "feature": "Paying",
+      "given": "the user is at checkout",
+      "when": "the user pays by card",
+      "then": [
+        "the payment completes"
+      ],
+      "statement": "Given the user is at checkout, when the user pays by card, then the payment completes.",
+      "mapping": "complete",
+      "confidence": "low",
+      "change": "unchanged",
+      "declaredInPr": false,
+      "testEvidence": [
+        {
+          "id": "e2e/payment.spec.ts::b028f2d885ea",
+          "path": "e2e/payment.spec.ts",
+          "line": 2,
+          "title": "pays by card",
+          "suite": [],
+          "interactions": [
+            "goto",
+            "click"
+          ],
+          "assertions": [
+            "toBeVisible"
+          ],
+          "semanticLocators": [
+            "getByRole",
+            "getByText"
+          ],
+          "steps": [
+            "opens \"/checkout\"",
+            "clicks the \"Pay\" button"
+          ],
+          "expectations": [
+            "the \"Payment complete\" text is visible"
+          ],
+          "orientation": {
+            "score": 100,
+            "deductions": []
+          },
+          "readability": {
+            "score": 100,
+            "deductions": []
+          },
+          "sourceHash": "699dec2db650f69aecea7ebb0d8d5ab4ff3132e19e550f959cb573f5ab20ecda",
+          "source": "test('pays by card', async ({ page }) => { await page.goto('/checkout'); await page.getByRole('button', { name: 'Pay' }).click(); await expect(page.getByText('Payment complete')).toBeVisible(); })",
+          "needsResults": true
+        }
+      ],
+      "rationale": "Wording derived from the test's own actions and assertions; accept it into the catalogue to make it durable."
+    }
+  ],
+  "gaps": [
+    {
+      "severity": "high",
+      "description": "Test \"refunds a payment\" (e2e/payment.spec.ts) failed: \"expected \"Refund issued\" to be visible\".",
+      "source": "results"
+    },
+    {
+      "severity": "high",
+      "description": "BP-94F03264 has no complete E2E proof (mapping: partial).",
+      "behaviourKey": "refunds-a-payment",
+      "source": "declared"
+    }
+  ],
+  "signOffGaps": 2,
+  "testChanges": [
+    {
+      "path": "e2e/payment.spec.ts",
+      "status": "added",
+      "testId": "e2e/payment.spec.ts::d7eda3b38b95",
+      "title": "refunds a payment"
+    }
+  ],
+  "changeRecords": [
+    {
+      "path": "e2e/payment.spec.ts",
+      "line": 3,
+      "status": "added",
+      "kind": "test",
+      "title": "refunds a payment",
+      "now": {
+        "statement": "Given the user has an order, when the user refunds it, then a refund is issued.",
+        "source": "catalogue"
+      },
+      "declared": true,
+      "intent": "ambiguous",
+      "orientation": {
+        "score": 100,
+        "deductions": []
+      },
+      "readability": {
+        "score": 100,
+        "deductions": []
+      },
+      "source": {
+        "head": "test('refunds a payment', async ({ page }) => { await page.goto('/orders/1'); await page.getByRole('button', { name: 'Refund' }).click(); await expect(page.getByText('Refund issued')).toBeVisible(); })"
+      },
+      "results": "failed"
+    }
+  ],
+  "intentReviews": [
+    {
+      "path": "e2e/payment.spec.ts",
+      "testId": "e2e/payment.spec.ts::d7eda3b38b95",
+      "classification": "ambiguous",
+      "prMatches": true,
+      "rationale": "The PR declares textually matching behaviour, but a deterministic scan cannot prove whether the changed test implements that intent.",
+      "source": "deterministic"
+    }
+  ],
+  "unparsed": [],
+  "catalogueChange": {
+    "added": [
+      "refunds-a-payment"
+    ],
+    "changed": [],
+    "removed": []
+  }
+}

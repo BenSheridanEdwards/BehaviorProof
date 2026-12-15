@@ -1,0 +1,11 @@
+import type { SwiftInspection } from "./xcuitest-inspect.js";
+import type { SwiftMethod } from "./xcuitest-blocks.js";
+import { type SwiftCall, type SwiftScope } from "./xcuitest-phrases.js";
+import { type SwiftStatement, type SwiftToken } from "./xcuitest-scan.js";
+export declare function swiftLiteral(tokens: SwiftToken[]): boolean;
+export declare function swiftAssignmentTarget(tokens: SwiftToken[], scope: SwiftScope, declaration: boolean): SwiftToken[];
+export declare function swiftStatementsDeep(statements: SwiftStatement[]): SwiftStatement[];
+export declare function unstableSwift(method: SwiftMethod): Set<string>;
+export declare function bindSwiftHelper(method: SwiftMethod, call: SwiftCall, scope: SwiftScope): SwiftScope;
+export declare function expireSwiftSavedReads(statement: SwiftStatement, scope: SwiftScope): void;
+export declare function swiftAssignment(tokens: SwiftToken[], scope: SwiftScope, result: SwiftInspection): void;

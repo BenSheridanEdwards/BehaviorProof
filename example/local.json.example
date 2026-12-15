@@ -1,0 +1,4 @@
+{
+  "anthropicApiKey": "replace-me-or-use-ANTHROPIC_API_KEY-instead",
+  "openaiApiKey": "replace-me-or-use-OPENAI_API_KEY-instead"
+}

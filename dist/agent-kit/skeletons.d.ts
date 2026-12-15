@@ -1,0 +1,11 @@
+export declare const KIT_MARKER = "<!-- behaviorproof-kit -->";
+export declare const LOCAL_MARKER = "<!-- behaviorproof-local -->";
+export type SkeletonFile = {
+    relativePath: string;
+    content: string;
+    /** When true, init never overwrites an existing file. */
+    preserveIfPresent: boolean;
+};
+export declare const AGENTS_SKELETON = "<!-- behaviorproof-kit -->\n# Agent guidance\n\nThis file is the canonical index for every agent and every human. Vendor files\nsuch as `CLAUDE.md` defer here and add only vendor-specific tooling.\n\n## Kit rules\n\n- One canonical index (this file). Keep it under sixty lines.\n- Every pointer row names a trigger and a file.\n- Agent-facing files live under `.agents/`, not at the repository root.\n- Write in plain English. Short sentences, simple words, active voice.\n\n## Read before you act\n\n| Before you...                           | Read                                         |\n| --------------------------------------- | -------------------------------------------- |\n| change anything                         | `.agents/NORTH_STAR.md`                      |\n| name a type, field, section, or concept | `.agents/CONTEXT.md`                         |\n| write code, a test, a commit, or a PR   | `.agents/CONVENTIONS.md`                     |\n| change architecture or hard decisions   | `.agents/ARCHITECTURE.md` and `.agents/adr/` |\n| open or update a PR                     | `.agents/DEFINITION_OF_DONE.md`              |\n| write or judge an example               | `.agents/examples/`                          |\n| make a decision that is hard to reverse | `.agents/adr/`, then add one                 |\n\n`npm run agents:check` verifies this file and every path it names.\n\n## Agent skills\n\n### Issue tracker\n\nSee `.agents/issue-tracker.md`.\n\n### Domain docs\n\nSee `.agents/domain.md`. The glossary is `.agents/CONTEXT.md` and decisions live in `.agents/adr/`.\n";
+export declare const CLAUDE_SKELETON = "<!-- behaviorproof-kit -->\n# Claude adapter\n\nStart with `AGENTS.md`. It is the source of truth for this repository. This\nfile adds only Claude Code tooling.\n\n- Keep curated content above any generated blocks.\n- Machine-specific hooks and permissions belong in ignored local settings.\n";
+export declare const NON_ENTRY_SKELETONS: SkeletonFile[];

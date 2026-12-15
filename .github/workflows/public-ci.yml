@@ -1,0 +1,125 @@
+# The public repository's check. It runs the checks that
+# .agents/DEFINITION_OF_DONE.md asks every contributor to run, so a green run
+# on your machine and a green check here mean the same thing. It runs on
+# GitHub's hosted runners, uses no secrets and has a read-only token.
+#
+# Every job runs only in the public repository. The private repository this
+# one is exported from skips them. public-release.yml calls this workflow
+# before it publishes.
+name: Public CI
+
+on:
+  pull_request:
+  push:
+    branches: [main]
+  workflow_call:
+
+concurrency:
+  group: ${{ github.workflow }}-${{ github.event_name == 'pull_request' && github.event.pull_request.number || github.sha }}
+  cancel-in-progress: ${{ github.event_name == 'pull_request' }}
+
+permissions:
+  contents: read
+
+jobs:
+  # gitleaks on the checked-out tree, before anything is installed. Then
+  # `pnpm run check` without its test step, then the other checks in the
+  # Definition of Done, in the order .husky/pre-push runs them.
+  verify:
+    if: github.repository == 'BenSheridanEdwards/BehaviorProof'
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    env:
+      npm_config_update_notifier: "false"
+    steps:
+      - uses: actions/checkout@34e114876b0b11c390a56381ad16ebd13914f8d5
+        with:
+          persist-credentials: false
+      - name: gitleaks
+        run: |
+          docker run --rm -v "$PWD:/repo" ghcr.io/gitleaks/gitleaks:v8.30.1@sha256:c00b6bd0aeb3071cbcb79009cb16a60dd9e0a7c60e2be9ab65d25e6bc8abbb7f dir /repo --config /repo/.gitleaks.toml --redact --no-banner --exit-code 1
+      - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020
+        with:
+          node-version: 22
+      - name: Install pnpm
+        run: |
+          npm install --prefix "$RUNNER_TEMP/pnpm" pnpm@11.3.0 --ignore-scripts
+          echo "$RUNNER_TEMP/pnpm/node_modules/.bin" >> "$GITHUB_PATH"
+      - run: pnpm install --frozen-lockfile --ignore-scripts
+      - run: pnpm run build
+      - run: pnpm run typecheck
+      - run: pnpm run lint
+      - run: pnpm run lint:anti-slop
+      - run: pnpm run format:check
+      - run: pnpm run slop:vendor:check
+      - run: pnpm run dist:check
+      - run: pnpm run demo:check
+      - run: pnpm run inventory:check
+      - run: pnpm run compare:check
+      - run: pnpm run agents:check
+      - run: pnpm run rules:check
+      - run: pnpm run prd:check
+      - run: pnpm run pack:check
+      - run: pnpm run audit:check
+      - name: actionlint
+        run: docker run --rm -v "$PWD:/repo" -w /repo rhysd/actionlint@sha256:b1934ee5f1c509618f2508e6eb47ee0d3520686341fec936f3b79331f9315667 -shellcheck= -pyflakes=
+
+  # The test step of `pnpm run check`, one job per Vitest project in
+  # vitest.config.ts, so the whole suite finishes in reasonable time.
+  test:
+    if: github.repository == 'BenSheridanEdwards/BehaviorProof'
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    strategy:
+      fail-fast: false
+      matrix:
+        project:
+          - unit
+          - github-e2e-approval-0
+          - github-e2e-approval-1
+          - github-e2e-rest-0
+          - github-e2e-rest-1
+    env:
+      npm_config_update_notifier: "false"
+      VITEST_PROJECT: ${{ matrix.project }}
+    steps:
+      - uses: actions/checkout@34e114876b0b11c390a56381ad16ebd13914f8d5
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020
+        with:
+          node-version: 22
+      - name: Install pnpm
+        run: |
+          npm install --prefix "$RUNNER_TEMP/pnpm" pnpm@11.3.0 --ignore-scripts
+          echo "$RUNNER_TEMP/pnpm/node_modules/.bin" >> "$GITHUB_PATH"
+      - run: pnpm install --frozen-lockfile --ignore-scripts
+      - run: pnpm run build
+      - run: pnpm exec vitest run --project "$VITEST_PROJECT"
+
+  # The fixture's Playwright suite, its recording run and coverage check, and
+  # the React sample's run through the shipped recorder.
+  fixture:
+    if: github.repository == 'BenSheridanEdwards/BehaviorProof'
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    env:
+      npm_config_update_notifier: "false"
+    steps:
+      - uses: actions/checkout@34e114876b0b11c390a56381ad16ebd13914f8d5
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020
+        with:
+          node-version: 22
+      - name: Install pnpm
+        run: |
+          npm install --prefix "$RUNNER_TEMP/pnpm" pnpm@11.3.0 --ignore-scripts
+          echo "$RUNNER_TEMP/pnpm/node_modules/.bin" >> "$GITHUB_PATH"
+      - run: pnpm install --frozen-lockfile --ignore-scripts
+      - run: pnpm run build
+      - run: pnpm exec playwright install --with-deps chromium
+      - run: pnpm exec playwright test
+      - run: pnpm run fixture:coverage
+      - run: pnpm run fixture:coverage:check
+      - run: pnpm run sample:e2e

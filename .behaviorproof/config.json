@@ -1,0 +1,60 @@
+{
+  "playwrightImports": ["@playwright/test"],
+  "scripts": ["product-e2e/*-e2e.ts"],
+  "ignore": [
+    "test/",
+    "scripts/",
+    "docs/",
+    ".agents/",
+    ".husky/",
+    ".oxlintrc.json",
+    ".oxlintrc.advisory.json",
+    "eslint.config.js",
+    "eslint.declarative.config.js",
+    "biome.json",
+    "vitest.config.ts",
+    "commitlint.config.ts",
+    "sample/"
+  ],
+  "assessment": {
+    "enabled": false,
+    "model": "gpt-5.4"
+  },
+  "reach": {
+    "src/report-headline.ts": ["bp-bf976ff4"],
+    "fixture/server.mjs": [
+      "expired-session-refusal",
+      "guest-join-hidden",
+      "listener-reconnect",
+      "malformed-link",
+      "session-creation",
+      "session-heading-guest",
+      "session-heading-live",
+      "session-list"
+    ],
+    "fixture/app/layout.mjs": [
+      "expired-session-refusal",
+      "guest-join-hidden",
+      "listener-reconnect",
+      "malformed-link",
+      "session-creation",
+      "session-heading-guest",
+      "session-heading-live",
+      "session-list"
+    ],
+    "fixture/app/sessions.mjs": ["session-list", "expired-session-refusal"],
+    "fixture/app/live.mjs": ["listener-reconnect", "session-heading-live"],
+    "fixture/app/guest.mjs": ["guest-join-hidden", "session-heading-guest"],
+    "fixture/app/new-session.mjs": ["session-creation"],
+    "fixture/app/not-found.mjs": ["malformed-link"],
+    "fixture/app/browser/sessions.js": [
+      "session-list",
+      "expired-session-refusal"
+    ],
+    "fixture/app/browser/live.js": [
+      "listener-reconnect",
+      "session-heading-live"
+    ],
+    "fixture/app/browser/new-session.js": ["session-creation"]
+  }
+}

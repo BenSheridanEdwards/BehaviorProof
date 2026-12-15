@@ -1,0 +1,33 @@
+export type Call = {
+    name: string;
+    args: string[][];
+    start: number;
+    end: number;
+};
+export type Scope = {
+    drivers: Set<string>;
+    values: Map<string, string>;
+    helper?: string;
+    decisions?: Map<string, string>;
+    unstable?: Set<string>;
+    contexts?: Map<string, Call>;
+    dictionaries?: Map<string, string[]>;
+    reads?: Set<string>;
+    suppressOutcomes?: boolean;
+    asserting?: boolean;
+    testCases?: Set<string>;
+    aliases?: Map<string, string>;
+};
+export declare const displayName: (name: string) => string;
+export declare const words: (name: string) => string;
+export declare function codeSpan(tokens: string[]): string;
+export declare function calls(tokens: string[]): Call[];
+export declare function driver(name: string, scope: Scope): boolean;
+export declare function driverRead(tokens: string[], scope: Scope): boolean;
+export declare function literal(tokens: string[]): string | undefined;
+export declare function target(tokens: string[], scope: Scope, fallback?: string): string;
+export declare function assertion(call: Call, scope: Scope): string;
+export declare function assertionCall(call: Call, scope: Scope): Call | undefined;
+export declare function mockAssertion(call: Call): string | undefined;
+export declare function scenarioSetup(call: Call, scope?: Scope): string[];
+export declare function waitOutcome(method: string, argument: string[] | undefined, scope: Scope): string;

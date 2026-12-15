@@ -1,0 +1,560 @@
+{
+  "schemaVersion": 1,
+  "declarationProof": {
+    "declared": 0,
+    "proven": 0,
+    "none": true
+  },
+  "reviewRequired": false,
+  "hardFailure": false,
+  "hardFailureReasons": [],
+  "summary": {
+    "behaviours": 8,
+    "complete": 8,
+    "partial": 0,
+    "missing": 0,
+    "changedTests": 0,
+    "behaviourOrientation": 100,
+    "testReadability": 100,
+    "mappingCompleteness": 100,
+    "suite": {
+      "scriptsConfigured": true,
+      "tests": 8,
+      "readability": 100,
+      "orientation": 100,
+      "flagged": 0,
+      "skipped": 0,
+      "unread": 0
+    }
+  },
+  "behaviours": [
+    {
+      "id": "BP-0D995FE7",
+      "key": "listener-reconnect",
+      "feature": "Session resilience",
+      "given": "a listener loses connectivity during a live session",
+      "when": "the listener reconnects",
+      "then": [
+        "the session shows as connected",
+        "the transcript becomes visible"
+      ],
+      "statement": "Given a listener loses connectivity during a live session, when the listener reconnects, then the session shows as connected and the transcript becomes visible.",
+      "mapping": "complete",
+      "confidence": "low",
+      "change": "unchanged",
+      "declaredInPr": false,
+      "testEvidence": [
+        {
+          "id": "fixture/e2e/live.spec.ts::36dc5dbb72a9",
+          "path": "fixture/e2e/live.spec.ts",
+          "line": 5,
+          "title": "resumes the transcript after reconnect",
+          "suite": [],
+          "interactions": [
+            "goto",
+            "click"
+          ],
+          "assertions": [
+            "toBeVisible"
+          ],
+          "assertionCounts": [
+            2
+          ],
+          "semanticLocators": [
+            "getByRole",
+            "getByText"
+          ],
+          "steps": [
+            "opens \"/sessions/live\"",
+            "clicks the \"Reconnect\" button"
+          ],
+          "stepHelpers": {
+            "opens \"/sessions/live\"": "reconnect",
+            "clicks the \"Reconnect\" button": "reconnect"
+          },
+          "expectations": [
+            "the \"Connected\" text is visible",
+            "the \"Transcript\" heading is visible"
+          ],
+          "orientation": {
+            "score": 100,
+            "deductions": []
+          },
+          "readability": {
+            "score": 100,
+            "deductions": []
+          },
+          "sourceHash": "dc8ca67af3e1bcb17bc12e620990c4a92373a3a313fbe82feea3db69ab40a324",
+          "source": "test(\"resumes the transcript after reconnect\", async ({ page }) => {\n  await reconnect(page);\n  await expect(page.getByText(\"Connected\")).toBeVisible();\n  await expect(page.getByRole(\"heading\", { name: \"Transcript\" })).toBeVisible();\n})"
+        }
+      ],
+      "rationale": "Wording derived from the test's own actions and assertions; accept it into the catalogue to make it durable."
+    },
+    {
+      "id": "BP-C61DF11D",
+      "key": "session-heading-live",
+      "feature": "Finding a session",
+      "given": "the user opens the live session view",
+      "when": "the page loads",
+      "then": [
+        "the session heading is visible"
+      ],
+      "statement": "Given the user opens the live session view, when the page loads, then the session heading is visible.",
+      "mapping": "complete",
+      "confidence": "low",
+      "change": "unchanged",
+      "declaredInPr": false,
+      "testEvidence": [
+        {
+          "id": "fixture/e2e/live.spec.ts::f6077dab6383",
+          "path": "fixture/e2e/live.spec.ts",
+          "line": 12,
+          "title": "shows the session heading for the live view",
+          "suite": [],
+          "interactions": [
+            "goto"
+          ],
+          "assertions": [
+            "toBeVisible"
+          ],
+          "semanticLocators": [
+            "getByRole"
+          ],
+          "steps": [
+            "opens \"/sessions/live\""
+          ],
+          "expectations": [
+            "the \"Product review\" heading is visible"
+          ],
+          "orientation": {
+            "score": 100,
+            "deductions": []
+          },
+          "readability": {
+            "score": 100,
+            "deductions": []
+          },
+          "sourceHash": "e7abc900ec7ad245670b1cdd020dfacd4ccdc9cec080cef8988c905b60b180b4",
+          "source": "test(`shows the session heading for the ${audience} view`, async ({\n  page,\n}) => {\n  await page.goto(`/sessions/${audience}`);\n  await expect(\n    page.getByRole(\"heading\", { name: \"Product review\" }),\n  ).toBeVisible();\n})"
+        }
+      ],
+      "rationale": "Wording derived from the test's own actions and assertions; accept it into the catalogue to make it durable."
+    },
+    {
+      "id": "BP-A0CA07A3",
+      "key": "session-heading-guest",
+      "feature": "Finding a session",
+      "given": "a guest opens the session view",
+      "when": "the page loads",
+      "then": [
+        "the session heading is visible"
+      ],
+      "statement": "Given a guest opens the session view, when the page loads, then the session heading is visible.",
+      "mapping": "complete",
+      "confidence": "low",
+      "change": "unchanged",
+      "declaredInPr": false,
+      "testEvidence": [
+        {
+          "id": "fixture/e2e/live.spec.ts::a296e98c5d74",
+          "path": "fixture/e2e/live.spec.ts",
+          "line": 12,
+          "title": "shows the session heading for the guest view",
+          "suite": [],
+          "interactions": [
+            "goto"
+          ],
+          "assertions": [
+            "toBeVisible"
+          ],
+          "semanticLocators": [
+            "getByRole"
+          ],
+          "steps": [
+            "opens \"/sessions/guest\""
+          ],
+          "expectations": [
+            "the \"Product review\" heading is visible"
+          ],
+          "orientation": {
+            "score": 100,
+            "deductions": []
+          },
+          "readability": {
+            "score": 100,
+            "deductions": []
+          },
+          "sourceHash": "33013701ede21c7036635cf76cb238627b4cc4297246eb2d04bb34d96bb0a417",
+          "source": "test(`shows the session heading for the ${audience} view`, async ({\n  page,\n}) => {\n  await page.goto(`/sessions/${audience}`);\n  await expect(\n    page.getByRole(\"heading\", { name: \"Product review\" }),\n  ).toBeVisible();\n})"
+        }
+      ],
+      "rationale": "Wording derived from the test's own actions and assertions; accept it into the catalogue to make it durable."
+    },
+    {
+      "id": "BP-D0A508F7",
+      "key": "session-creation",
+      "feature": "Creating a session",
+      "given": "the user is on the new session form",
+      "when": "the user names the session and submits the form",
+      "then": [
+        "a confirmation that the session was created is visible"
+      ],
+      "statement": "Given the user is on the new session form, when the user names the session and submits the form, then a confirmation that the session was created is visible.",
+      "mapping": "complete",
+      "confidence": "low",
+      "change": "unchanged",
+      "declaredInPr": false,
+      "testEvidence": [
+        {
+          "id": "fixture/e2e/new-session.spec.ts::b4479a6297bf",
+          "path": "fixture/e2e/new-session.spec.ts",
+          "line": 3,
+          "title": "creates a new session from the form",
+          "suite": [],
+          "interactions": [
+            "goto",
+            "fill",
+            "click"
+          ],
+          "assertions": [
+            "toBeVisible"
+          ],
+          "semanticLocators": [
+            "getByLabel",
+            "getByRole",
+            "getByText"
+          ],
+          "steps": [
+            "opens \"/sessions/new\"",
+            "fills the \"Session name\" field",
+            "clicks the \"Create\" button"
+          ],
+          "expectations": [
+            "the \"Session created\" text is visible"
+          ],
+          "orientation": {
+            "score": 100,
+            "deductions": []
+          },
+          "readability": {
+            "score": 100,
+            "deductions": []
+          },
+          "sourceHash": "4fe00f47f65db4306b9a3ccadec2be296873c0bf7f6ee909e4c3bcbe05effef5",
+          "source": "test(\"creates a new session from the form\", async ({ page }) => {\n  await page.goto(\"/sessions/new\");\n  await page.getByLabel(\"Session name\").fill(\"Sprint retro\");\n  await page.getByRole(\"button\", { name: \"Create\" }).click();\n  await expect(page.getByText(\"Session created\")).toBeVisible();\n})"
+        }
+      ],
+      "rationale": "Wording derived from the test's own actions and assertions; accept it into the catalogue to make it durable."
+    },
+    {
+      "id": "BP-C09E1C5A",
+      "key": "session-list",
+      "feature": "Finding a session",
+      "given": "the user is signed in",
+      "when": "the user opens the sessions page",
+      "then": [
+        "the list of sessions is visible",
+        "the live session is listed"
+      ],
+      "statement": "Given the user is signed in, when the user opens the sessions page, then the list of sessions is visible and the live session is listed.",
+      "mapping": "complete",
+      "confidence": "low",
+      "change": "unchanged",
+      "declaredInPr": false,
+      "testEvidence": [
+        {
+          "id": "fixture/e2e/sessions.spec.ts::afcc767045f2",
+          "path": "fixture/e2e/sessions.spec.ts",
+          "line": 5,
+          "title": "shows the session list",
+          "suite": [],
+          "interactions": [
+            "goto"
+          ],
+          "assertions": [
+            "toBeVisible"
+          ],
+          "assertionCounts": [
+            2
+          ],
+          "semanticLocators": [
+            "getByRole",
+            "getByText"
+          ],
+          "steps": [
+            "opens \"/sessions\""
+          ],
+          "expectations": [
+            "the \"Sessions\" list is visible",
+            "the \"Product review\" text is visible"
+          ],
+          "orientation": {
+            "score": 100,
+            "deductions": []
+          },
+          "readability": {
+            "score": 100,
+            "deductions": []
+          },
+          "sourceHash": "3b28a5a8c4176f482fe0b6036ecdb88800edf7cff0a4ecaee6e1dac452db3e3e",
+          "source": "test(\"shows the session list\", async ({ page }) => {\n  await page.goto(\"/sessions\");\n  await expect(page.getByRole(\"list\", { name: \"Sessions\" })).toBeVisible();\n  await expect(page.getByText(\"Product review\")).toBeVisible();\n})"
+        }
+      ],
+      "rationale": "Wording derived from the test's own actions and assertions; accept it into the catalogue to make it durable."
+    },
+    {
+      "id": "BP-B6B4982A",
+      "key": "expired-session-refusal",
+      "feature": "Joining a session",
+      "given": "the selected session is expired",
+      "when": "the user attempts to join",
+      "then": [
+        "entry is refused",
+        "the reason is visible"
+      ],
+      "statement": "Given the selected session is expired, when the user attempts to join, then entry is refused and the reason is visible.",
+      "mapping": "complete",
+      "confidence": "low",
+      "change": "unchanged",
+      "declaredInPr": false,
+      "testEvidence": [
+        {
+          "id": "fixture/e2e/sessions.spec.ts::fe4e56c4b7fc",
+          "path": "fixture/e2e/sessions.spec.ts",
+          "line": 11,
+          "title": "refuses to join an expired session",
+          "suite": [],
+          "interactions": [
+            "goto",
+            "click"
+          ],
+          "assertions": [
+            "toBeVisible"
+          ],
+          "assertionCounts": [
+            2
+          ],
+          "semanticLocators": [
+            "getByRole",
+            "getByText"
+          ],
+          "steps": [
+            "open the sessions list",
+            "opens \"/sessions\"",
+            "try to join the expired session",
+            "clicks the \"Join\" button"
+          ],
+          "stepHelpers": {
+            "opens \"/sessions\"": "open",
+            "clicks the \"Join\" button": "join"
+          },
+          "expectations": [
+            "the \"Refused\" text is visible",
+            "the \"This session has expired\" text is visible"
+          ],
+          "orientation": {
+            "score": 100,
+            "deductions": []
+          },
+          "readability": {
+            "score": 100,
+            "deductions": []
+          },
+          "sourceHash": "18ac2da9cba567db6acc05d84e9690a402bdabb16b5a178f83bb4d8b3c723e01",
+          "source": "test(\"refuses to join an expired session\", async ({ page }) => {\n  const sessions = new SessionsPage(page);\n  await test.step(\"open the sessions list\", async () => {\n    await sessions.open();\n  });\n  await test.step(\"try to join the expired session\", async () => {\n    await sessions.join(\"Design critique\");\n  });\n  await expect(page.getByText(\"Refused\")).toBeVisible();\n  await expect(page.getByText(\"This session has expired\")).toBeVisible();\n})"
+        }
+      ],
+      "rationale": "Wording derived from the test's own actions and assertions; accept it into the catalogue to make it durable."
+    },
+    {
+      "id": "BP-D9FD8781",
+      "key": "guest-join-hidden",
+      "feature": "Joining a session",
+      "given": "the visitor is a guest",
+      "when": "the visitor opens a session",
+      "then": [
+        "the join button is hidden",
+        "a sign-in prompt is visible",
+        "a guest notice is shown"
+      ],
+      "statement": "Given the visitor is a guest, when the visitor opens a session, then the join button is hidden and a sign-in prompt is visible and a guest notice is shown.",
+      "mapping": "complete",
+      "confidence": "low",
+      "change": "unchanged",
+      "declaredInPr": false,
+      "testEvidence": [
+        {
+          "id": "fixture/e2e/sessions.spec.ts::215dfaf93e61",
+          "path": "fixture/e2e/sessions.spec.ts",
+          "line": 23,
+          "title": "hides the join button for guests",
+          "suite": [],
+          "interactions": [
+            "goto"
+          ],
+          "assertions": [
+            "toBeHidden",
+            "toBeVisible"
+          ],
+          "assertionCounts": [
+            1,
+            2
+          ],
+          "semanticLocators": [
+            "getByRole",
+            "getByText"
+          ],
+          "steps": [
+            "opens \"/sessions/guest\""
+          ],
+          "expectations": [
+            "the \"Join\" button is hidden",
+            "the \"Sign in to join\" text is visible",
+            "the \"You are viewing as a guest\" text is visible"
+          ],
+          "orientation": {
+            "score": 100,
+            "deductions": []
+          },
+          "readability": {
+            "score": 100,
+            "deductions": []
+          },
+          "sourceHash": "40fa758f9d7684a23ab97432ca00616ec6e10e6eb598f2d50f237cfceabba207",
+          "source": "test(\"hides the join button for guests\", async ({ page }) => {\n  await page.goto(\"/sessions/guest\");\n  await expect(page.getByRole(\"button\", { name: \"Join\" })).toBeHidden();\n  await expect(page.getByText(\"Sign in to join\")).toBeVisible();\n  await expect(page.getByText(\"You are viewing as a guest\")).toBeVisible();\n})"
+        }
+      ],
+      "rationale": "Wording derived from the test's own actions and assertions; accept it into the catalogue to make it durable."
+    },
+    {
+      "id": "BP-89D3520D",
+      "key": "malformed-link",
+      "feature": "Joining a session",
+      "given": "a session link is malformed",
+      "when": "the user opens it",
+      "then": [
+        "an error page is shown"
+      ],
+      "statement": "Given a session link is malformed, when the user opens it, then an error page is shown.",
+      "mapping": "complete",
+      "confidence": "low",
+      "change": "unchanged",
+      "declaredInPr": false,
+      "testEvidence": [
+        {
+          "id": "fixture/e2e/sessions.spec.ts::2128222521d1",
+          "path": "fixture/e2e/sessions.spec.ts",
+          "line": 30,
+          "title": "shows an error page for a malformed session link",
+          "suite": [],
+          "interactions": [
+            "goto"
+          ],
+          "assertions": [
+            "toBeVisible"
+          ],
+          "semanticLocators": [
+            "getByRole"
+          ],
+          "steps": [
+            "opens \"/sessions/broken\""
+          ],
+          "expectations": [
+            "the \"Error\" heading is visible"
+          ],
+          "orientation": {
+            "score": 100,
+            "deductions": []
+          },
+          "readability": {
+            "score": 100,
+            "deductions": []
+          },
+          "sourceHash": "ac2cb8be8eb3d96d47fb59787151126277f28f1336168aecbbdfa7b16984c3e8",
+          "source": "test(\"shows an error page for a malformed session link\", async ({ page }) => {\n  await page.goto(\"/sessions/broken\");\n  await expect(page.getByRole(\"heading\", { name: \"Error\" })).toBeVisible();\n})"
+        }
+      ],
+      "rationale": "Wording derived from the test's own actions and assertions; accept it into the catalogue to make it durable."
+    }
+  ],
+  "gaps": [],
+  "testChanges": [],
+  "changeRecords": [],
+  "intentReviews": [],
+  "unparsed": [],
+  "spec": {
+    "entries": 8,
+    "proven": 6,
+    "coverage": 75,
+    "unproven": [
+      {
+        "key": "join-live-session",
+        "feature": "Live Sessions",
+        "statement": "Given a session is live, when the user joins it, then the live session view opens.",
+        "reason": "no accepted behaviour carries this key",
+        "path": ".behaviorproof/specs/live-sessions.md",
+        "line": 16
+      },
+      {
+        "key": "mute-toggle",
+        "feature": "Live Sessions",
+        "statement": "Given the user is in a live session, when the user mutes the session, then the control offers to unmute.",
+        "reason": "no accepted behaviour carries this key",
+        "path": ".behaviorproof/specs/live-sessions.md",
+        "line": 21
+      }
+    ],
+    "unstated": [
+      {
+        "key": "session-heading-guest",
+        "feature": "Finding a session",
+        "statement": "Given a guest opens the session view, when the page loads, then the session heading is visible.",
+        "tests": [
+          {
+            "path": "fixture/e2e/live.spec.ts",
+            "line": 12,
+            "title": "shows the session heading for the guest view"
+          }
+        ]
+      },
+      {
+        "key": "session-heading-live",
+        "feature": "Finding a session",
+        "statement": "Given the user opens the live session view, when the page loads, then the session heading is visible.",
+        "tests": [
+          {
+            "path": "fixture/e2e/live.spec.ts",
+            "line": 12,
+            "title": "shows the session heading for the live view"
+          }
+        ]
+      }
+    ],
+    "proposals": [],
+    "unread": []
+  },
+  "code": {
+    "changes": [
+      {
+        "path": "fixture/app/browser/mute.js",
+        "status": "modified"
+      }
+    ],
+    "reach": [
+      {
+        "path": "fixture/app/browser/mute.js",
+        "keys": []
+      }
+    ],
+    "unmapped": [
+      "fixture/app/browser/mute.js"
+    ],
+    "reachUnknown": false,
+    "behaviours": [],
+    "unknownKeys": []
+  },
+  "changedFileCount": 1,
+  "prDeclaration": {
+    "kind": "none"
+  }
+}

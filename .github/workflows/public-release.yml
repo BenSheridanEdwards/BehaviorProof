@@ -1,0 +1,100 @@
+# Publishes the npm package when a maintainer pushes a vX.Y.Z tag in the public
+# repository. It refuses a tag that is not the version in package.json, runs
+# every check in public-ci.yml on the tagged commit, then publishes. See
+# docs/RELEASING.md.
+#
+# Publishing uses npm trusted publishing (docs.npmjs.com/trusted-publishers):
+# npm exchanges this job's GitHub identity token for a one-time publish token,
+# so no npm secret is needed. The package's trusted publisher on npmjs.com
+# names this repository and public-release.yml, with no environment. When the
+# NPM_TOKEN secret is set, npm falls back to it if the exchange fails. The
+# first publish uses the token; docs/RELEASING.md gives the order in which
+# trusted publishing replaces it.
+#
+# Every job runs only in the public repository. The private repository this
+# one is exported from skips them.
+name: Public release
+
+on:
+  push:
+    tags: ["v*.*.*"]
+
+# One release at a time, and never cancel one that has started.
+concurrency:
+  group: public-release
+  cancel-in-progress: false
+
+permissions:
+  contents: read
+
+jobs:
+  tag:
+    name: Tag matches package.json
+    if: github.repository == 'BenSheridanEdwards/BehaviorProof'
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@34e114876b0b11c390a56381ad16ebd13914f8d5
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020
+        with:
+          node-version: 22
+      - name: The tag is vX.Y.Z and X.Y.Z is the package.json version
+        env:
+          TAG: ${{ github.ref_name }}
+        run: node scripts/check-release-tag.ts "$TAG"
+
+  checks:
+    needs: [tag]
+    if: github.repository == 'BenSheridanEdwards/BehaviorProof'
+    uses: ./.github/workflows/public-ci.yml
+
+  publish:
+    needs: [tag, checks]
+    if: github.repository == 'BenSheridanEdwards/BehaviorProof'
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    # id-token: write lets npm exchange the job's identity token and sign the
+    # provenance statement. Only this job gets it.
+    permissions:
+      contents: read
+      id-token: write
+    env:
+      npm_config_update_notifier: "false"
+    steps:
+      - uses: actions/checkout@34e114876b0b11c390a56381ad16ebd13914f8d5
+        with:
+          persist-credentials: false
+      # registry-url writes an .npmrc that reads NODE_AUTH_TOKEN, the fallback.
+      - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020
+        with:
+          node-version: 22
+          registry-url: "https://registry.npmjs.org"
+      - name: Install pnpm
+        run: |
+          npm install --prefix "$RUNNER_TEMP/pnpm" pnpm@11.3.0 --ignore-scripts
+          echo "$RUNNER_TEMP/pnpm/node_modules/.bin" >> "$GITHUB_PATH"
+      - run: pnpm install --frozen-lockfile --ignore-scripts
+      - run: pnpm run build
+      - name: The tag still matches package.json
+        env:
+          TAG: ${{ github.ref_name }}
+        run: node scripts/check-release-tag.ts "$TAG"
+      # Trusted publishing needs npm 11.5.1 or later and Node 22.14.0 or later.
+      # Node 22 ships an older npm, so install a pinned npm 11.
+      - name: Install npm 11
+        run: |
+          npm install -g npm@11.21.3 --ignore-scripts --no-audit --no-fund
+          npm --version
+          node --version
+      # npm pack and publish drop the prepare script from the packed
+      # package.json, so publish without --ignore-scripts (CONTRIBUTING.md).
+      - name: Publish to npm
+        env:
+          NODE_AUTH_TOKEN: ${{ secrets.NPM_TOKEN }}
+        run: |
+          if [ -z "$NODE_AUTH_TOKEN" ]; then
+            echo "::notice::NPM_TOKEN is not set, so only trusted publishing can sign in."
+          fi
+          npm publish --provenance --access public

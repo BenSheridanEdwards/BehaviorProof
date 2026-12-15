@@ -1,0 +1,11 @@
+import type { UnconfiguredImport, ReportBehaviour } from "./types.js";
+export declare function statement(given: string, when: string, then: string[]): string;
+export declare const UNDESCRIBED_OUTCOME = "capture cannot describe an asserted outcome";
+export declare function plain(statementText: string): string;
+export declare function number(value: number): string;
+export declare function count(value: number, noun: string, plural?: string): string;
+export declare function unconfiguredImportNote(imports: UnconfiguredImport[]): string;
+export declare function canonical(value: string): string;
+export declare const duplicateBehaviourKeys: (list: ReportBehaviour[]) => string[];
+export declare function duplicateKeyReason(key: string, behaviours: ReportBehaviour[]): string;
+export declare function byCodeUnit(a: string, b: string): number;

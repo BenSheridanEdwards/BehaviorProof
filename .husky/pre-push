@@ -1,0 +1,44 @@
+#!/usr/bin/env sh
+set -e
+
+# Pre-push runs every `pnpm run` check of the CI verify job, in the same order,
+# so a push fails here before it fails in CI. Pre-commit is skipped for a merge
+# with no conflicts, so this is the one local gate a clean merge from main meets.
+# test/public-workflows.test.ts keeps this list equal to the verify job of
+# .github/workflows/public-ci.yml.
+# ADR 0013.
+
+# The checks below run on the working tree, so each pushed branch must be the
+# checkout. Both scripts read git's pushed refs from stdin.
+pushed_refs="$(cat)"
+
+# A push that only deletes refs lands no commit, so there is nothing to check.
+# A deletion's local sha is all zeros.
+if [ -n "$pushed_refs" ] &&
+  ! printf '%s\n' "$pushed_refs" | awk '$2 ~ /[^0]/ { found = 1 } END { exit !found }'; then
+  echo "› only deletions pushed, so no checks to run"
+  exit 0
+fi
+
+echo "› pushed branches are the checkout"
+printf '%s\n' "$pushed_refs" | sh scripts/require-pushed-head.sh
+
+echo "› pushed branches up to date with origin/main"
+printf '%s\n' "$pushed_refs" | sh scripts/require-up-to-date-main.sh --pushed-refs
+
+# Git sets GIT_DIR and friends for hooks, and in a linked worktree they point
+# at this repository. Tests that build their own repositories would then write
+# here, so clear git's per-repository variables first.
+unset $(git rev-parse --local-env-vars)
+
+pnpm run check
+pnpm run slop:vendor:check
+pnpm run dist:check
+pnpm run demo:check
+pnpm run inventory:check
+pnpm run compare:check
+pnpm run agents:check
+pnpm run rules:check
+pnpm run prd:check
+pnpm run pack:check
+pnpm run audit:check

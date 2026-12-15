@@ -1,0 +1,420 @@
+name: BehaviorProof approve
+
+on:
+  issue_comment:
+    types: [edited]
+
+permissions:
+  actions: read
+  issues: write
+  pull-requests: read
+  statuses: write
+
+jobs:
+  approve:
+    if: >-
+      github.event.issue.pull_request &&
+      github.event.comment.user.type == 'Bot' &&
+      github.event.sender.type == 'User' &&
+      contains(github.event.comment.body, '<!-- behaviorproof-report -->')
+    concurrency:
+      group: behaviorproof-approve-${{ github.event.issue.number }}
+      cancel-in-progress: false
+    runs-on: ubuntu-latest
+    steps:
+      - id: verify
+        uses: actions/github-script@f28e40c7f34bde8b3046d885e986cb6290c5673b
+        with:
+          script: |
+            // reportBotLogin must match the report action’s report-bot-login.
+            // Change both if your BehaviorProof
+            // report workflow posts the record and sets the status under a
+            // different token (so a different bot login) or lives at a
+            // different file path.
+            const reportBotLogin = 'github-actions[bot]';
+            const reportWorkflowPath = '.github/workflows/behaviorproof-report.yml';
+
+            const statusContext = 'BehaviorProof';
+            const serverUrl = process.env.GITHUB_SERVER_URL;
+            const { owner, repo } = context.repo;
+
+            // Only this edit's box change asks for approval or an untick.
+            const before = context.payload.changes?.body?.from;
+            const boxState = (body) => body
+              .match(/^\s*-\s+\[([ xX])\]\s+\*\*Approve (?:catalogue|behaviour-map) changes\*\*/m)?.[1]
+              .toLowerCase();
+            const editedState = boxState(context.payload.comment.body || '');
+            if (
+              typeof before !== 'string' ||
+              boxState(before) === editedState
+            ) return;
+
+            const fresh = await github.rest.issues.getComment({
+              ...context.repo,
+              comment_id: context.payload.comment.id,
+            });
+            // Only the trusted report bot posts a record. A comment from any
+            // other bot, like a non-record, is ignored silently.
+            if ((fresh.data.user?.login || '') !== reportBotLogin) return;
+            const body = fresh.data.body || '';
+            if (body.includes('<!-- behaviorproof-hard-failure -->')) return;
+            if (body.includes('<!-- behaviorproof-waiting -->')) return;
+
+            const shaMatch = body.match(/<!-- behaviorproof-sha:([0-9a-f]{40}) -->/i);
+            const digestMatch = body.match(/<!-- behaviorproof-digest:([0-9a-f]{12}) -->/i);
+            const box = body
+              .split('\n')
+              .find((line) => /^\s*-\s+\[[ xX]\]\s+\*\*Approve (?:catalogue|behaviour-map) changes\*\*/.test(line));
+            if (!shaMatch || !digestMatch || !box) return;
+            // A newer edit changed the box again. Its own run decides, so
+            // this one never credits its sender with someone else's box.
+            if (boxState(box) !== editedState) return;
+            const reportSha = shaMatch[1];
+            const reportDigest = digestMatch[1];
+            const actor = context.payload.sender.login;
+            core.setOutput('report-sha', reportSha);
+            core.setOutput('report-digest', reportDigest);
+            core.setOutput('report-bot-login', reportBotLogin);
+
+            // A refusal a product owner can read: it says the approval was
+            // not recorded and why. A non-record, or a comment from another
+            // bot, is still ignored silently above. The undo step then puts
+            // the box back.
+            const refuse = async (message) => {
+              await github.rest.issues.createComment({
+                ...context.repo,
+                issue_number: context.payload.issue.number,
+                body: message,
+              });
+              core.setOutput('refused', 'true');
+            };
+
+            let permission = 'none';
+            try {
+              permission = (
+                await github.rest.repos.getCollaboratorPermissionLevel({
+                  ...context.repo,
+                  username: actor,
+                })
+              ).data.permission;
+            } catch {
+              // Non-collaborators fail closed.
+            }
+            if (!['admin', 'maintain', 'write'].includes(permission)) {
+              await refuse(`@${actor} — BehaviorProof approval requires repository write access.`);
+              return;
+            }
+
+            const pr = await github.rest.pulls.get({
+              ...context.repo,
+              pull_number: context.payload.issue.number,
+            });
+            const headSha = pr.data.head.sha;
+            // Nobody approves their own pull request (ADR 0010). No allow-list.
+            if ((pr.data.user?.login || '').toLowerCase() === actor.toLowerCase()) {
+              await refuse(
+                `@${actor} — BehaviorProof approval cannot come from the pull request's author. Nobody approves their own pull request.`,
+              );
+              return;
+            }
+            // The record moved on; the run for the current head reports next.
+            if (headSha !== reportSha) return;
+
+            // The record comment is human-editable, so its markers prove
+            // nothing on their own: find the report run through the commit
+            // status this repository's report action set on this exact head,
+            // and verify that run before trusting its artifact below.
+            const statuses = await github.rest.repos.listCommitStatusesForRef({
+              ...context.repo,
+              ref: headSha,
+              per_page: 100,
+            });
+            const prefix = `${serverUrl}/${owner}/${repo}/actions/runs/`;
+            const trusted = statuses.data.find(
+              (status) =>
+                status.context === statusContext &&
+                (status.creator?.login || '') === reportBotLogin,
+            );
+            if (
+              !trusted ||
+              typeof trusted.target_url !== 'string' ||
+              !trusted.target_url.startsWith(prefix) ||
+              !/^\d+$/.test(trusted.target_url.slice(prefix.length))
+            ) {
+              await refuse(
+                `@${actor} — BehaviorProof did not record this approval: it could not confirm the report run for this commit. Wait for the report to finish, or re-run it, then tick the box again.`,
+              );
+              return;
+            }
+            const runId = trusted.target_url.slice(prefix.length);
+            let run = null;
+            try {
+              run = (
+                await github.rest.actions.getWorkflowRun({
+                  ...context.repo,
+                  run_id: Number(runId),
+                })
+              ).data;
+            } catch {
+              // The run is gone; treated as unmatched below.
+            }
+            const { data: repository } = await github.rest.repos.get({ ...context.repo });
+            if (
+              !run ||
+              run.repository?.full_name !== `${owner}/${repo}` ||
+              run.path !== reportWorkflowPath ||
+              run.event !== 'workflow_run' ||
+              run.head_branch !== repository.default_branch ||
+              run.status !== 'completed' ||
+              run.conclusion !== 'success'
+            ) {
+              await refuse(
+                `@${actor} — BehaviorProof did not record this approval: it could not confirm the report run for this commit. Wait for the report to finish, or re-run it, then tick the box again.`,
+              );
+              return;
+            }
+            core.setOutput('run-id', runId);
+            core.setOutput('run-url', trusted.target_url);
+
+      - id: artifact
+        if: steps.verify.outputs.run-id != ''
+        uses: actions/download-artifact@d3f86a106a0bac45b974a628896c90dbdf5c8093
+        continue-on-error: true
+        with:
+          name: behaviorproof-report
+          run-id: ${{ steps.verify.outputs.run-id }}
+          github-token: ${{ github.token }}
+          path: ${{ runner.temp }}/behaviorproof-approve-${{ github.run_id }}-${{ github.run_attempt }}
+
+      - id: record
+        if: steps.verify.outputs.run-id != ''
+        uses: actions/github-script@f28e40c7f34bde8b3046d885e986cb6290c5673b
+        env:
+          BEHAVIORPROOF_ARTIFACT_PATH: ${{ runner.temp }}/behaviorproof-approve-${{ github.run_id }}-${{ github.run_attempt }}
+          BEHAVIORPROOF_REPORT_SHA: ${{ steps.verify.outputs.report-sha }}
+          BEHAVIORPROOF_REPORT_DIGEST: ${{ steps.verify.outputs.report-digest }}
+          BEHAVIORPROOF_REPORT_BOT_LOGIN: ${{ steps.verify.outputs.report-bot-login }}
+          BEHAVIORPROOF_ARTIFACT_OUTCOME: ${{ steps.artifact.outcome }}
+          BEHAVIORPROOF_RUN_URL: ${{ steps.verify.outputs.run-url }}
+        with:
+          script: |
+            const fs = require('fs');
+            const crypto = require('crypto');
+            const statusContext = 'BehaviorProof';
+            const dir = process.env.BEHAVIORPROOF_ARTIFACT_PATH;
+            const reportSha = process.env.BEHAVIORPROOF_REPORT_SHA;
+            const reportDigest = process.env.BEHAVIORPROOF_REPORT_DIGEST;
+            const reportBotLogin = process.env.BEHAVIORPROOF_REPORT_BOT_LOGIN;
+            const runUrl = process.env.BEHAVIORPROOF_RUN_URL;
+            const actor = context.payload.sender.login;
+            const boxState = (body) => body
+              .match(/^\s*-\s+\[([ xX])\]\s+\*\*Approve (?:catalogue|behaviour-map) changes\*\*/m)?.[1]
+              .toLowerCase();
+            const refuse = async (message) => {
+              await github.rest.issues.createComment({
+                ...context.repo,
+                issue_number: context.payload.issue.number,
+                body: message,
+              });
+              core.setOutput('refused', 'true');
+            };
+
+            let raw;
+            let md;
+            try {
+              if (process.env.BEHAVIORPROOF_ARTIFACT_OUTCOME !== 'success') {
+                throw new Error('The report artifact download did not succeed.');
+              }
+              raw = fs.readFileSync(`${dir}/report.json`, 'utf8');
+              md = fs.readFileSync(`${dir}/report.md`, 'utf8');
+            } catch {
+              await refuse(
+                `@${actor} — BehaviorProof did not record this approval: the report artifact for this commit is missing or expired. Re-run the report workflow, then approve the fresh record.`,
+              );
+              return;
+            }
+            const report = JSON.parse(raw);
+            // The digest is computed exactly as the gate computes it.
+            const digest = crypto.createHash('sha256').update(raw).digest('hex').slice(0, 12);
+            const artifactSha = md.match(/<!-- behaviorproof-sha:([0-9a-f]{40}) -->/i)?.[1];
+            const artifactDigest = md.match(/<!-- behaviorproof-digest:([0-9a-f]{12}) -->/i)?.[1];
+            if (
+              digest !== reportDigest ||
+              artifactSha !== reportSha ||
+              artifactDigest !== reportDigest ||
+              report.hardFailure === true ||
+              report.waiting === true
+            ) {
+              await refuse(
+                `@${actor} — BehaviorProof did not record this approval: the latest report for this commit no longer matches the record you approved. Re-run the report workflow, then approve the fresh record.`,
+              );
+              return;
+            }
+            // The record can change while the artifact downloads. Its markers
+            // must still match the artifact.
+            const fresh = await github.rest.issues.getComment({
+              ...context.repo,
+              comment_id: context.payload.comment.id,
+            });
+            const body = fresh.data.body || '';
+            const box = body
+              .split('\n')
+              .find((line) => /^\s*-\s+\[[ xX]\]\s+\*\*Approve (?:catalogue|behaviour-map) changes\*\*/.test(line));
+            if (
+              (fresh.data.user?.login || '') !== reportBotLogin ||
+              body.match(/<!-- behaviorproof-sha:([0-9a-f]{40}) -->/i)?.[1] !== reportSha ||
+              body.match(/<!-- behaviorproof-digest:([0-9a-f]{12}) -->/i)?.[1] !== reportDigest ||
+              body.includes('<!-- behaviorproof-hard-failure -->') ||
+              body.includes('<!-- behaviorproof-waiting -->') ||
+              !box
+            ) {
+              await refuse(
+                `@${actor} — BehaviorProof did not record this approval: the latest report for this commit no longer matches the record you approved. Re-run the report workflow, then approve the fresh record.`,
+              );
+              return;
+            }
+            // This edit's own box decides, credited to its own sender. If a
+            // newer edit changed the box again, that edit's run decides.
+            const editedState = boxState(context.payload.comment.body || '');
+            if (boxState(box) !== editedState) return;
+            const approved = editedState === 'x';
+
+            // The head can move between verify and here: re-read it and
+            // require it is still the record's SHA before writing anything.
+            const pr = await github.rest.pulls.get({
+              ...context.repo,
+              pull_number: context.payload.issue.number,
+            });
+            if (pr.data.head.sha !== reportSha) return;
+
+            // Select the newest trusted status before checking its URL. A
+            // newer report must never be skipped in favour of an older run.
+            const statuses = await github.rest.repos.listCommitStatusesForRef({
+              ...context.repo,
+              ref: reportSha,
+              per_page: 100,
+            });
+            const trusted = statuses.data.find(
+              (status) =>
+                status.context === statusContext &&
+                (status.creator?.login || '') === reportBotLogin,
+            );
+            if (!trusted || trusted.target_url !== runUrl) {
+              await refuse(
+                `@${actor} — BehaviorProof did not record this approval: the latest report for this commit no longer matches the record you approved. Re-run the report workflow, then approve the fresh record.`,
+              );
+              return;
+            }
+
+            await github.rest.repos.createCommitStatus({
+              ...context.repo,
+              sha: reportSha,
+              context: statusContext,
+              state: approved ? 'success' : 'failure',
+              target_url: runUrl,
+              description: approved
+                ? `Approved by @${actor} · report:${reportDigest}`
+                : 'Behaviour changes need sign-off in the PR report',
+            });
+
+            const next = body.replace(
+              /^(\s*-\s+\[[ xX]\]\s+\*\*Approve (?:catalogue|behaviour-map) changes\*\*).*$/m,
+              (_, prefix) => (approved ? `${prefix} — _approved by @${actor}_` : prefix),
+            );
+            if (next !== body) {
+              // A newer edit owns the next decision. Do not overwrite it
+              // with an annotation made from the earlier body.
+              const latest = await github.rest.issues.getComment({
+                ...context.repo,
+                comment_id: context.payload.comment.id,
+              });
+              if (
+                latest.data.body !== body ||
+                (latest.data.user?.login || '') !== reportBotLogin
+              ) return;
+              await github.rest.issues.updateComment({
+                ...context.repo,
+                comment_id: context.payload.comment.id,
+                body: next,
+              });
+            }
+
+      - id: undo
+        if: steps.verify.outputs.refused == 'true' || steps.record.outputs.refused == 'true'
+        uses: actions/github-script@f28e40c7f34bde8b3046d885e986cb6290c5673b
+        env:
+          BEHAVIORPROOF_REPORT_SHA: ${{ steps.verify.outputs.report-sha }}
+          BEHAVIORPROOF_REPORT_DIGEST: ${{ steps.verify.outputs.report-digest }}
+          BEHAVIORPROOF_REPORT_BOT_LOGIN: ${{ steps.verify.outputs.report-bot-login }}
+        with:
+          script: |
+            // A refused edit decides nothing, so the box and the status must
+            // still agree afterwards. A refused tick is put back unless an
+            // approval already stands behind the box. An unchecked box never
+            // sits beside an approval: a refused untick still takes the
+            // approval away. Taking an approval away credits nobody, so it
+            // needs no trust.
+            const statusContext = 'BehaviorProof';
+            const reportSha = process.env.BEHAVIORPROOF_REPORT_SHA;
+            const reportDigest = process.env.BEHAVIORPROOF_REPORT_DIGEST;
+            const reportBotLogin = process.env.BEHAVIORPROOF_REPORT_BOT_LOGIN;
+            const boxLine = /^(\s*-\s+\[([ xX])\]\s+\*\*Approve (?:catalogue|behaviour-map) changes\*\*).*$/m;
+            const editedState = (context.payload.comment.body || '').match(boxLine)?.[2].toLowerCase();
+
+            // Act only on the same trusted record, and only while its box
+            // still shows this edit. A newer edit's own run decides.
+            const latest = await github.rest.issues.getComment({
+              ...context.repo,
+              comment_id: context.payload.comment.id,
+            });
+            const body = latest.data.body || '';
+            const box = body.match(boxLine);
+            if (
+              (latest.data.user?.login || '') !== reportBotLogin ||
+              body.match(/<!-- behaviorproof-sha:([0-9a-f]{40}) -->/i)?.[1] !== reportSha ||
+              body.match(/<!-- behaviorproof-digest:([0-9a-f]{12}) -->/i)?.[1] !== reportDigest ||
+              !box ||
+              box[2].toLowerCase() !== editedState
+            ) return;
+
+            // The record moved on; the run for the current head reports next.
+            const pr = await github.rest.pulls.get({
+              ...context.repo,
+              pull_number: context.payload.issue.number,
+            });
+            if (pr.data.head.sha !== reportSha) return;
+            const statuses = await github.rest.repos.listCommitStatusesForRef({
+              ...context.repo,
+              ref: reportSha,
+              per_page: 100,
+            });
+            const newest = statuses.data.find(
+              (status) =>
+                status.context === statusContext &&
+                (status.creator?.login || '') === reportBotLogin,
+            );
+            const approvalStands =
+              newest?.state === 'success' &&
+              /^Approved by @/.test(newest.description || '');
+            // A ticked box beside a standing approval already agrees with it,
+            // as when a re-run of an approval that was recorded is refused.
+            if (editedState === 'x' && approvalStands) return;
+
+            const next = body.replace(boxLine, (_, prefix) => prefix.replace(/\[[xX]\]/, '[ ]'));
+            if (next !== body) {
+              await github.rest.issues.updateComment({
+                ...context.repo,
+                comment_id: context.payload.comment.id,
+                body: next,
+              });
+            }
+            // The box reads unchecked now, so no approval may stand beside it.
+            if (!approvalStands) return;
+            await github.rest.repos.createCommitStatus({
+              ...context.repo,
+              sha: reportSha,
+              context: statusContext,
+              state: 'failure',
+              target_url: newest.target_url,
+              description: 'Behaviour changes need sign-off in the PR report',
+            });

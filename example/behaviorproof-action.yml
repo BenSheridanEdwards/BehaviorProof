@@ -1,0 +1,75 @@
+name: BehaviorProof agent actions
+
+on:
+  issue_comment:
+    types: [edited]
+
+permissions:
+  contents: write
+  issues: write
+  pull-requests: read
+
+jobs:
+  dispatch:
+    if: >-
+      github.event.issue.pull_request &&
+      github.event.comment.user.type == 'Bot' &&
+      github.event.sender.type == 'User' &&
+      contains(github.event.comment.body, '<!-- behaviorproof-report -->')
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/github-script@f28e40c7f34bde8b3046d885e986cb6290c5673b
+        with:
+          script: |
+            const fresh = await github.rest.issues.getComment({
+              ...context.repo,
+              comment_id: context.payload.comment.id,
+            });
+            const body = fresh.data.body || '';
+            const shaMatch = body.match(/<!-- behaviorproof-sha:([0-9a-f]{40}) -->/i);
+            if (!shaMatch) return;
+            const headSha = shaMatch[1];
+            const actor = context.payload.sender.login;
+
+            let permission = 'none';
+            try {
+              permission = (
+                await github.rest.repos.getCollaboratorPermissionLevel({
+                  ...context.repo,
+                  username: actor,
+                })
+              ).data.permission;
+            } catch {
+              // Non-collaborators fail closed.
+            }
+            if (!['admin', 'maintain', 'write'].includes(permission)) return;
+
+            let next = body;
+            for (const kind of ['bugs', 'improvements', 'gaps']) {
+              const box = new RegExp(
+                `^(\\s*-\\s+\\[[xX]\\]\\s+\\*\\*Action ${kind}\\*\\*(?:(?!_dispatched).)*)$`,
+                'm',
+              );
+              const match = next.match(box);
+              if (!match) continue;
+              await github.rest.repos.createDispatchEvent({
+                ...context.repo,
+                event_type: `behaviorproof-${kind}`,
+                client_payload: {
+                  pull_request: context.payload.issue.number,
+                  head_sha: headSha,
+                  requested_by: actor,
+                },
+              });
+              next = next.replace(
+                box,
+                `$1 — _dispatched for ${headSha.slice(0, 7)} by @${actor}_`,
+              );
+            }
+            if (next !== body) {
+              await github.rest.issues.updateComment({
+                ...context.repo,
+                comment_id: context.payload.comment.id,
+                body: next,
+              });
+            }

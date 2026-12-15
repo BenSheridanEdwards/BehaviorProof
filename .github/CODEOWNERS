@@ -1,0 +1,56 @@
+# The maintainer reviews every change that could run code with a write token,
+# ship code to people who use the action, loosen a gate, or change the
+# dependencies and licence. GitHub applies the last pattern that matches.
+# test/codeowners.test.ts checks that each pattern names a real path.
+
+# Who owns what.
+/.github/CODEOWNERS @BenSheridanEdwards
+
+# Every workflow, including the privileged ones: the report on workflow_run,
+# approve and action on issue_comment, the release tag on workflow_dispatch and
+# issue intent on issues. They hold write tokens, and some can set the
+# BehaviorProof status. The issue forms shape what issue intent reads.
+/.github/workflows/ @BenSheridanEdwards
+/.github/actionlint.yaml @BenSheridanEdwards
+/.github/ISSUE_TEMPLATE/ @BenSheridanEdwards
+
+# The action and the code it runs in other repositories' trusted workflows.
+/action.yml @BenSheridanEdwards
+/capture/ @BenSheridanEdwards
+/dist/ @BenSheridanEdwards
+/bin/ @BenSheridanEdwards
+# Maps a consumer's @playwright/test to the shipped recorder in their test run.
+/playwright.tsconfig.json @BenSheridanEdwards
+
+# Workflow templates that consumers copy into their own repositories.
+/example/ @BenSheridanEdwards
+
+# The gates: git hooks, the scripts they run, the lint, format, commit, type
+# and test-run rules, the tests that enforce the conventions, and the
+# repository's own BehaviorProof config, which can narrow what its own check
+# reads.
+/.dagger/ @BenSheridanEdwards
+/.gitleaks.toml @BenSheridanEdwards
+/.husky/ @BenSheridanEdwards
+/scripts/ @BenSheridanEdwards
+/tools/oxlint/ @BenSheridanEdwards
+/.oxlintrc.json @BenSheridanEdwards
+/.oxlintrc.advisory.json @BenSheridanEdwards
+/eslint.config.js @BenSheridanEdwards
+/eslint.declarative.config.js @BenSheridanEdwards
+/biome.json @BenSheridanEdwards
+/commitlint.config.ts @BenSheridanEdwards
+/tsconfig.json @BenSheridanEdwards
+/tsconfig.test.json @BenSheridanEdwards
+/tsconfig.fixture.json @BenSheridanEdwards
+/vitest.config.ts @BenSheridanEdwards
+/playwright.config.ts @BenSheridanEdwards
+/playwright.coverage.config.ts @BenSheridanEdwards
+/test/ @BenSheridanEdwards
+/.behaviorproof/config.json @BenSheridanEdwards
+
+# Dependencies and the licence.
+/package.json @BenSheridanEdwards
+/pnpm-lock.yaml @BenSheridanEdwards
+/pnpm-workspace.yaml @BenSheridanEdwards
+/LICENSE @BenSheridanEdwards

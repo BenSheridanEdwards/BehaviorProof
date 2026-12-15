@@ -1,0 +1,8 @@
+[extend]
+useDefault = true
+
+[allowlist]
+regexes = [
+  '''^bp-[0-9a-f]{16}$''',
+  '''^BP-[0-9A-F]{8}$''',
+]

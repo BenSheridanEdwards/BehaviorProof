@@ -1,0 +1,42 @@
+import type { SwiftBlocks, SwiftClass, SwiftMethod } from "./xcuitest-blocks.js";
+export type SwiftInspection = {
+    steps: Map<string, number>;
+    assertions: Map<string, number>;
+    interactions: Set<string>;
+    expectations: Set<string>;
+    semanticLocators: Set<string>;
+    setup: Set<string>;
+    stepHelpers: Record<string, string>;
+    reached: Set<SwiftMethod>;
+    cost: number;
+    notes: Map<number, string>;
+    skipped?: string;
+    expectedFailure: boolean;
+    unreadOutcome: boolean;
+    localCalls: Set<string>;
+    opaqueCall: boolean;
+};
+export declare const SWIFT_FILE_BOUND_REASON = "file inspection exceeds the read bound";
+export declare class SwiftInspector {
+    private readonly index;
+    private readonly source;
+    private readonly localHelper;
+    private readonly cache;
+    private readonly tokenCosts;
+    private work;
+    private readonly callbacks;
+    private spend;
+    private tokenCost;
+    constructor(index: SwiftBlocks, source: string, localHelper: (name: string) => boolean);
+    private scope;
+    private asserts;
+    read(method: SwiftMethod, owner: SwiftClass): SwiftInspection;
+    private unreadCall;
+    private follow;
+    private helperOwner;
+    private statement;
+    private hashReachable;
+    private branch;
+    private closure;
+    private statements;
+}

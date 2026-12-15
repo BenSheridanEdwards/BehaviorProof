@@ -1,0 +1,5 @@
+# pnpm blocks dependency build scripts by default, and we keep it that way.
+# esbuild (through tsx) gets its binary from an optional platform package,
+# so its postinstall check is not needed. `false` records that we chose this.
+allowBuilds:
+  esbuild: false

@@ -1,0 +1,36 @@
+#!/usr/bin/env sh
+set -e
+
+# Pre-commit runs the fast gates, so the commit loop stays short. The full CI
+# verify job runs on pre-push. ADR 0013.
+
+echo "› up to date with origin/main (last known copy when offline)"
+sh scripts/require-up-to-date-main.sh --allow-offline
+
+echo "› typecheck"
+pnpm run --silent typecheck
+
+echo "› lint"
+pnpm run --silent lint
+
+echo "› anti-slop lint"
+pnpm run --silent lint:anti-slop
+
+echo "› format"
+pnpm run --silent format:check
+
+echo "› every rule names its check"
+pnpm run --silent rules:check
+
+echo "› every PRD promise names a test"
+pnpm run --silent prd:check
+
+echo "› agent files"
+pnpm run --silent agents:check
+
+echo "› secrets in staged files"
+if command -v gitleaks >/dev/null 2>&1; then
+  gitleaks git --pre-commit --staged --redact --no-banner --config .gitleaks.toml
+else
+  echo "  gitleaks is not installed here; CI's verify job scans the tree"
+fi

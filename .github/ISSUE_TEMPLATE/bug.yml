@@ -1,0 +1,73 @@
+{
+  "name": "Bug",
+  "description": "Report a problem with what the product does.",
+  "labels": [
+    "bug",
+    "needs-triage"
+  ],
+  "body": [
+    {
+      "type": "textarea",
+      "id": "intent",
+      "attributes": {
+        "label": "Intent",
+        "description": "What should the product do differently? Use one or two sentences a product owner can check."
+      },
+      "validations": {
+        "required": true
+      }
+    },
+    {
+      "type": "textarea",
+      "id": "north-star-goal",
+      "attributes": {
+        "label": "North-star goal",
+        "description": "Which part of [.agents/NORTH_STAR.md](https://github.com/BenSheridanEdwards/BehaviorProof/blob/main/.agents/NORTH_STAR.md) does this move, and how?"
+      },
+      "validations": {
+        "required": true
+      }
+    },
+    {
+      "type": "textarea",
+      "id": "conflicts",
+      "attributes": {
+        "label": "Conflicts",
+        "description": "Write None, or name each docs/prd/<name>.md or .agents/adr/<name>.md this conflicts with or replaces. For a PRD, also link the PR or compare URL with the proposed PRD diff. A PRD change needs the maintainer's sign-off before the code."
+      },
+      "validations": {
+        "required": true
+      }
+    },
+    {
+      "type": "textarea",
+      "id": "what-happened",
+      "attributes": {
+        "label": "What happened"
+      },
+      "validations": {
+        "required": true
+      }
+    },
+    {
+      "type": "textarea",
+      "id": "expected",
+      "attributes": {
+        "label": "Expected"
+      },
+      "validations": {
+        "required": true
+      }
+    },
+    {
+      "type": "textarea",
+      "id": "evidence",
+      "attributes": {
+        "label": "Evidence"
+      },
+      "validations": {
+        "required": false
+      }
+    }
+  ]
+}

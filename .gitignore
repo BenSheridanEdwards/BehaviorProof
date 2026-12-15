@@ -1,0 +1,14 @@
+node_modules/
+coverage/
+.DS_Store
+behaviorproof-report/
+behaviorproof-capture.json
+*.tgz
+.claude/worktrees/
+.show-me/
+test-results/
+playwright-report/
+.gitnexus/
+.scratch/
+.claude/settings.local.json
+.behaviorproof/local.json

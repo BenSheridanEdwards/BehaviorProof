@@ -1,0 +1,154 @@
+{
+  "schemaVersion": 1,
+  "declarationProof": {
+    "declared": 0,
+    "proven": 0,
+    "none": true
+  },
+  "testScopeChanged": true,
+  "reviewRequired": true,
+  "hardFailure": true,
+  "hardFailureReasons": [
+    "Accepted catalogue behaviour pays-by-card no longer has complete E2E proof."
+  ],
+  "cautionDetails": {
+    "0": {
+      "kind": "lost"
+    }
+  },
+  "results": {
+    "readable": true,
+    "runId": 501,
+    "runUrl": "https://github.com/acme/sessions/actions/runs/501",
+    "attempt": 1,
+    "workflowPath": ".github/workflows/tests.yml",
+    "workflowChanged": false,
+    "artifactSha256": "c8b77b0bc8e6dfccc25c08f5917402c82df01c87aa880195e4e826030aa0eb51",
+    "commitSha": "5ca1ab1e5ca1ab1e5ca1ab1e5ca1ab1e5ca1ab1e",
+    "joined": [
+      {
+        "testId": "e2e/payment.spec.ts::b028f2d885ea",
+        "outcome": "timed-out",
+        "readByPolicy": true,
+        "path": "e2e/payment.spec.ts",
+        "line": 2,
+        "message": "waiting for PaymentCompleted",
+        "durationMs": 5000
+      }
+    ],
+    "unmatched": []
+  },
+  "summary": {
+    "behaviours": 1,
+    "complete": 0,
+    "partial": 1,
+    "missing": 0,
+    "changedTests": 0,
+    "behaviourOrientation": 100,
+    "testReadability": 100,
+    "mappingCompleteness": 0,
+    "suite": {
+      "tests": 1,
+      "readability": 100,
+      "orientation": 100,
+      "flagged": 0,
+      "skipped": 0,
+      "unread": 0
+    }
+  },
+  "behaviours": [
+    {
+      "id": "BP-1BCA8DC7",
+      "key": "pays-by-card",
+      "feature": "Paying",
+      "given": "the user is at checkout",
+      "when": "the user pays by card",
+      "then": [
+        "the payment completes"
+      ],
+      "statement": "Given the user is at checkout, when the user pays by card, then the payment completes.",
+      "mapping": "partial",
+      "confidence": "low",
+      "change": "unchanged",
+      "declaredInPr": false,
+      "testEvidence": [
+        {
+          "id": "e2e/payment.spec.ts::b028f2d885ea",
+          "path": "e2e/payment.spec.ts",
+          "line": 2,
+          "title": "pays by card",
+          "suite": [],
+          "interactions": [
+            "goto",
+            "click"
+          ],
+          "assertions": [
+            "toBeVisible"
+          ],
+          "semanticLocators": [
+            "getByRole",
+            "getByText"
+          ],
+          "steps": [
+            "opens \"/checkout\"",
+            "clicks the \"Pay\" button"
+          ],
+          "expectations": [
+            "the \"Payment complete\" text is visible"
+          ],
+          "orientation": {
+            "score": 100,
+            "deductions": []
+          },
+          "readability": {
+            "score": 100,
+            "deductions": []
+          },
+          "sourceHash": "699dec2db650f69aecea7ebb0d8d5ab4ff3132e19e550f959cb573f5ab20ecda",
+          "source": "test('pays by card', async ({ page }) => { await page.goto('/checkout'); await page.getByRole('button', { name: 'Pay' }).click(); await expect(page.getByText('Payment complete')).toBeVisible(); })",
+          "needsResults": true
+        }
+      ],
+      "rationale": "Wording derived from the test's own actions and assertions; accept it into the catalogue to make it durable.",
+      "resultsTookProof": true
+    }
+  ],
+  "gaps": [
+    {
+      "severity": "high",
+      "description": "Test \"pays by card\" (e2e/payment.spec.ts) timed out after 5.0s: \"waiting for PaymentCompleted\".",
+      "source": "results"
+    },
+    {
+      "severity": "medium",
+      "description": "BP-1BCA8DC7 has no complete E2E proof (mapping: partial).",
+      "behaviourKey": "pays-by-card",
+      "source": "inferred"
+    }
+  ],
+  "signOffGaps": 2,
+  "testChanges": [],
+  "changeRecords": [],
+  "intentReviews": [],
+  "unparsed": [],
+  "code": {
+    "changes": [
+      {
+        "path": "src/checkout.ts",
+        "status": "modified"
+      }
+    ],
+    "reach": [
+      {
+        "path": "src/checkout.ts",
+        "keys": []
+      }
+    ],
+    "unmapped": [
+      "src/checkout.ts"
+    ],
+    "reachUnknown": true,
+    "behaviours": [],
+    "unknownKeys": []
+  }
+}

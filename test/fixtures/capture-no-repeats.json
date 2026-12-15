@@ -1,0 +1,90 @@
+{
+  "schemaVersion": 1,
+  "base": {
+    "ref": "main",
+    "tests": [
+      {
+        "id": "e2e/pay.spec.ts::30565d1837af",
+        "path": "e2e/pay.spec.ts",
+        "line": 2,
+        "title": "pays by card",
+        "suite": [],
+        "sourceHash": "9d5d37919cb7be6cd953b9fcb625be6b5457b5056845cd5c761fea85ec41831f",
+        "interactions": [
+          "goto",
+          "click"
+        ],
+        "assertions": [
+          "toBeVisible"
+        ],
+        "semanticLocators": [
+          "getByRole",
+          "getByText"
+        ],
+        "steps": [
+          "opens \"/checkout\"",
+          "clicks the \"Pay\" button"
+        ],
+        "expectations": [
+          "the \"Paid\" text is visible"
+        ],
+        "orientation": {
+          "score": 100,
+          "deductions": []
+        },
+        "readability": {
+          "score": 100,
+          "deductions": []
+        },
+        "source": "test('pays by card', async ({ page }) => {\n  await page.goto('/checkout');\n  await page.getByRole('button', { name: 'Pay' }).click();\n  await expect(page.getByText('Paid')).toBeVisible();\n})"
+      }
+    ],
+    "unparsed": [],
+    "catalogue": []
+  },
+  "head": {
+    "ref": "HEAD",
+    "tests": [
+      {
+        "id": "e2e/pay.spec.ts::30565d1837af",
+        "path": "e2e/pay.spec.ts",
+        "line": 2,
+        "title": "pays by card",
+        "suite": [],
+        "sourceHash": "9d5d37919cb7be6cd953b9fcb625be6b5457b5056845cd5c761fea85ec41831f",
+        "interactions": [
+          "goto",
+          "click"
+        ],
+        "assertions": [
+          "toBeVisible"
+        ],
+        "semanticLocators": [
+          "getByRole",
+          "getByText"
+        ],
+        "steps": [
+          "opens \"/checkout\"",
+          "clicks the \"Pay\" button"
+        ],
+        "expectations": [
+          "the \"Paid\" text is visible"
+        ],
+        "orientation": {
+          "score": 100,
+          "deductions": []
+        },
+        "readability": {
+          "score": 100,
+          "deductions": []
+        },
+        "source": "test('pays by card', async ({ page }) => {\n  await page.goto('/checkout');\n  await page.getByRole('button', { name: 'Pay' }).click();\n  await expect(page.getByText('Paid')).toBeVisible();\n})"
+      }
+    ],
+    "unparsed": [],
+    "catalogue": []
+  },
+  "testChanges": [],
+  "prBody": "",
+  "diffs": []
+}

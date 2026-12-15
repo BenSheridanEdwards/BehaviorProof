@@ -1,0 +1,118 @@
+{
+  "name": "behaviorproof",
+  "version": "0.9.0",
+  "description": "Map E2E tests to user behaviour and gate intentional behaviour changes on pull requests.",
+  "type": "module",
+  "license": "Apache-2.0",
+  "author": "Ben Sheridan-Edwards",
+  "repository": "git+https://github.com/BenSheridanEdwards/BehaviorProof.git",
+  "homepage": "https://github.com/BenSheridanEdwards/BehaviorProof#readme",
+  "bugs": "https://github.com/BenSheridanEdwards/BehaviorProof/issues",
+  "publishConfig": {
+    "access": "public"
+  },
+  "packageManager": "pnpm@11.3.0",
+  "engines": {
+    "node": ">=22.13"
+  },
+  "bin": {
+    "behaviorproof": "bin/behaviorproof.mjs"
+  },
+  "main": "dist/index.js",
+  "types": "dist/index.d.ts",
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "default": "./dist/index.js"
+    },
+    "./playwright": {
+      "types": "./dist/playwright.d.ts",
+      "default": "./dist/playwright.js"
+    },
+    "./playwright.tsconfig.json": "./playwright.tsconfig.json",
+    "./package.json": "./package.json",
+    "./dist/*": "./dist/*"
+  },
+  "files": [
+    "action.yml",
+    "bin",
+    "capture",
+    "CHANGELOG.md",
+    "dist",
+    "docs/PRINCIPLES.md",
+    "docs/proof/demo-report/behaviorproof-report.png",
+    "example",
+    "README.md",
+    "LICENSE",
+    "NOTICE",
+    "playwright.tsconfig.json"
+  ],
+  "scripts": {
+    "build": "tsc -p tsconfig.json",
+    "typecheck": "tsc -p tsconfig.json --noEmit && tsc -p tsconfig.test.json && tsc -p tsconfig.fixture.json",
+    "test": "vitest run",
+    "lint": "oxlint --deny-warnings && eslint . --max-warnings 0",
+    "lint:anti-slop": "oxlint -c .oxlintrc.json --deny-warnings",
+    "lint:anti-slop:advisory": "oxlint -c .oxlintrc.advisory.json",
+    "lint:declarative": "eslint . --config eslint.declarative.config.js",
+    "format": "biome format --write .",
+    "format:check": "biome format .",
+    "check": "pnpm run build && pnpm run typecheck && pnpm run lint && pnpm run lint:anti-slop && pnpm run format:check && pnpm test",
+    "slop:vendor:check": "tsx scripts/check-vendored-anti-slop.ts",
+    "dist:check": "tsx scripts/check-dist.ts",
+    "demo": "tsx scripts/generate-demo.ts",
+    "demo:check": "tsx scripts/generate-demo.ts --check",
+    "fixture": "node fixture/server.mjs",
+    "fixture:test": "playwright test",
+    "inventory": "node bin/behaviorproof.mjs inventory --ref HEAD --out docs/proof/fixture/inventory.md",
+    "inventory:check": "pnpm run inventory && git diff --exit-code -- docs/proof/fixture/inventory.md",
+    "compare": "node bin/behaviorproof.mjs compare --ref HEAD --out docs/proof/fixture/compare.md",
+    "compare:check": "pnpm run compare && git diff --exit-code -- docs/proof/fixture/compare.md",
+    "adr:check": "tsx scripts/check-adr.ts",
+    "agents:check": "tsx scripts/check-agents.ts",
+    "rules:check": "tsx scripts/check-rules.ts",
+    "changelog:check": "tsx scripts/check-changelog.ts",
+    "licences:check": "tsx scripts/check-licences.ts",
+    "deps:check": "tsx scripts/check-dependency-adr.ts",
+    "pr:check": "node scripts/validate-pr-body.ts",
+    "gates:signoff": "node scripts/gate-signoff.ts --git",
+    "gates:check": "node scripts/workshop-only.ts scripts/check-gates.ts --check",
+    "gates:inventory": "node scripts/workshop-only.ts scripts/check-gates.ts --write",
+    "prd:check": "tsx scripts/check-prd.ts",
+    "record:render": "tsx scripts/render-record.ts",
+    "audit:check": "pnpm audit --prod --audit-level high",
+    "pack:check": "tsx scripts/check-pack.ts",
+    "prepare": "husky || true",
+    "prepack": "tsx scripts/pack-manifest.ts strip",
+    "postpack": "tsx scripts/pack-manifest.ts restore",
+    "fixture:coverage": "rm -rf coverage/fixture && playwright test --config playwright.coverage.config.ts && tsx fixture/recorder/write-evidence.ts",
+    "fixture:coverage:check": "tsx fixture/recorder/check-evidence.ts",
+    "sample:e2e": "node --import tsx product-e2e/linked-code-record-e2e.ts"
+  },
+  "dependencies": {
+    "typescript": "6.0.3",
+    "zod": "^4.6.6"
+  },
+  "devDependencies": {
+    "@biomejs/biome": "2.6.3",
+    "@commitlint/cli": "^21.2.3",
+    "@commitlint/config-conventional": "^21.2.3",
+    "@eslint/js": "^9.39.1",
+    "@oxlint/plugins": "1.89.0",
+    "@playwright/test": "^1.62.1",
+    "@types/node": "^22.19.1",
+    "@vitejs/plugin-react": "^6.3.1",
+    "eslint": "^9.39.1",
+    "eslint-plugin-oxlint": "1.89.0",
+    "husky": "^9.1.7",
+    "marked": "^18.0.11",
+    "oxlint": "1.89.0",
+    "playwright": "^1.62.1",
+    "react": "^19.3.1",
+    "react-dom": "^19.3.1",
+    "tsx": "^4.20.6",
+    "typescript-eslint": "^8.73.0",
+    "vite": "8.3.5",
+    "vitest": "5.0.5"
+  }
+}

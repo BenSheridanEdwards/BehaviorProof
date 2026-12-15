@@ -1,0 +1,165 @@
+[
+  {
+    "key": "session-list",
+    "feature": "Finding a session",
+    "given": "the user is signed in",
+    "when": "the user opens the sessions page",
+    "then": ["the list of sessions is visible", "the live session is listed"],
+    "testIds": ["fixture/e2e/sessions.spec.ts::afcc767045f2"]
+  },
+  {
+    "key": "expired-session-refusal",
+    "feature": "Joining a session",
+    "given": "the selected session is expired",
+    "when": "the user attempts to join",
+    "then": ["entry is refused", "the reason is visible"],
+    "testIds": ["fixture/e2e/sessions.spec.ts::fe4e56c4b7fc"]
+  },
+  {
+    "key": "guest-join-hidden",
+    "feature": "Joining a session",
+    "given": "the visitor is a guest",
+    "when": "the visitor opens a session",
+    "then": [
+      "the join button is hidden",
+      "a sign-in prompt is visible",
+      "a guest notice is shown"
+    ],
+    "testIds": ["fixture/e2e/sessions.spec.ts::215dfaf93e61"]
+  },
+  {
+    "key": "malformed-link",
+    "feature": "Joining a session",
+    "given": "a session link is malformed",
+    "when": "the user opens it",
+    "then": ["an error page is shown"],
+    "testIds": ["fixture/e2e/sessions.spec.ts::2128222521d1"]
+  },
+  {
+    "key": "listener-reconnect",
+    "feature": "Session resilience",
+    "given": "a listener loses connectivity during a live session",
+    "when": "the listener reconnects",
+    "then": [
+      "the session shows as connected",
+      "the transcript becomes visible"
+    ],
+    "testIds": ["fixture/e2e/live.spec.ts::36dc5dbb72a9"]
+  },
+  {
+    "key": "session-creation",
+    "feature": "Creating a session",
+    "given": "the user is on the new session form",
+    "when": "the user names the session and submits the form",
+    "then": ["a confirmation that the session was created is visible"],
+    "testIds": ["fixture/e2e/new-session.spec.ts::b4479a6297bf"]
+  },
+  {
+    "key": "session-heading-live",
+    "feature": "Finding a session",
+    "given": "the user opens the live session view",
+    "when": "the page loads",
+    "then": ["the session heading is visible"],
+    "testIds": ["fixture/e2e/live.spec.ts::f6077dab6383"]
+  },
+  {
+    "key": "session-heading-guest",
+    "feature": "Finding a session",
+    "given": "a guest opens the session view",
+    "when": "the page loads",
+    "then": ["the session heading is visible"],
+    "testIds": ["fixture/e2e/live.spec.ts::a296e98c5d74"]
+  },
+  {
+    "key": "prose-title-grading",
+    "feature": "Playwright test grading",
+    "given": "Playwright titles contain prose punctuation and accented letters",
+    "when": "capture grades the titles",
+    "then": [
+      "prose titles remain readable and code-like titles lose readability points"
+    ],
+    "testIds": ["product-e2e/prose-titles-e2e.ts::148e1e479796"]
+  },
+  {
+    "key": "scoped-locator-grading",
+    "feature": "Playwright test grading",
+    "given": "Playwright assertions use scoped semantic locators, implementation state, or spies",
+    "when": "capture grades the assertions",
+    "then": [
+      "scoped semantic locators count as product targets and implementation assertions lose orientation points"
+    ],
+    "testIds": ["product-e2e/scoped-locators-e2e.ts::19dd678a1242"]
+  },
+  {
+    "key": "bp-bf976ff4",
+    "feature": "Reading the BehaviorProof record",
+    "given": "a pull request has captured E2E evidence and a behaviour declaration",
+    "when": "the reviewer generates the full BehaviorProof record",
+    "then": [
+      "the opening states what the evidence shows about behaviour change and declared proof",
+      "missing or pending proof stays visible",
+      "blocking mode explains what it waits for"
+    ],
+    "testIds": ["product-e2e/headline-record-e2e.ts::82d1f3c8b76b"]
+  },
+  {
+    "key": "bp-3791dad7",
+    "feature": "PR-declared behaviour",
+    "given": "a PR changes only CI, docs or BehaviorProof setup",
+    "when": "its captured facts contain no blocking loss of proof",
+    "then": [
+      "the record groups those files in a short display",
+      "says the record failed for any pending catalogue wording, naming its tests and what clears it, without changing policy"
+    ],
+    "testIds": ["product-e2e/compact-record-e2e.ts::6d079deb753d"]
+  },
+  {
+    "key": "bp-38bc6b4b",
+    "feature": "Reading the BehaviorProof record",
+    "given": "a pull request adds an end-to-end test",
+    "when": "a reviewer reads the record",
+    "then": [
+      "the test appears under “New behaviours proven by E2E” as a Given/When/Then sentence, followed by its file and title"
+    ],
+    "testIds": ["product-e2e/new-behaviour-record-e2e.ts::67ce151fded3"]
+  },
+  {
+    "key": "bp-68bc0234",
+    "feature": "Reading the BehaviorProof record",
+    "given": "a pull request changes what an existing end-to-end test checks",
+    "when": "a reviewer reads the record",
+    "then": [
+      "the entry shows what the test checked before and what it checks now, in the pull request's own words when it declares the change, and says plainly when it does not, even when the pull request declares another test's change, while one declared sentence that covers several changed tests declares each of them, and the check fails or passes on the same undeclared changes the entries show"
+    ],
+    "testIds": ["product-e2e/changed-behaviour-record-e2e.ts::a14d9cd568a2"]
+  },
+  {
+    "key": "bp-435fe437",
+    "feature": "Reading the BehaviorProof record",
+    "given": "a pull request changes production code under an accepted behaviour and leaves its test alone",
+    "when": "a reviewer reads the record",
+    "then": [
+      "that behaviour is listed under “Code changed under these behaviours”"
+    ],
+    "testIds": ["product-e2e/code-moved-record-e2e.ts::c6874df212b1"]
+  },
+  {
+    "key": "bp-c815320b",
+    "feature": "Reading the BehaviorProof record",
+    "given": "a pull request deletes an end-to-end test",
+    "when": "a reviewer reads the record",
+    "then": ["the behaviour appears under “Behaviours no longer pinned”"],
+    "testIds": ["product-e2e/lost-behaviour-record-e2e.ts::05df15002729"]
+  },
+  {
+    "key": "linked-code-record",
+    "feature": "Reading the BehaviorProof record",
+    "given": "a React and TypeScript app records its Playwright run in Chromium against Vite's dev server with the shipped recorder, and a pull request changes one component line its test runs and one no test runs",
+    "when": "a reviewer reads the record",
+    "then": [
+      "the accepted behaviour says which test runs the first line, naming the file and line",
+      "the record says no test runs the second line"
+    ],
+    "testIds": ["product-e2e/linked-code-record-e2e.ts::3c04c2bd2234"]
+  }
+]

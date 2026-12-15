@@ -1,0 +1,169 @@
+name: BehaviorProof report
+
+# Upgrading: update behaviorproof-approve.yml first, to the copy beside this
+# file that ignores a record carrying <!-- behaviorproof-waiting -->, before
+# you configure test results. An older copy would still let a hand-ticked box
+# approve a record that waits for results.
+#
+# The report also runs when your test workflow completes, and reads that
+# run's test results. Replace "Tests" with your test workflow's
+# name here, in the job condition and in test-workflow below, or remove all
+# three and results-artifact to read no results. Every run recaptures from
+# exact refs and looks up the results for the head commit itself, and a run
+# for a head that has moved on posts nothing and ends with a notice.
+on:
+  workflow_run:
+    workflows: ["BehaviorProof capture", "Tests"]
+    types: [completed]
+
+permissions:
+  actions: read
+  contents: read
+  pull-requests: write
+  statuses: write
+
+jobs:
+  report:
+    if: >-
+      github.event.workflow_run.event == 'pull_request' &&
+      ((github.event.workflow_run.name == 'BehaviorProof capture' &&
+      github.event.workflow_run.conclusion == 'success') ||
+      github.event.workflow_run.name == 'Tests')
+    concurrency:
+      group: behaviorproof-report-${{ github.event.workflow_run.head_repository.full_name }}-${{ github.event.workflow_run.head_branch }}
+      cancel-in-progress: false
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020
+        with:
+          node-version: 22
+
+      - id: context
+        name: Resolve exact pull-request refs
+        uses: actions/github-script@f28e40c7f34bde8b3046d885e986cb6290c5673b
+        with:
+          script: |
+            const STALE = 'BehaviorProof run is stale for the current pull-request head, so it posts nothing.';
+            const run = context.payload.workflow_run;
+            let prNumber = run.pull_requests?.[0]?.number || null;
+            if (!prNumber) {
+              const associated = await github.rest.repos.listPullRequestsAssociatedWithCommit({
+                ...context.repo,
+                commit_sha: run.head_sha,
+              });
+              prNumber = associated.data.find(
+                (candidate) => candidate.state === 'open' && candidate.head.sha === run.head_sha,
+              )?.number || null;
+            }
+            // The commit lookup can miss a fork's pull request: ask for
+            // the open pull requests from the run's head repository and branch.
+            if (!prNumber && run.head_repository?.full_name && run.head_branch) {
+              const [owner] = run.head_repository.full_name.split('/');
+              const { data: listed } = await github.rest.pulls.list({
+                ...context.repo,
+                state: 'open',
+                head: `${owner}:${run.head_branch}`,
+                per_page: 100,
+              });
+              prNumber = listed.find(
+                (candidate) =>
+                  candidate.head.repo?.full_name === run.head_repository.full_name &&
+                  candidate.head.sha === run.head_sha,
+              )?.number || null;
+            }
+            // A stale run posts nothing, sets no status, and does not fail: a
+            // run for the current head reports instead. No open pull request
+            // with this head, by commit or by head branch, means the head
+            // moved, as for a fork whose run carries no pull-request number.
+            if (!prNumber) {
+              core.notice(STALE);
+              core.setOutput('current', 'false');
+              return;
+            }
+            const { data: pr } = await github.rest.pulls.get({
+              ...context.repo,
+              pull_number: prNumber,
+            });
+            if (pr.head.sha !== run.head_sha) {
+              core.notice(STALE);
+              core.setOutput('current', 'false');
+              return;
+            }
+            core.setOutput('current', 'true');
+            core.setOutput('base-ref', pr.base.ref);
+            core.setOutput('head-ref', pr.head.ref);
+            core.setOutput('head-repository', pr.head.repo.full_name);
+            core.setOutput('head-sha', pr.head.sha);
+            core.setOutput('pr-body', pr.body || '');
+
+      - id: repository
+        if: steps.context.outputs.current == 'true'
+        name: Fetch exact refs without checking out pull-request code
+        shell: bash
+        env:
+          BASE_REF: ${{ steps.context.outputs.base-ref }}
+          HEAD_REF: ${{ steps.context.outputs.head-ref }}
+          HEAD_REPOSITORY: ${{ steps.context.outputs.head-repository }}
+          HEAD_SHA: ${{ steps.context.outputs.head-sha }}
+          GITHUB_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          auth="$(printf 'x-access-token:%s' "$GITHUB_TOKEN" | base64 | tr -d '\n')"
+          repository="$RUNNER_TEMP/behaviorproof-${GITHUB_RUN_ID}-${GITHUB_RUN_ATTEMPT}"
+          rm -rf "$repository"
+          git init --bare "$repository"
+          git -C "$repository" remote add origin "$GITHUB_SERVER_URL/$GITHUB_REPOSITORY.git"
+          git -C "$repository" -c "http.${GITHUB_SERVER_URL}/.extraheader=AUTHORIZATION: basic ${auth}" fetch --no-tags origin \
+            "+refs/heads/$BASE_REF:refs/remotes/origin/$BASE_REF"
+          git -C "$repository" remote add head "$GITHUB_SERVER_URL/$HEAD_REPOSITORY.git"
+          git -C "$repository" -c "http.${GITHUB_SERVER_URL}/.extraheader=AUTHORIZATION: basic ${auth}" fetch --no-tags head \
+            "+refs/heads/$HEAD_REF:refs/heads/behaviorproof-head"
+          actual="$(git -C "$repository" rev-parse refs/heads/behaviorproof-head)"
+          [ "$actual" = "$HEAD_SHA" ] || {
+            echo "BehaviorProof fetched $actual, expected exact head $HEAD_SHA" >&2
+            exit 1
+          }
+          echo "path=$repository" >> "$GITHUB_OUTPUT"
+
+      - id: capture
+        if: steps.context.outputs.current == 'true'
+        uses: BenSheridanEdwards/BehaviorProof/capture@7035a854e2f0b302ec95ff7391f24e5bb72482f4
+        with:
+          repository-path: ${{ steps.repository.outputs.path }}
+          base-ref: refs/remotes/origin/${{ steps.context.outputs.base-ref }}
+          head-ref: refs/heads/behaviorproof-head
+          pr-body: ${{ steps.context.outputs.pr-body }}
+
+      - uses: BenSheridanEdwards/BehaviorProof@7035a854e2f0b302ec95ff7391f24e5bb72482f4
+        if: steps.context.outputs.current == 'true'
+        with:
+          capture-file: ${{ steps.capture.outputs.capture-file }}
+          # Keep this advisory while dogfooding. Switch to "blocking" only
+          # after the report and accepted catalogue have earned trust.
+          enforcement: advisory
+          # Test results: the test workflow's name, as in the trigger above,
+          # and the name of the results artifact it uploads, then the exact
+          # refs capture read, so the report can tell when a pull request
+          # changes the workflow that produced its own test results.
+          test-workflow: Tests
+          results-artifact: test-results
+          # Coverage evidence: the artifact the same test workflow uploads
+          # after `npx behaviorproof coverage`, so the record can name the
+          # tests that run changed lines. It is advisory and never changes
+          # the status. Remove both lines to read no coverage.
+          coverage-workflow: Tests
+          coverage-artifact: behaviorproof-coverage
+          repository-path: ${{ steps.repository.outputs.path }}
+          base-ref: refs/remotes/origin/${{ steps.context.outputs.base-ref }}
+          head-ref: refs/heads/behaviorproof-head
+          # The gate is fully deterministic by default. To opt in to the
+          # constrained model review, add:
+          #   agent: required
+          #   openai-api-key: ${{ secrets.OPENAI_API_KEY }}
+          # Empty provider and model inputs use the CLI defaults. To use
+          # Anthropic instead, add these inputs in place of openai-api-key:
+          #   assessment-provider: anthropic
+          #   anthropic-api-key: ${{ secrets.ANTHROPIC_API_KEY }}
+          # Keep agent: required for either provider. Leave model unset to
+          # use that provider's default, or set model to your chosen model.
+          # Keys and provider reach the CLI through environment variables.

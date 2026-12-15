@@ -1,0 +1,681 @@
+{
+  "schemaVersion": 1,
+  "declarationProof": {
+    "declared": 0,
+    "proven": 0,
+    "none": true
+  },
+  "testScopeChanged": true,
+  "catalogueEvidence": {
+    "changed": true,
+    "newKeys": [
+      "listener-reconnect"
+    ]
+  },
+  "reviewRequired": true,
+  "hardFailure": true,
+  "hardFailureReasons": [
+    "Changed E2E test \"resumes after reconnect\" (e2e/session.spec.ts) has no explicit matching intent in the PR description.",
+    "Changed E2E test \"submits an expired session\" (e2e/session.spec.ts) has no explicit matching intent in the PR description.",
+    "Changed E2E test \"hides the join button for guests\" (e2e/session.spec.ts) has no explicit matching intent in the PR description.",
+    "Changed E2E test \"rejects malformed session link\" (e2e/session.spec.ts) has no explicit matching intent in the PR description."
+  ],
+  "cautionDetails": {
+    "0": {
+      "kind": "disagreement",
+      "group": {
+        "of": "test",
+        "label": "resumes after reconnect"
+      }
+    },
+    "1": {
+      "kind": "disagreement",
+      "group": {
+        "of": "test",
+        "label": "submits an expired session"
+      }
+    },
+    "2": {
+      "kind": "disagreement",
+      "group": {
+        "of": "test",
+        "label": "hides the join button for guests"
+      }
+    },
+    "3": {
+      "kind": "disagreement",
+      "group": {
+        "of": "test",
+        "label": "rejects malformed session link"
+      }
+    }
+  },
+  "noBehaviourChangeDeclared": true,
+  "summary": {
+    "behaviours": 6,
+    "complete": 5,
+    "partial": 0,
+    "missing": 1,
+    "changedTests": 5,
+    "behaviourOrientation": 97,
+    "testReadability": 82,
+    "mappingCompleteness": 83,
+    "suite": {
+      "tests": 5,
+      "readability": 82,
+      "orientation": 97,
+      "flagged": 1,
+      "skipped": 0,
+      "unread": 0
+    }
+  },
+  "behaviours": [
+    {
+      "id": "BP-27CFDB89",
+      "key": "expired-session",
+      "feature": "Joining a session",
+      "given": "the selected session is expired",
+      "when": "the user attempts to join",
+      "then": [
+        "entry is refused",
+        "the reason is visible to the user"
+      ],
+      "statement": "Given the selected session is expired, when the user attempts to join, then entry is refused and the reason is visible to the user.",
+      "mapping": "complete",
+      "confidence": "low",
+      "change": "unchanged",
+      "declaredInPr": false,
+      "testEvidence": [
+        {
+          "id": "e2e/session.spec.ts::144048c6614a",
+          "path": "e2e/session.spec.ts",
+          "line": 3,
+          "title": "submits an expired session",
+          "suite": [],
+          "sourceHash": "7f4bb08991d5c736ef6d6831e9c808da1c43fc09b42531492ab6df0353b56ce1",
+          "interactions": [
+            "goto",
+            "click"
+          ],
+          "assertions": [
+            "toBeVisible"
+          ],
+          "assertionCounts": [
+            2
+          ],
+          "semanticLocators": [
+            "getByRole",
+            "getByText"
+          ],
+          "steps": [
+            "opens \"/sessions\"",
+            "clicks the \"Join\" button"
+          ],
+          "expectations": [
+            "the \"Refused\" text is visible",
+            "the \"This session has expired\" text is visible"
+          ],
+          "orientation": {
+            "score": 100,
+            "deductions": []
+          },
+          "readability": {
+            "score": 100,
+            "deductions": []
+          },
+          "source": "test('submits an expired session', async ({ page }) => {\n  await page.goto('/sessions');\n  await page.getByRole('button', { name: 'Join' }).click();\n  await expect(page.getByText('Refused')).toBeVisible();\n  await expect(page.getByText('This session has expired')).toBeVisible();\n})"
+        }
+      ],
+      "rationale": "Wording derived from the test's own actions and assertions; accept it into the catalogue to make it durable."
+    },
+    {
+      "id": "BP-96AEE4E1",
+      "key": "listener-reconnect",
+      "feature": "Session resilience",
+      "given": "a listener loses connectivity during a live session",
+      "when": "connectivity returns",
+      "then": [
+        "the session resumes",
+        "later transcript content becomes visible"
+      ],
+      "statement": "Given a listener loses connectivity during a live session, when connectivity returns, then the session resumes and later transcript content becomes visible.",
+      "mapping": "complete",
+      "confidence": "low",
+      "change": "added",
+      "declaredInPr": false,
+      "testEvidence": [
+        {
+          "id": "e2e/session.spec.ts::4f581cdb306c",
+          "path": "e2e/session.spec.ts",
+          "line": 10,
+          "title": "resumes after reconnect",
+          "suite": [],
+          "sourceHash": "92afb94073cb42f9825207c4291e7a6266240c5631954362138e8c7fc170a416",
+          "interactions": [
+            "goto",
+            "click"
+          ],
+          "assertions": [
+            "toBeVisible"
+          ],
+          "semanticLocators": [
+            "getByRole",
+            "getByText"
+          ],
+          "steps": [
+            "opens \"/sessions/live\"",
+            "clicks the \"Reconnect\" button"
+          ],
+          "expectations": [
+            "the \"Transcript\" text is visible"
+          ],
+          "orientation": {
+            "score": 100,
+            "deductions": []
+          },
+          "readability": {
+            "score": 100,
+            "deductions": []
+          },
+          "source": "test('resumes after reconnect', async ({ page }) => {\n  await page.goto('/sessions/live');\n  await page.getByRole('button', { name: 'Reconnect' }).click();\n  await expect(page.getByText('Transcript')).toBeVisible();\n})"
+        }
+      ],
+      "rationale": "Wording derived from the test's own actions and assertions; accept it into the catalogue to make it durable."
+    },
+    {
+      "id": "BP-E21E8DB9",
+      "key": "session-list",
+      "feature": "Finding a session",
+      "given": "the user is signed in",
+      "when": "the user opens the sessions page",
+      "then": [
+        "the list of sessions is visible"
+      ],
+      "statement": "Given the user is signed in, when the user opens the sessions page, then the list of sessions is visible.",
+      "mapping": "complete",
+      "confidence": "low",
+      "change": "unchanged",
+      "declaredInPr": false,
+      "testEvidence": [
+        {
+          "id": "e2e/session.spec.ts::c6d699c5d6b9",
+          "path": "e2e/session.spec.ts",
+          "line": 16,
+          "title": "shows the session list",
+          "suite": [],
+          "sourceHash": "21e2cd8f1ed1fcb7cf7214a846fbac3f99c7421887869d7558f3ba1a2b9f7be8",
+          "interactions": [
+            "goto"
+          ],
+          "assertions": [
+            "toBeVisible"
+          ],
+          "semanticLocators": [
+            "getByRole"
+          ],
+          "steps": [
+            "opens \"/sessions\""
+          ],
+          "expectations": [
+            "the \"Sessions\" list is visible"
+          ],
+          "orientation": {
+            "score": 100,
+            "deductions": []
+          },
+          "readability": {
+            "score": 100,
+            "deductions": []
+          },
+          "source": "test('shows the session list', async ({ page }) => {\n  await page.goto('/sessions');\n  await page.waitForLoadState('networkidle');\n  await expect(page.getByRole('list', { name: 'Sessions' })).toBeVisible();\n})"
+        }
+      ],
+      "rationale": "Wording derived from the test's own actions and assertions; accept it into the catalogue to make it durable."
+    },
+    {
+      "id": "BP-8FFE9C51",
+      "key": "guest-join-hidden",
+      "feature": "Joining a session",
+      "given": "the visitor is a guest",
+      "when": "the visitor opens a session",
+      "then": [
+        "the join button is hidden",
+        "a sign-in prompt is visible"
+      ],
+      "statement": "Given the visitor is a guest, when the visitor opens a session, then the join button is hidden and a sign-in prompt is visible.",
+      "mapping": "complete",
+      "confidence": "low",
+      "change": "unchanged",
+      "declaredInPr": false,
+      "testEvidence": [
+        {
+          "id": "e2e/session.spec.ts::3d50bde4a393",
+          "path": "e2e/session.spec.ts",
+          "line": 22,
+          "title": "hides the join button for guests",
+          "suite": [],
+          "sourceHash": "b65a4d337353b390113b6fea352f79bc57e29aab261bf13966319dd4df1d3545",
+          "interactions": [
+            "goto"
+          ],
+          "assertions": [
+            "toBeHidden"
+          ],
+          "semanticLocators": [
+            "getByRole"
+          ],
+          "steps": [
+            "opens \"/sessions/guest\""
+          ],
+          "expectations": [
+            "the \"Join\" button is hidden"
+          ],
+          "orientation": {
+            "score": 100,
+            "deductions": []
+          },
+          "readability": {
+            "score": 100,
+            "deductions": []
+          },
+          "source": "test('hides the join button for guests', async ({ page }) => {\n  await page.goto('/sessions/guest');\n  await expect(page.getByRole('button', { name: 'Join' })).toBeHidden();\n})"
+        }
+      ],
+      "rationale": "Wording derived from the test's own actions and assertions; accept it into the catalogue to make it durable."
+    },
+    {
+      "id": "BP-7442DF87",
+      "key": "legacy-session-count",
+      "feature": "Finding a session",
+      "given": "sessions exist",
+      "when": "the user opens the sessions page",
+      "then": [
+        "at least one session is listed"
+      ],
+      "statement": "Given sessions exist, when the user opens the sessions page, then at least one session is listed.",
+      "mapping": "complete",
+      "confidence": "low",
+      "change": "unchanged",
+      "declaredInPr": false,
+      "testEvidence": [
+        {
+          "id": "e2e/session.spec.ts::41b56994dabe",
+          "path": "e2e/session.spec.ts",
+          "line": 26,
+          "title": "chk_list_v2",
+          "suite": [],
+          "sourceHash": "f5de6859dc7a73688d4c5ec610865bde27a9f46a83753d73110efaa809214311",
+          "interactions": [
+            "click"
+          ],
+          "assertions": [
+            "toBeGreaterThan"
+          ],
+          "semanticLocators": [],
+          "steps": [
+            "clicks the element at `#sessions > li`"
+          ],
+          "expectations": [],
+          "orientation": {
+            "score": 85,
+            "deductions": [
+              {
+                "points": 15,
+                "reason": "uses structural selectors without a semantic locator",
+                "principle": "P5"
+              }
+            ]
+          },
+          "readability": {
+            "score": 10,
+            "deductions": [
+              {
+                "points": 25,
+                "reason": "title contains code-like tokens instead of readable prose",
+                "principle": "P1"
+              },
+              {
+                "points": 20,
+                "reason": "actions target selectors rather than named product elements",
+                "principle": "P5"
+              },
+              {
+                "points": 30,
+                "reason": "no asserted outcome could be described in plain English",
+                "principle": "P7"
+              },
+              {
+                "points": 15,
+                "reason": "waits on arbitrary timing instead of an observable state",
+                "principle": "P6"
+              }
+            ]
+          },
+          "source": "test('chk_list_v2', async ({ page }) => {\n  await page.locator('#sessions > li').first().click();\n  await page.waitForTimeout(500);\n  await expect(await page.locator('#sessions > li').count()).toBeGreaterThan(0);\n})"
+        }
+      ],
+      "rationale": "Deterministic fallback derived this candidate from the test title; agent review is needed for product wording."
+    },
+    {
+      "id": "BP-89D3520D",
+      "key": "malformed-link",
+      "feature": "Joining a session",
+      "given": "a session link is malformed",
+      "when": "the user opens it",
+      "then": [
+        "an error page is shown"
+      ],
+      "statement": "Given a session link is malformed, when the user opens it, then an error page is shown.",
+      "mapping": "missing",
+      "confidence": "high",
+      "change": "removed",
+      "declaredInPr": false,
+      "testEvidence": [],
+      "rationale": "The accepted base test has no matching head test; deterministic review cannot prove that its behaviour was preserved elsewhere."
+    }
+  ],
+  "gaps": [
+    {
+      "severity": "medium",
+      "description": "Deleted test “rejects malformed session link” proved a behaviour that nothing in the head suite proves now.",
+      "behaviourKey": "malformed-link",
+      "source": "base"
+    },
+    {
+      "severity": "high",
+      "description": "Accepted behaviour malformed-link was removed from the committed catalogue; this behaviour-map change requires sign-off.",
+      "behaviourKey": "malformed-link",
+      "source": "base"
+    }
+  ],
+  "signOffGaps": 2,
+  "testChanges": [
+    {
+      "path": "e2e/session.spec.ts",
+      "status": "added",
+      "testId": "e2e/session.spec.ts::4f581cdb306c",
+      "title": "resumes after reconnect"
+    },
+    {
+      "path": "e2e/session.spec.ts",
+      "status": "modified",
+      "testId": "e2e/session.spec.ts::144048c6614a",
+      "previousTestId": "e2e/session.spec.ts::144048c6614a",
+      "title": "submits an expired session",
+      "previousTitle": "submits an expired session"
+    },
+    {
+      "path": "e2e/session.spec.ts",
+      "status": "modified",
+      "testId": "e2e/session.spec.ts::c6d699c5d6b9",
+      "previousTestId": "e2e/session.spec.ts::c6d699c5d6b9",
+      "title": "shows the session list",
+      "previousTitle": "shows the session list"
+    },
+    {
+      "path": "e2e/session.spec.ts",
+      "status": "modified",
+      "testId": "e2e/session.spec.ts::3d50bde4a393",
+      "previousTestId": "e2e/session.spec.ts::3d50bde4a393",
+      "title": "hides the join button for guests",
+      "previousTitle": "hides the join button for guests"
+    },
+    {
+      "path": "e2e/session.spec.ts",
+      "status": "deleted",
+      "testId": "e2e/session.spec.ts::b71fb9f6cdbb",
+      "title": "rejects malformed session link"
+    }
+  ],
+  "changeRecords": [
+    {
+      "path": "e2e/session.spec.ts",
+      "line": 10,
+      "status": "added",
+      "kind": "test",
+      "title": "resumes after reconnect",
+      "now": {
+        "statement": "Given a listener loses connectivity during a live session, when connectivity returns, then the session resumes and later transcript content becomes visible.",
+        "source": "catalogue"
+      },
+      "declared": false,
+      "intent": "ambiguous",
+      "orientation": {
+        "score": 100,
+        "deductions": []
+      },
+      "readability": {
+        "score": 100,
+        "deductions": []
+      },
+      "source": {
+        "head": "test('resumes after reconnect', async ({ page }) => {\n  await page.goto('/sessions/live');\n  await page.getByRole('button', { name: 'Reconnect' }).click();\n  await expect(page.getByText('Transcript')).toBeVisible();\n})"
+      }
+    },
+    {
+      "path": "e2e/session.spec.ts",
+      "line": 3,
+      "status": "modified",
+      "kind": "test",
+      "title": "submits an expired session",
+      "was": {
+        "statement": "Given the selected session is expired, when the user attempts to join, then entry is refused.",
+        "source": "catalogue"
+      },
+      "now": {
+        "statement": "Given the selected session is expired, when the user attempts to join, then entry is refused and the reason is visible to the user.",
+        "source": "catalogue"
+      },
+      "declared": false,
+      "intent": "ambiguous",
+      "orientation": {
+        "score": 100,
+        "deductions": []
+      },
+      "readability": {
+        "score": 100,
+        "deductions": []
+      },
+      "contract": {
+        "verdict": "widened",
+        "titleChanged": false,
+        "previousTitle": "submits an expired session",
+        "title": "submits an expired session",
+        "steps": {
+          "added": [],
+          "removed": []
+        },
+        "expectations": {
+          "added": [
+            "the \"This session has expired\" text is visible"
+          ],
+          "removed": []
+        },
+        "assertions": {
+          "added": [],
+          "removed": []
+        },
+        "breaksContract": false,
+        "summary": "The test now proves more under the same title: 1 asserted outcome added."
+      },
+      "source": {
+        "base": "test('submits an expired session', async ({ page }) => {\n  await page.goto('/sessions');\n  await page.getByRole('button', { name: 'Join' }).click();\n  await expect(page.getByText('Refused')).toBeVisible();\n})",
+        "head": "test('submits an expired session', async ({ page }) => {\n  await page.goto('/sessions');\n  await page.getByRole('button', { name: 'Join' }).click();\n  await expect(page.getByText('Refused')).toBeVisible();\n  await expect(page.getByText('This session has expired')).toBeVisible();\n})"
+      }
+    },
+    {
+      "path": "e2e/session.spec.ts",
+      "line": 16,
+      "status": "modified",
+      "kind": "test",
+      "title": "shows the session list",
+      "was": {
+        "statement": "Given the user is signed in, when the user opens the sessions page, then the list of sessions is visible.",
+        "source": "catalogue"
+      },
+      "now": {
+        "statement": "Given the user is signed in, when the user opens the sessions page, then the list of sessions is visible.",
+        "source": "catalogue"
+      },
+      "declared": false,
+      "intent": "ambiguous",
+      "orientation": {
+        "score": 100,
+        "deductions": []
+      },
+      "readability": {
+        "score": 100,
+        "deductions": []
+      },
+      "contract": {
+        "verdict": "kept",
+        "titleChanged": false,
+        "previousTitle": "shows the session list",
+        "title": "shows the session list",
+        "steps": {
+          "added": [],
+          "removed": []
+        },
+        "expectations": {
+          "added": [],
+          "removed": []
+        },
+        "assertions": {
+          "added": [],
+          "removed": []
+        },
+        "breaksContract": false,
+        "summary": "Captured steps and asserted outcomes are unchanged; only code the capture does not describe changed, so preservation is not proven."
+      },
+      "source": {
+        "base": "test('shows the session list', async ({ page }) => {\n  await page.goto('/sessions');\n  await expect(page.getByRole('list', { name: 'Sessions' })).toBeVisible();\n})",
+        "head": "test('shows the session list', async ({ page }) => {\n  await page.goto('/sessions');\n  await page.waitForLoadState('networkidle');\n  await expect(page.getByRole('list', { name: 'Sessions' })).toBeVisible();\n})"
+      }
+    },
+    {
+      "path": "e2e/session.spec.ts",
+      "line": 22,
+      "status": "modified",
+      "kind": "test",
+      "title": "hides the join button for guests",
+      "was": {
+        "statement": "Given the visitor is a guest, when the visitor opens a session, then the join button is hidden and a sign-in prompt is visible.",
+        "source": "catalogue"
+      },
+      "now": {
+        "statement": "Given the user starts at \"/sessions/guest\", when hides the join button for guests, then the \"Join\" button is hidden.",
+        "source": "head-test"
+      },
+      "declared": false,
+      "intent": "ambiguous",
+      "orientation": {
+        "score": 100,
+        "deductions": []
+      },
+      "readability": {
+        "score": 100,
+        "deductions": []
+      },
+      "contract": {
+        "verdict": "narrowed",
+        "titleChanged": false,
+        "previousTitle": "hides the join button for guests",
+        "title": "hides the join button for guests",
+        "steps": {
+          "added": [],
+          "removed": []
+        },
+        "expectations": {
+          "added": [],
+          "removed": [
+            "the \"Sign in to join\" text is visible"
+          ]
+        },
+        "assertions": {
+          "added": [],
+          "removed": [
+            "toBeVisible"
+          ]
+        },
+        "breaksContract": true,
+        "summary": "The test now proves less under the same title: 1 asserted outcome no longer asserted."
+      },
+      "source": {
+        "base": "test('hides the join button for guests', async ({ page }) => {\n  await page.goto('/sessions/guest');\n  await expect(page.getByRole('button', { name: 'Join' })).toBeHidden();\n  await expect(page.getByText('Sign in to join')).toBeVisible();\n})",
+        "head": "test('hides the join button for guests', async ({ page }) => {\n  await page.goto('/sessions/guest');\n  await expect(page.getByRole('button', { name: 'Join' })).toBeHidden();\n})"
+      }
+    },
+    {
+      "path": "e2e/session.spec.ts",
+      "line": 9,
+      "status": "deleted",
+      "kind": "test",
+      "title": "rejects malformed session link",
+      "was": {
+        "statement": "Given a session link is malformed, when the user opens it, then an error page is shown.",
+        "source": "catalogue"
+      },
+      "declared": false,
+      "intent": "ambiguous",
+      "removedBehaviour": true,
+      "replacementFound": false,
+      "source": {
+        "base": "test('rejects malformed session link', async ({ page }) => {\n  await page.goto('/sessions/broken');\n  await expect(page.getByText('Error')).toBeVisible();\n})"
+      }
+    }
+  ],
+  "intentReviews": [
+    {
+      "path": "e2e/session.spec.ts",
+      "testId": "e2e/session.spec.ts::4f581cdb306c",
+      "classification": "ambiguous",
+      "prMatches": false,
+      "rationale": "A deterministic scan cannot prove whether this changed test preserves or changes user behaviour.",
+      "source": "deterministic"
+    },
+    {
+      "path": "e2e/session.spec.ts",
+      "testId": "e2e/session.spec.ts::144048c6614a",
+      "classification": "ambiguous",
+      "prMatches": false,
+      "rationale": "Contract widened: The test now proves more under the same title: 1 asserted outcome added. A deterministic scan cannot prove whether this changed test preserves or changes user behaviour.",
+      "source": "deterministic"
+    },
+    {
+      "path": "e2e/session.spec.ts",
+      "testId": "e2e/session.spec.ts::c6d699c5d6b9",
+      "classification": "ambiguous",
+      "prMatches": false,
+      "rationale": "Contract kept: Captured steps and asserted outcomes are unchanged; only code the capture does not describe changed, so preservation is not proven. A deterministic scan cannot prove whether this changed test preserves or changes user behaviour.",
+      "source": "deterministic"
+    },
+    {
+      "path": "e2e/session.spec.ts",
+      "testId": "e2e/session.spec.ts::3d50bde4a393",
+      "classification": "ambiguous",
+      "prMatches": false,
+      "rationale": "Contract narrowed: The test now proves less under the same title: 1 asserted outcome no longer asserted. A deterministic scan cannot prove whether this changed test preserves or changes user behaviour.",
+      "source": "deterministic"
+    },
+    {
+      "path": "e2e/session.spec.ts",
+      "testId": "e2e/session.spec.ts::b71fb9f6cdbb",
+      "classification": "ambiguous",
+      "prMatches": false,
+      "rationale": "A deterministic scan cannot prove whether this changed test preserves or changes user behaviour.",
+      "source": "deterministic"
+    }
+  ],
+  "unparsed": [],
+  "catalogueChange": {
+    "added": [
+      "listener-reconnect"
+    ],
+    "changed": [
+      "expired-session"
+    ],
+    "removed": [
+      "malformed-link"
+    ]
+  }
+}

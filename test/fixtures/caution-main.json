@@ -1,0 +1,115 @@
+{
+  "readable undeclared test beside an unread test file": {
+    "reasons": [
+      "Changed E2E test \"downloads the monthly invoice\" (e2e/invoice.spec.ts) has no explicit matching intent in the PR description.",
+      "Changed test file e2e/restore.spec.ts has no tests capture can read, and the PR description does not declare it under \"E2E support changes\".",
+      "Test \"shows the balance after a reload\" (e2e/account.spec.ts) has no accepted catalogue entry; accept the regenerated catalogue to add BP-E94E9AC2.",
+      "Test \"downloads the monthly invoice\" (e2e/invoice.spec.ts) has no accepted catalogue entry; accept the regenerated catalogue to add BP-0BFD2F25."
+    ],
+    "items": [
+      "> - **1 changed test not declared in the PR description, which says no behaviour changes:** \"downloads the monthly invoice\".",
+      "> - **1 unread test file not declared in the PR description:** `e2e/restore.spec.ts`."
+    ],
+    "bodyHash": "1fe1ea5b8ddfda4ef030e089d3147117200cdeb4f15af4d0c132aae3371a81ce"
+  },
+  "unread reach map with lost proof": {
+    "reasons": [
+      "The reach map in .behaviorproof/config.json at the head ref is past its caps (too many entries), so capture left it out and this record cannot place changed code under behaviours.",
+      "Accepted catalogue behaviour account balance references E2E test ID(s) that no longer exist: e2e/account.spec.ts::bf500f8db480, e2e/account.spec.ts::61833fabd78b.",
+      "Changed E2E test \"shows the account balance\" (e2e/account.spec.ts) has no explicit matching intent in the PR description.",
+      "Changed E2E test \"shows the balance after a reload\" (e2e/account.spec.ts) has no explicit matching intent in the PR description."
+    ],
+    "items": [
+      "> - **2 changed tests not declared in the PR description, which says no behaviour changes:** \"shows the account balance\", \"shows the balance after a reload\".",
+      "> - Accepted catalogue behaviour account balance references E2E test ID(s) that no longer exist: e2e/account.spec.ts::bf500f8db480, e2e/account.spec.ts::61833fabd78b.",
+      "> - The PR's .behaviorproof/config.json exceeds the limit for links between app code and behaviours (too many entries). BehaviorProof skipped those links, so this record can't show which behaviours the changed code is under."
+    ],
+    "bodyHash": "fb166db3e873b8b639b58fefb0d75947fb565e9d50d89334c6f02a3e2a8dddfa"
+  },
+  "another test still proves the accepted behaviour": {
+    "reasons": [
+      "Changed E2E test \"shows the account balance\" (e2e/account.spec.ts) has no explicit matching intent in the PR description."
+    ],
+    "items": [
+      "> - **1 changed test not declared in the PR description, which says no behaviour changes:** \"shows the account balance\"."
+    ],
+    "bodyHash": "b6b1babb50543b654df9c7de9d34d1be81898679c79249b8638ea24893b14360"
+  },
+  "changed test has a dynamic title": {
+    "reasons": [
+      "Changed test file e2e/restore.spec.ts has no tests capture can read, and the PR description does not declare it under \"E2E support changes\".",
+      "Declared behaviour “Given an archived session exists, when its owner restores it, then it returns to the session list.” has no E2E proof BehaviorProof could read — BP-198B96EA. The PR says: “There is no E2E test for this”.",
+      "Test \"shows the balance after a reload\" (e2e/account.spec.ts) has no accepted catalogue entry; accept the regenerated catalogue to add BP-E94E9AC2."
+    ],
+    "items": [
+      "> - **1 unread test file not declared in the PR description:** `e2e/restore.spec.ts`.",
+      "> - Declared behaviour “Given an archived session exists, when its owner restores it, then it returns to the session list.” has no E2E proof BehaviorProof could read.",
+      "> The PR says: “There is no E2E test for this”."
+    ],
+    "bodyHash": "924ca27f9f0e85375eee4ae86a17ca2ee734d47e3f6b309cb8174c02e43325c1"
+  },
+  "head test-file cap": {
+    "reasons": [
+      "The head ref has 3 test files to read, more than capture's cap of 2, so capture read none of them and this record cannot show the head's tests. Add folders that hold no E2E tests to ignore in .behaviorproof/config.json."
+    ],
+    "items": [
+      "> - The head ref has 3 test files to read, more than capture's cap of 2, so capture read none of them and this record cannot show the head's tests. Add folders that hold no E2E tests to ignore in .behaviorproof/config.json."
+    ],
+    "bodyHash": "e482b720a41a542523dfa6cc075b6deb196dcdbec81bd212ba5dc3d396176364"
+  },
+  "oversized description with changed helper": {
+    "reasons": [
+      "The pull request description has 100,001 characters, more than the record's cap of 100,000, so capture left it out and this record cannot read what it declares. Shorten the description.",
+      "Test \"shows the balance after a reload\" (e2e/account.spec.ts) has no accepted catalogue entry; accept the regenerated catalogue to add BP-E94E9AC2."
+    ],
+    "items": [
+      "> - The pull request description has 100,001 characters, more than the record's cap of 100,000, so capture left it out and this record cannot read what it declares. Shorten the description."
+    ],
+    "bodyHash": "082534a639b12b74b65fad7d605872a807d7cc93f7599568d1e943bd4423425b"
+  },
+  "ordinary test title resembles a capture limit": {
+    "reasons": [
+      "Changed E2E test \"shows 20 entries, more than the record usually displays\" (e2e/account.spec.ts) has no explicit matching intent in the PR description.",
+      "Test \"shows the balance after a reload\" (e2e/account.spec.ts) has no accepted catalogue entry; accept the regenerated catalogue to add BP-E94E9AC2.",
+      "Test \"shows 20 entries, more than the record usually displays\" (e2e/account.spec.ts) has no accepted catalogue entry; accept the regenerated catalogue to add BP-22DB7E2E."
+    ],
+    "items": [
+      "> - **1 changed test not declared in the PR description, which says no behaviour changes:** \"shows 20 entries, more than the record usually displays\"."
+    ],
+    "bodyHash": "2f95809132249326ed34ef4fd9d1ebc9e4102501939b6846b7b831a10b56afe4"
+  },
+  "unreadable head catalogue": {
+    "reasons": [
+      "The committed .behaviorproof/catalogue.json at the head ref is not a valid catalogue (not JSON), so capture left it out and this record cannot check the accepted behaviours against it.",
+      "The accepted behaviour catalogue could not be read. Fix .behaviorproof/catalogue.json, or commit the one generated by this report."
+    ],
+    "items": [
+      "> - The accepted behaviour catalogue could not be read. Fix .behaviorproof/catalogue.json, or commit the one generated by this report.",
+      "> - The committed .behaviorproof/catalogue.json at the head ref is not a valid catalogue (not JSON), so capture left it out and this record cannot check the accepted behaviours against it."
+    ],
+    "bodyHash": "8917555452d89e5813bff13b6ccfb7bb78b409b37aa49b736c1782a78e47bcc8"
+  },
+  "catalogue key contains a space": {
+    "reasons": [
+      "Accepted catalogue behaviour account balance references E2E test ID(s) that no longer exist: e2e/account.spec.ts::bf500f8db480, e2e/account.spec.ts::61833fabd78b.",
+      "Changed E2E test \"shows the account balance\" (e2e/account.spec.ts) has no explicit matching intent in the PR description.",
+      "Changed E2E test \"shows the balance after a reload\" (e2e/account.spec.ts) has no explicit matching intent in the PR description."
+    ],
+    "items": [
+      "> - **2 changed tests not declared in the PR description, which says no behaviour changes:** \"shows the account balance\", \"shows the balance after a reload\".",
+      "> - Accepted catalogue behaviour account balance references E2E test ID(s) that no longer exist: e2e/account.spec.ts::bf500f8db480, e2e/account.spec.ts::61833fabd78b."
+    ],
+    "bodyHash": "c8475376108e01ae45fa80b38516e38bd529fb6e461cd14af635c4d1b05246b7"
+  },
+  "the PR itself says there is no E2E proof": {
+    "reasons": [
+      "Declared behaviour “Given an archived session exists, when its owner restores it, then it returns to the session list.” has no E2E proof — BP-198B96EA. The PR says: “There is no E2E test for this”.",
+      "Test \"shows the balance after a reload\" (e2e/account.spec.ts) has no accepted catalogue entry; accept the regenerated catalogue to add BP-E94E9AC2."
+    ],
+    "items": [
+      "> - Declared behaviour “Given an archived session exists, when its owner restores it, then it returns to the session list.” has no E2E proof.",
+      "> The PR says: “There is no E2E test for this”."
+    ],
+    "bodyHash": "02fab69ac33b8ee6754f6a05807579ff93f69b90945526ac92bb386067a3a147"
+  }
+}

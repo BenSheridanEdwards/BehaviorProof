@@ -1,0 +1,10 @@
+[
+  {
+    "key": "expired-session-refusal",
+    "feature": "Joining a session",
+    "given": "the selected session is expired",
+    "when": "the user attempts to join",
+    "then": ["entry is refused", "the reason is visible"],
+    "testIds": ["e2e/session.spec.ts::REPLACE_WITH_CAPTURED_STABLE_ID"]
+  }
+]
