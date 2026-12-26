@@ -4,11 +4,13 @@ Issue and pull request numbers such as #60 refer to BehaviorProof's private deve
 
 ## Unreleased
 
+- Install the CLI from the public source archive by commit and keep the example workflows pinned.
+
 ## 0.9.0 — 2026-12-15
 
-Release commit `7786906e4c5367cf2b7e901c8f13d1200ac29ca1` in the public repository. Tags `v0.9.0` and `v0.9` point at the commit after it; see [`docs/RELEASING.md`](docs/RELEASING.md).
+Release commit `7786906e4c5367cf2b7e901c8f13d1200ac29ca1` in the public repository. The `v0.9.0` tag points at `8deb058efb13b802f93b38ad8874c7d5c0146862`; see [`docs/RELEASING.md`](docs/RELEASING.md).
 
-0.9.0 is BehaviorProof's first public release: the first version in this repository and the first on npm, where it installs as `behaviorproof`.
+0.9.0 is BehaviorProof's first public source release. The README shows how to install it from GitHub.
 
 It attaches one record to every pull request: the user-observable behaviours its end-to-end tests newly pin, change or unpin, in plain English. It reads Playwright, Cucumber, Python unittest, Swift XCUITest and script-style tests, runs from the `behaviorproof` CLI or the GitHub Action, and starts in advisory mode, which never fails a pull request. The package ships a Playwright recorder, so the record can also name the tests that run the code a pull request changes. To try it, read "Try it in a minute" in the README. BehaviorProof is under the Apache License 2.0.
 

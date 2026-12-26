@@ -2,6 +2,8 @@
 
 On every pull request, BehaviorProof tells the reviewer what the product now does differently, in plain English. Fixed rules work each statement out from the end-to-end tests and the pull request description. No model is involved unless you turn on the optional model review.
 
+**Would you merge this?** A checkout test still clicks Pay, but the author removed the line that checked for "Payment complete". The test can pass even if the customer sees no confirmation. In the [local record](#try-it-in-a-minute), look under **Behaviour intent changes** for `narrowed` and the line marked `− no longer proves`. Ask whether the team meant to drop that promise.
+
 ## An example
 
 A small React and TypeScript shop has one Playwright test: a guest pays and sees "Payment complete". A pull request changes that message to "Payment complete. Thank you for your order." and updates the test to check the new words. Its description says the behaviour changed. These are the first lines of the record BehaviorProof writes for it:
@@ -36,12 +38,14 @@ This is a real run of this version on a copy of the sample app in [`sample/react
 
 ## Try it in a minute
 
-Stand in your own repository, on a branch whose commits change a Playwright test. You need Node 22.13 or later. Install BehaviorProof, then compare your branch with your default branch (`main` here):
+Use Node 22.13 or later and Git. In a project with a committed Playwright test change, install the public [v0.9.0 source archive](https://github.com/BenSheridanEdwards/BehaviorProof/tree/v0.9.0) by its exact commit. It includes the built CLI. This works without a package named `behaviorproof` on npm. npm still downloads dependencies and updates your project manifest and lockfile.
+
+Compare your branch with `main` (substitute your base branch). Use fresh output paths. Keep the capture and report private because they can include test code.
 
 ```bash
-npm install --save-dev behaviorproof   # or: pnpm add --save-dev behaviorproof
-npx behaviorproof capture --out capture.json
-npx behaviorproof report --capture capture.json
+npm install --save-dev --ignore-scripts https://codeload.github.com/BenSheridanEdwards/BehaviorProof/tar.gz/8deb058efb13b802f93b38ad8874c7d5c0146862
+npx behaviorproof capture --base main --out capture.json
+npx behaviorproof report --agent none --capture capture.json
 ```
 
 `behaviorproof-report/report.md` is the record a pull request would get. Nothing ran: capture reads your tests from Git and never runs them, so it sees commits, not uncommitted edits. When a commit adds a check to a test, the record opens, under its heading, like this:
@@ -335,7 +339,7 @@ Pull-request code is never executed with a write token or model secret. The trus
 ## Install in a repository
 
 1. Copy the four workflows from `example/` into the consumer repository's `.github/workflows/` directory. The package has them in `node_modules/behaviorproof/example/`, and `npx behaviorproof setup` copies them for you ([Set up a repository](#set-up-a-repository)). Upgrading an older copy? Read [Upgrading](#upgrading) first.
-2. The examples pin the release by its full commit id, `7786906e4c5367cf2b7e901c8f13d1200ac29ca1`. That is the fail-closed form: a tag can be moved, a commit cannot. If you prefer a moving tag, `v0.9.0` and `v0.9` point at the commit after it, which runs the same code, so `@v0.9` works too. Capture and report should run the same BehaviorProof version, because a newer capture artifact may not parse in an older report.
+2. The examples pin the release by its full commit id, `7786906e4c5367cf2b7e901c8f13d1200ac29ca1`. Keep capture and report on the same commit. A newer capture may use fields that an older report cannot read. The CLI archive above uses the later `v0.9.0` commit, which includes the pinned examples.
 3. The assessment is fully deterministic by default: no model, no secrets, no data egress. It starts with `enforcement: advisory`, which reports findings without failing the PR. After dogfooding, switch to `enforcement: blocking`; matching behaviour changes then wait for write-access sign-off and undeclared changes fail the status. A **renamed** or **tidied** test waits for sign-off whether or not it is declared.
 4. To opt in to constrained semantic review, set `agent: required` and choose OpenAI or Anthropic with `assessment-provider`. Add `OPENAI_API_KEY` or `ANTHROPIC_API_KEY` as an Actions secret for the chosen provider. Leave `model` unset to use that provider's default. The action ignores `assessment` in `.behaviorproof/config.json`: its `agent`, `assessment-provider`, and `model` inputs decide. That mode sends the capture artifact (test titles, extracted facts, the PR body, the changed production and spec file paths, and the first 200,000 characters of the repository diff) to the chosen provider; OpenAI requests use `store: false`. Review that against your data-handling policy first.
 5. Only after switching to blocking mode, require the `BehaviorProof` commit status in branch protection when the repository visibility and GitHub plan support required checks. GitHub documents protected branches for private repositories on Pro, Team, and Enterprise plans, not GitHub Free. See [GitHub's protected-branch availability](https://docs.github.com/en/repositories/configuring-branches-and-merges-in-your-repository/managing-protected-branches/about-protected-branches).
@@ -642,11 +646,7 @@ For an existing product, the generated file is only a starting point—not proof
 
 ## CLI
 
-Install the CLI in the repository you want to read. You need Node 22.13 or later:
-
-```bash
-npm install --save-dev behaviorproof   # or: pnpm add --save-dev behaviorproof
-```
+Follow [Try it in a minute](#try-it-in-a-minute) to install the CLI from the pinned archive. Run these commands in the repository you want to read.
 
 Capture deterministic facts from two Git refs without executing test code:
 
