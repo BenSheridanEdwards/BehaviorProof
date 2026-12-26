@@ -842,7 +842,7 @@ test("coverage lookup is opt-in, pinned and reads only its bound artifact", () =
 });
 
 // The examples pin P1, the 0.9.0 release commit in the public repository
-// (docs/RELEASING.md). The tags point at the commit after it.
+// (docs/RELEASING.md). The CLI archive pins the public v0.9.0 tag's commit.
 const RELEASE_COMMIT = "7786906e4c5367cf2b7e901c8f13d1200ac29ca1";
 
 const installStep = () =>
@@ -855,7 +855,7 @@ const examplePins = (yaml: string) =>
     ...yaml.matchAll(/uses: BenSheridanEdwards\/BehaviorProof[^@\s]*@(\S+)/g),
   ].map((pin) => pin[1] ?? "");
 
-test("the example workflows pin the 0.9.0 release commit, and the README install step names it and the 0.9 tags", () => {
+test("the example workflows pin the 0.9.0 release commit, and the README install step names it and the pinned CLI archive", () => {
   for (const yaml of [captureWorkflow, reportWorkflow]) {
     const pins = examplePins(yaml);
 
@@ -867,11 +867,16 @@ test("the example workflows pin the 0.9.0 release commit, and the README install
   const step = installStep();
 
   assert.ok(step.includes(`by its full commit id, \`${RELEASE_COMMIT}\``));
+  assert.doesNotMatch(step, /@v0\.9\b/);
+  const readme = readFileSync("README.md", "utf8");
+
+  const archive =
+    "https://codeload.github.com/BenSheridanEdwards/BehaviorProof/tar.gz/8deb058efb13b802f93b38ad8874c7d5c0146862";
+
   assert.ok(
-    step.includes(
-      "`v0.9.0` and `v0.9` point at the commit after it, which runs the same code, so `@v0.9` works too",
-    ),
+    readme.includes(`npm install --save-dev --ignore-scripts ${archive}`),
   );
+  assert.doesNotMatch(readme, /^npm install --save-dev behaviorproof\b/m);
   // The public repository has no 0.8.0 commit or tag to name.
   assert.doesNotMatch(step, /v0\.8/);
 });
